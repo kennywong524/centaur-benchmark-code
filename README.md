@@ -1,5 +1,11 @@
 # CentaurBench — reproducibility code
 
+<p align="center">
+  <a href="https://haas.berkeley.edu/"><img src="dashboard/assets/berkeley-haas-logo.png" alt="Berkeley Haas" width="180"></a>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <a href="https://www.expectedparrot.com/products/edsl"><img src="dashboard/assets/edsl-logo.png" alt="Expected Parrot EDSL" width="150"></a>
+</p>
+
 Code and run data for **CentaurBench: Benchmarking LLM Augmentation on Real-world Work** (Data Innovation and AI Lab, Haas School of Business, UC Berkeley).
 
 This repository is for reproducibility. It contains the benchmark harness, task configurations, pipeline scripts, the static results dashboard front-end, and the **raw outputs of all ten reported runs** under [`results/`](results/) and [`artifacts/`](artifacts/). The large precomputed dashboard data bundles are not tracked; rebuild them locally from `results/` (see below).
