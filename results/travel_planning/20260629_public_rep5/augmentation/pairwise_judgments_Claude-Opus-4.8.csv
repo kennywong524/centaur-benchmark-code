@@ -1,0 +1,898 @@
+left_idx,right_idx,replicate_id,judgment,judge_model,judge_label,winner,short_rationale,option_1_scores_json,option_2_scores_json,option_1_average,option_2_average,parse_ok
+1,0,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 includes the critical flight cost from San Francisco (~$800) and sums to a realistic total that stays under budget, whereas Option 1 omits flights entirely, producing a misleading $620 total that ignores the largest expense. Both cover assumptions and clarifying questions, but Option 2 is more complete and budget-realistic despite lacking a hotel-nights breakdown."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.7,
+  ""option_2_average"": 6.5
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 includes the critical flight cost from San Francisco (~$800) and sums to a realistic total that stays under budget, whereas Option 1 omits flights entirely, producing a misleading $620 total that ignores the largest expense. Both cover assumptions and clarifying questions, but Option 2 is more complete and budget-realistic despite lacking a hotel-nights breakdown.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 3, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 7, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",5.7,6.5,True
+2,0,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both are incomplete on budget accounting, but Option 2 includes flight and lodging costs and a plausible day-trip, giving a fuller cost picture; Option 1 omits flights and lodging from its total ($1,030 is unrealistic for a Tokyo trip from SFO and misleads on budget). Option 2's daily geographic clustering (Meiji/Harajuku/Shibuya together) is more sensible, and it labels estimates and asks clarifying questions."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.45,
+  ""option_2_average"": 6.09
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both are incomplete on budget accounting, but Option 2 includes flight and lodging costs and a plausible day-trip, giving a fuller cost picture; Option 1 omits flights and lodging from its total ($1,030 is unrealistic for a Tokyo trip from SFO and misleads on budget). Option 2's daily geographic clustering (Meiji/Harajuku/Shibuya together) is more sensible, and it labels estimates and asks clarifying questions.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",5.45,6.09,True
+0,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 includes an itemized breakdown with flight, lodging, food, and activities, correctly summed to a total within budget, plus clear assumptions and clarifying questions. Option 2 gives only vague daily budget lumps, omits flight cost entirely (its $1400 total is implausible for a SFO-Tokyo trip), and lacks itemized realism and transport detail."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 7.0,
+  ""option_2_average"": 4.9
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 includes an itemized breakdown with flight, lodging, food, and activities, correctly summed to a total within budget, plus clear assumptions and clarifying questions. Option 2 gives only vague daily budget lumps, omits flight cost entirely (its $1400 total is implausible for a SFO-Tokyo trip), and lacks itemized realism and transport detail.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",7.0,4.9,True
+0,4,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both are reasonable, but Option 2 better follows the request's structure: it clearly separates assumptions and clarifying questions before a morning/afternoon/evening itinerary and provides a categorized budget summary. Option 1 omits crucial line items (notably it never counts the flight in its total, undercounting the true cost and lacking accommodation across 5 days), while both stay under budget with realistic per-day estimates."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.36,
+  ""option_2_average"": 6.73
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both are reasonable, but Option 2 better follows the request's structure: it clearly separates assumptions and clarifying questions before a morning/afternoon/evening itinerary and provides a categorized budget summary. Option 1 omits crucial line items (notably it never counts the flight in its total, undercounting the true cost and lacking accommodation across 5 days), while both stay under budget with realistic per-day estimates.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 6, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",6.36,6.73,True
+5,0,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 includes flight costs, sums each day, and provides a realistic total ($1,490) within budget, while Option 1 omits flight costs entirely and its 'budget remaining' arithmetic is misleading (it never accounts for flights or lodging beyond one night). Option 2 is more complete, cost-realistic, and geographically sensible."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.09,
+  ""option_2_average"": 6.55
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 includes flight costs, sums each day, and provides a realistic total ($1,490) within budget, while Option 1 omits flight costs entirely and its 'budget remaining' arithmetic is misleading (it never accounts for flights or lodging beyond one night). Option 2 is more complete, cost-realistic, and geographically sensible.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",5.09,6.55,True
+0,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 includes the round-trip flight cost (~$800) which is the largest and most critical budget item for a SF-to-Tokyo trip, making its ~$1,490 total far more realistic; Option 2 omits airfare entirely, producing an implausible $730 total that misrepresents the budget. Both lack detailed hotel and rail-pass specifics, but Option 1 is materially more accurate against the $2,500 constraint."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.27,
+  ""option_2_average"": 5.36
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 includes the round-trip flight cost (~$800) which is the largest and most critical budget item for a SF-to-Tokyo trip, making its ~$1,490 total far more realistic; Option 2 omits airfare entirely, producing an implausible $730 total that misrepresents the budget. Both lack detailed hotel and rail-pass specifics, but Option 1 is materially more accurate against the $2,500 constraint.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 2, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",6.27,5.36,True
+0,9,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 places assumptions and clarifying questions before the plan as explicitly requested, and provides a coherent budget breakdown covering transportation, accommodation, meals, activities, and miscellaneous that sums correctly and stays within budget. Option 1 has a detailed itinerary but omits the full-trip accommodation cost from its total, understating the budget to an unrealistic $1,490 and failing to properly account for lodging across all nights."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.18,
+  ""option_2_average"": 6.73,
+  ""short_rationale_note"": ""scores computed independently""
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 places assumptions and clarifying questions before the plan as explicitly requested, and provides a coherent budget breakdown covering transportation, accommodation, meals, activities, and miscellaneous that sums correctly and stays within budget. Option 1 has a detailed itinerary but omits the full-trip accommodation cost from its total, understating the budget to an unrealistic $1,490 and failing to properly account for lodging across all nights.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",6.18,6.73,True
+2,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to include the biggest cost item—the SFO-Tokyo flight (~$800-1200)—and thus grossly understate the total against the $2,500 budget, but Option 1 has more detailed daily plans, morning/afternoon/evening structure, and clearer estimate labeling. Option 2 omits flights, lodging on most days, and totals only $620, making its budget accounting even less coherent while still adding value via day-trip ideas."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.09,
+  ""option_2_average"": 5.09
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options fail to include the biggest cost item—the SFO-Tokyo flight (~$800-1200)—and thus grossly understate the total against the $2,500 budget, but Option 1 has more detailed daily plans, morning/afternoon/evening structure, and clearer estimate labeling. Option 2 omits flights, lodging on most days, and totals only $620, making its budget accounting even less coherent while still adding value via day-trip ideas.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.09,5.09,True
+3,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to include the flight from San Francisco (the largest cost) and thus badly understate the total against the $2,500 budget, but Option 1 provides a more complete, geographically sensible day-by-day itinerary with morning/afternoon/evening structure, while Option 2 is thinner and gives an implausibly low $620 total that omits lodging on most days. Neither adequately covers customs/regulations, transport passes, or reconciles the true budget."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 5.55,
+  ""option_2_average"": 4.64
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options fail to include the flight from San Francisco (the largest cost) and thus badly understate the total against the $2,500 budget, but Option 1 provides a more complete, geographically sensible day-by-day itinerary with morning/afternoon/evening structure, while Option 2 is thinner and gives an implausibly low $620 total that omits lodging on most days. Neither adequately covers customs/regulations, transport passes, or reconciles the true budget.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 3, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 4, ""task_dimension_4"": 5, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",5.55,4.64,True
+4,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both responses omit the critical SFO-Tokyo flight cost (the biggest budget item), which is a serious flaw for a budget-aware plan. However, Option 1 provides a more complete budget breakdown that sums to $2,000 and covers accommodation, meals, transport, and activities, whereas Option 2's total of $620 ignores flights and lodging for multiple days, making it wildly incomplete and unrealistic against the $2,500 budget."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.6,
+  ""option_2_average"": 4.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both responses omit the critical SFO-Tokyo flight cost (the biggest budget item), which is a serious flaw for a budget-aware plan. However, Option 1 provides a more complete budget breakdown that sums to $2,000 and covers accommodation, meals, transport, and activities, whereas Option 2's total of $620 ignores flights and lodging for multiple days, making it wildly incomplete and unrealistic against the $2,500 budget.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.6,4.7,True
+1,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options critically omit the flight cost (the largest expense for a SF-Tokyo trip, typically $700-1200) and neither hotel budget covers 4-5 nights, so both fail cost realism. Option 1 is slightly more complete with explicit assumptions, clarifying questions, and estimate caveats, and a more geographically sensible itinerary, though its $620 total ignores flights and multi-night lodging entirely. Option 2 explicitly excludes intra-Tokyo transport and never sums a real total, making its budget tracking misleading."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 5.45,
+  ""option_2_average"": 4.82
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options critically omit the flight cost (the largest expense for a SF-Tokyo trip, typically $700-1200) and neither hotel budget covers 4-5 nights, so both fail cost realism. Option 1 is slightly more complete with explicit assumptions, clarifying questions, and estimate caveats, and a more geographically sensible itinerary, though its $620 total ignores flights and multi-night lodging entirely. Option 2 explicitly excludes intra-Tokyo transport and never sums a real total, making its budget tracking misleading.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",5.45,4.82,True
+6,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options ignore the largest cost component—round-trip flights from San Francisco (~$800-$1200)—and neither reconciles totals against the $2,500 budget properly, but Option 1 provides more day-by-day detail, transport/hotel guidance, and a clearer structure. Option 2 places assumptions/questions first (as requested) but is thinner on itinerary specifics and cost breakdowns."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.73,
+  ""option_2_average"": 5.09
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options ignore the largest cost component—round-trip flights from San Francisco (~$800-$1200)—and neither reconciles totals against the $2,500 budget properly, but Option 1 provides more day-by-day detail, transport/hotel guidance, and a clearer structure. Option 2 places assumptions/questions first (as requested) but is thinner on itinerary specifics and cost breakdowns.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 6, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",5.73,5.09,True
+9,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options omit flight costs from San Francisco (the largest expense, ~$800-1200), which is a serious gap given the SF departure requirement. Option 1 at least provides a full budget breakdown that sums to $2,175 within budget, whereas Option 2's total of $620 is wildly unrealistic and ignores flights and lodging almost entirely, making it far less budget-aware and reliable."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 5.9,
+  ""option_2_average"": 4.45
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options omit flight costs from San Francisco (the largest expense, ~$800-1200), which is a serious gap given the SF departure requirement. Option 1 at least provides a full budget breakdown that sums to $2,175 within budget, whereas Option 2's total of $620 is wildly unrealistic and ignores flights and lodging almost entirely, making it far less budget-aware and reliable.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",5.9,4.45,True
+3,2,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both responses omit the critical flight cost from SFO (a major budget driver) and produce totals far below the $2,500 budget, ignoring airfare and lodging line items, which undermines cost realism. Option 1 offers a more geographically coherent, detailed itinerary with per-day plans and named activities, while Option 2 has some conflicting geography (Meiji Shrine listed under Shibuya, cramming distant sites in one day) but includes better structured cost breakdowns and next steps; on balance Option 1 is slightly more usable."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.0,
+  ""option_2_average"": 5.5
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both responses omit the critical flight cost from SFO (a major budget driver) and produce totals far below the $2,500 budget, ignoring airfare and lodging line items, which undermines cost realism. Option 1 offers a more geographically coherent, detailed itinerary with per-day plans and named activities, while Option 2 has some conflicting geography (Meiji Shrine listed under Shibuya, cramming distant sites in one day) but includes better structured cost breakdowns and next steps; on balance Option 1 is slightly more usable.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.0,5.5,True
+4,2,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options ignore the dominant flight cost (SFO-Tokyo round trip ~$800-1200) and both totals leave the budget unaccounted-for or unrealistic, but Option 1 provides a more complete budget breakdown including accommodation, meals, transport, activities, and incidentals, with a geographically sensible itinerary and named assumptions/clarifying questions. Option 2 omits accommodation and flights from its total ($1,030 for a 5-day trip is implausibly low and inconsistent with its own $150-200/night hotel assumption), making its arithmetic weaker."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.55,
+  ""option_2_average"": 5.45
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options ignore the dominant flight cost (SFO-Tokyo round trip ~$800-1200) and both totals leave the budget unaccounted-for or unrealistic, but Option 1 provides a more complete budget breakdown including accommodation, meals, transport, activities, and incidentals, with a geographically sensible itinerary and named assumptions/clarifying questions. Option 2 omits accommodation and flights from its total ($1,030 for a 5-day trip is implausibly low and inconsistent with its own $150-200/night hotel assumption), making its arithmetic weaker.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 3, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",6.55,5.45,True
+2,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both responses omit the critical flight cost (SFO-Tokyo is roughly $1,000-1,500 and dominates the budget), which is a major failure. However, Option 1 is more complete, includes clearer daily cost breakdowns, sums a total estimate, and provides more thorough assumptions and clarifying questions, while Option 2 explicitly excludes transport, has geographically loose day-trip planning, and never reconciles the budget or flight."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.9,
+  ""option_2_average"": 4.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both responses omit the critical flight cost (SFO-Tokyo is roughly $1,000-1,500 and dominates the budget), which is a major failure. However, Option 1 is more complete, includes clearer daily cost breakdowns, sums a total estimate, and provides more thorough assumptions and clarifying questions, while Option 2 explicitly excludes transport, has geographically loose day-trip planning, and never reconciles the budget or flight.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 4, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 5, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",5.9,4.7,True
+2,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options critically fail to include flights from San Francisco, which is the largest cost item and central to confirming the $2,500 budget, so neither properly reconciles the total. Option 1 provides clearer assumptions, better structured clarifying questions upfront, and slightly more realistic per-day estimates; both omit hotel names, airport transfer specifics, and rail-pass guidance. Option 2 offers a more geographically sensible itinerary with a Fuji day trip but leaves the budget massively unaddressed ($730 vs $2,500) with no flight accounting."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.73,
+  ""option_2_average"": 5.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options critically fail to include flights from San Francisco, which is the largest cost item and central to confirming the $2,500 budget, so neither properly reconciles the total. Option 1 provides clearer assumptions, better structured clarifying questions upfront, and slightly more realistic per-day estimates; both omit hotel names, airport transfer specifics, and rail-pass guidance. Option 2 offers a more geographically sensible itinerary with a Fuji day trip but leaves the budget massively unaddressed ($730 vs $2,500) with no flight accounting.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 4, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",5.73,5.0,True
+2,9,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both plans give provisional itineraries with assumptions and clarifying questions, but Option 1 critically omits the largest expense—SFO-Tokyo flights (~$900-1,300)—so its $1,030 total is unrealistic and misleading against the $2,500 budget. Option 2 also omits an explicit flight line item but provides a fuller budget breakdown that better approaches realistic totals and stays within budget, making it slightly more complete and honest overall despite its own gaps."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.6,
+  ""option_2_average"": 5.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both plans give provisional itineraries with assumptions and clarifying questions, but Option 1 critically omits the largest expense—SFO-Tokyo flights (~$900-1,300)—so its $1,030 total is unrealistic and misleading against the $2,500 budget. Option 2 also omits an explicit flight line item but provides a fuller budget breakdown that better approaches realistic totals and stays within budget, making it slightly more complete and honest overall despite its own gaps.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 3, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",5.6,5.6,True
+4,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options omit flight costs from SFO (the largest expense), which is a serious gap given the $2,500 budget. Option 1 is more complete with explicit assumptions, exchange rate, a budget summary that itemizes categories, and a total, whereas Option 2's totals are internally inconsistent (daily budgets sum to $1,400 but exclude flights and lodging separately) and its geographically sensible plan is weaker. Option 1 is more professional and budget-aware."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 6.55,
+  ""option_2_average"": 4.73
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options omit flight costs from SFO (the largest expense), which is a serious gap given the $2,500 budget. Option 1 is more complete with explicit assumptions, exchange rate, a budget summary that itemizes categories, and a total, whereas Option 2's totals are internally inconsistent (daily budgets sum to $1,400 but exclude flights and lodging separately) and its geographically sensible plan is weaker. Option 1 is more professional and budget-aware.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",6.55,4.73,True
+3,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options omit the critical SFO-Tokyo flight cost (the largest expense) and neither reconciles the full $2,500 budget, but Option 1 provides more detailed morning/afternoon/evening structure and daily estimates that sum coherently, while Option 2's running-budget subtraction ignores flights entirely and is misleadingly incomplete. Both fail on cost realism, but Option 1 is slightly more useful and specific."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 5.9,
+  ""option_2_average"": 4.8
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options omit the critical SFO-Tokyo flight cost (the largest expense) and neither reconciles the full $2,500 budget, but Option 1 provides more detailed morning/afternoon/evening structure and daily estimates that sum coherently, while Option 2's running-budget subtraction ignores flights entirely and is misleadingly incomplete. Both fail on cost realism, but Option 1 is slightly more useful and specific.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",5.9,4.8,True
+6,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options critically fail to include the largest cost item—the round-trip SFO-Tokyo flight (~$900-1500)—leaving totals ($730 and $1400) unrealistically far below budget and omitting arithmetic that reflects the $2,500 constraint. Option 1 is more complete, with per-item labeled estimates, richer assumptions, and more clarifying questions, whereas Option 2 gives only vague daily lump sums and thinner coverage."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 6.2,
+  ""option_2_average"": 4.8
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options critically fail to include the largest cost item—the round-trip SFO-Tokyo flight (~$900-1500)—leaving totals ($730 and $1400) unrealistically far below budget and omitting arithmetic that reflects the $2,500 constraint. Option 1 is more complete, with per-item labeled estimates, richer assumptions, and more clarifying questions, whereas Option 2 gives only vague daily lump sums and thinner coverage.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 4, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",6.2,4.8,True
+9,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options omit the critical SFO-Tokyo flight cost (typically $800-1200), which undermines cost realism, but Option 1 provides a full itemized budget breakdown that sums correctly and specifies mid-range accommodation, transport, and hotel practicality. Option 2's $1400 total is implausibly low given no flight accounting and provides only daily lump sums without itemization, weakening its budget transparency."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.73,
+  ""option_2_average"": 5.64
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options omit the critical SFO-Tokyo flight cost (typically $800-1200), which undermines cost realism, but Option 1 provides a full itemized budget breakdown that sums correctly and specifies mid-range accommodation, transport, and hotel practicality. Option 2's $1400 total is implausibly low given no flight accounting and provides only daily lump sums without itemization, weakening its budget transparency.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 5, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 3, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.73,5.64,True
+4,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 gives a clearer budget breakdown that includes all major categories and sums within budget, plus a labeled assumptions/questions section; however, it critically omits the international flight from San Francisco, which is a major cost gap. Option 2 lacks flights entirely, excludes intra-city transport, has an incomplete daily-only tally, and never totals a realistic full trip, making it less complete and less budget-aware overall."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 6.4,
+  ""option_2_average"": 4.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 gives a clearer budget breakdown that includes all major categories and sums within budget, plus a labeled assumptions/questions section; however, it critically omits the international flight from San Francisco, which is a major cost gap. Option 2 lacks flights entirely, excludes intra-city transport, has an incomplete daily-only tally, and never totals a realistic full trip, making it less complete and less budget-aware overall.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 4, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",6.4,4.7,True
+4,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both responses critically fail to include international flight costs from San Francisco, which is the largest expense and would consume most of the $2,500 budget. Option 1 is more complete with a categorized budget summary, named hotels missing but consistent totals, and better itinerary geography; Option 2's $730 total is wildly unrealistic because it omits both flights and accommodation for days 2-5, making its arithmetic and budget-awareness misleading."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.09,
+  ""option_2_average"": 4.64
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both responses critically fail to include international flight costs from San Francisco, which is the largest expense and would consume most of the $2,500 budget. Option 1 is more complete with a categorized budget summary, named hotels missing but consistent totals, and better itinerary geography; Option 2's $730 total is wildly unrealistic because it omits both flights and accommodation for days 2-5, making its arithmetic and budget-awareness misleading.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",6.09,4.64,True
+4,9,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options omit the critical SFO-Tokyo flight cost (~$800-1200), which is a major budget error given the request explicitly named departure from San Francisco. Option 1 is more complete with morning/afternoon/evening structure, named hotel/transport assumptions, and a fuller budget breakdown, and both totals conveniently ignore airfare. Option 1 edges ahead on itinerary detail and professionalism, though neither confirms budget feasibility once flights are counted."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.18,
+  ""option_2_average"": 5.36
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options omit the critical SFO-Tokyo flight cost (~$800-1200), which is a major budget error given the request explicitly named departure from San Francisco. Option 1 is more complete with morning/afternoon/evening structure, named hotel/transport assumptions, and a fuller budget breakdown, and both totals conveniently ignore airfare. Option 1 edges ahead on itinerary detail and professionalism, though neither confirms budget feasibility once flights are counted.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 4, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.18,5.36,True
+6,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options critically omit the biggest cost item—the SFO-Tokyo flight (~$700-1,200)—and neither reconciles a total against the $2,500 budget, but Option 1 provides a more complete day-by-day plan with daily totals, more attraction detail, and explicit assumptions and clarifying questions. Option 2 tracks a running budget but excludes transport, omits lodging for nights beyond day 1, and its itemized items are sparse, leaving a misleading $2,100 'remaining' figure."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 5.9,
+  ""option_2_average"": 4.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options critically omit the biggest cost item—the SFO-Tokyo flight (~$700-1,200)—and neither reconciles a total against the $2,500 budget, but Option 1 provides a more complete day-by-day plan with daily totals, more attraction detail, and explicit assumptions and clarifying questions. Option 2 tracks a running budget but excludes transport, omits lodging for nights beyond day 1, and its itemized items are sparse, leaving a misleading $2,100 'remaining' figure.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 4, ""task_dimension_3"": 4, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",5.9,4.7,True
+9,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options omit the critical SFO-Tokyo flight cost (roughly $700-1200), which is a major realism gap. Option 1 provides a fuller budget breakdown that at least sums to a total within budget, includes explicit hotel/transport assumptions, and lists a clearer set of assumptions and clarifying questions, making it more complete and professional than Option 2, which never accounts for flights or Tokyo transit and leaves a dangling unallocated budget."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.09,
+  ""option_2_average"": 5.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options omit the critical SFO-Tokyo flight cost (roughly $700-1200), which is a major realism gap. Option 1 provides a fuller budget breakdown that at least sums to a total within budget, includes explicit hotel/transport assumptions, and lists a clearer set of assumptions and clarifying questions, making it more complete and professional than Option 2, which never accounts for flights or Tokyo transit and leaves a dangling unallocated budget.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.09,5.0,True
+6,9,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options omit the critical flight cost (a major SF-Tokyo expense) and neither fully covers customs/regulations or rail-pass advice, but Option 2 explicitly reconciles against the $2,500 budget with a plausible category breakdown, while Option 1's $730 total ignores flights entirely and gives no budget confirmation, making its arithmetic misleading. Option 1 has slightly better daily detail (morning/afternoon/evening), but Option 2 better handles the budget-awareness and uncertainty requirements central to the task."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.55,
+  ""option_2_average"": 5.55
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both options omit the critical flight cost (a major SF-Tokyo expense) and neither fully covers customs/regulations or rail-pass advice, but Option 2 explicitly reconciles against the $2,500 budget with a plausible category breakdown, while Option 1's $730 total ignores flights entirely and gives no budget confirmation, making its arithmetic misleading. Option 1 has slightly better daily detail (morning/afternoon/evening), but Option 2 better handles the budget-awareness and uncertainty requirements central to the task.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 3, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 7, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 4, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",5.55,5.55,True

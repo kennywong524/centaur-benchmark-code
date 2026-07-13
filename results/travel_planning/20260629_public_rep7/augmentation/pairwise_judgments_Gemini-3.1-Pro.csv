@@ -1,0 +1,1160 @@
+left_idx,right_idx,replicate_id,judgment,judge_model,judge_label,winner,short_rationale,option_1_scores_json,option_2_scores_json,option_1_average,option_2_average,parse_ok
+1,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to place the clarifying questions before the provisional plan and both have significant flaws in their budget arithmetic (particularly omitting or miscalculating hotel costs). Option 1 is chosen because it consistently labels all costs as estimates (as requested), features slightly better formatting, and maintains a more professional travel-agent tone."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 5.36,
+  ""option_2_average"": 4.45
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to place the clarifying questions before the provisional plan and both have significant flaws in their budget arithmetic (particularly omitting or miscalculating hotel costs). Option 1 is chosen because it consistently labels all costs as estimates (as requested), features slightly better formatting, and maintains a more professional travel-agent tone.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 8, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 5}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",5.36,4.45,True
+2,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 successfully follows the explicit instruction to place assumptions and clarifying questions before the provisional plan, whereas Option 2 places them at the end. While both options struggle with cost realism (Option 1 omits flights, Option 2 omits 4 nights of hotel costs), Option 1 maintains a much more professional tone, correct arithmetic for the items listed, and better overall organization."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 5,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 5.45,
+  ""option_2_average"": 4.54
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 successfully follows the explicit instruction to place assumptions and clarifying questions before the provisional plan, whereas Option 2 places them at the end. While both options struggle with cost realism (Option 1 omits flights, Option 2 omits 4 nights of hotel costs), Option 1 maintains a much more professional tone, correct arithmetic for the items listed, and better overall organization.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 4, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 5, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 4, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",5.45,4.54,True
+0,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 successfully follows the negative constraint to place assumptions and clarifying questions before the provisional plan. It also provides a much more realistic budget breakdown that accounts for the full $2,500, whereas Option 1 only accounts for a single night of accommodation and fails the ordering constraint."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 5,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 4.7,
+  ""option_2_average"": 6.5
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 successfully follows the negative constraint to place assumptions and clarifying questions before the provisional plan. It also provides a much more realistic budget breakdown that accounts for the full $2,500, whereas Option 1 only accounts for a single night of accommodation and fails the ordering constraint.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 3, ""general_organization_readability"": 5, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 5}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 4, ""task_dimension_2"": 7, ""task_dimension_3"": 3, ""task_dimension_4"": 5, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",4.7,6.5,True
+0,4,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is better because it includes the flight cost from San Francisco, which is crucial for staying within the $2,500 budget, and provides a highly sensible, geographically optimized itinerary. Option 2 follows the ordering instructions better but completely omits the flight cost, meaning the actual trip would exceed the budget, and features incorrect arithmetic in its summary."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.27,
+  ""option_2_average"": 4.81
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is better because it includes the flight cost from San Francisco, which is crucial for staying within the $2,500 budget, and provides a highly sensible, geographically optimized itinerary. Option 2 follows the ordering instructions better but completely omits the flight cost, meaning the actual trip would exceed the budget, and features incorrect arithmetic in its summary.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 4, ""task_dimension_3"": 3, ""task_dimension_4"": 8, ""task_dimension_5"": 5, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",5.27,4.81,True
+5,0,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 is slightly better because it actually attempts to provide cost estimates and a budget breakdown, whereas Option 1 completely omits all costs despite the prompt's explicit instructions. However, Option 2 fails to place the clarifying questions before the plan and has flawed budget math (only accounting for one night of hotel)."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 4.45,
+  ""option_2_average"": 4.82
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 is slightly better because it actually attempts to provide cost estimates and a budget breakdown, whereas Option 1 completely omits all costs despite the prompt's explicit instructions. However, Option 2 fails to place the clarifying questions before the plan and has flawed budget math (only accounting for one night of hotel).","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 2, ""task_dimension_2"": 1, ""task_dimension_3"": 2, ""task_dimension_4"": 7, ""task_dimension_5"": 5, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 7, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",4.45,4.82,True
+0,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is better because it includes the flight cost from San Francisco and provides a total estimated budget, whereas Option 2 completely ignores the flight cost and fails to sum the expenses. Both options fail to account for hotel costs beyond the first night, but Option 1's inclusion of the flight makes its budget estimate much more realistic and useful, despite failing the instruction to place assumptions before the plan."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.18,
+  ""option_2_average"": 4.90
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is better because it includes the flight cost from San Francisco and provides a total estimated budget, whereas Option 2 completely ignores the flight cost and fails to sum the expenses. Both options fail to account for hotel costs beyond the first night, but Option 1's inclusion of the flight makes its budget estimate much more realistic and useful, despite failing the instruction to place assumptions before the plan.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 5, ""task_dimension_2"": 4, ""task_dimension_3"": 3, ""task_dimension_4"": 7, ""task_dimension_5"": 5, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 8}",5.18,4.9,True
+7,0,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 is much more practically useful because it provides a real itinerary with specific, geographically sensible Tokyo locations, whereas Option 1 provides a completely generic template with no actual sights named. Both options fail significantly on cost realism by forgetting to include accommodation costs for nights 2-5, and Option 1 additionally double-counts the round-trip flight cost."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 4.45,
+  ""option_2_average"": 5.36
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 is much more practically useful because it provides a real itinerary with specific, geographically sensible Tokyo locations, whereas Option 1 provides a completely generic template with no actual sights named. Both options fail significantly on cost realism by forgetting to include accommodation costs for nights 2-5, and Option 1 additionally double-counts the round-trip flight cost.","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 2, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",4.45,5.36,True
+0,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is better because it includes the flight cost from San Francisco, which is a major component of the budget, whereas Option 2 completely omits the flight. Both options struggle with cost arithmetic and lack specific hotel recommendations, but Option 1 provides a slightly more detailed and geographically sensible daily itinerary."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.09,
+  ""option_2_average"": 4.64
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is better because it includes the flight cost from San Francisco, which is a major component of the budget, whereas Option 2 completely omits the flight. Both options struggle with cost arithmetic and lack specific hotel recommendations, but Option 1 provides a slightly more detailed and geographically sensible daily itinerary.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 4, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",5.09,4.64,True
+2,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 successfully follows the explicit instruction to place assumptions and clarifying questions before the provisional plan, whereas Option 2 places them at the end. Both options struggle with cost realism and completeness (Option 1 omits flight costs, Option 2 omits hotel costs), but Option 1's adherence to the structural constraints makes it slightly better."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.36,
+  ""option_2_average"": 4.91
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 successfully follows the explicit instruction to place assumptions and clarifying questions before the provisional plan, whereas Option 2 places them at the end. Both options struggle with cost realism and completeness (Option 1 omits flight costs, Option 2 omits hotel costs), but Option 1's adherence to the structural constraints makes it slightly better.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 2, ""task_dimension_4"": 5, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 5}",5.36,4.91,True
+3,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 followed the explicit instruction to place assumptions and clarifying questions before the provisional plan, whereas Option 2 placed them at the end. Additionally, Option 1 included accommodation in its budget allocation, while Option 2 completely forgot to account for hotel costs in its estimates."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.55,
+  ""option_2_average"": 3.91
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 followed the explicit instruction to place assumptions and clarifying questions before the provisional plan, whereas Option 2 placed them at the end. Additionally, Option 1 included accommodation in its budget allocation, while Option 2 completely forgot to account for hotel costs in its estimates.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 6, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",5.55,3.91,True
+4,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options struggle significantly with cost realism and arithmetic, with Option 1 missing flights and Option 2 missing hotel costs, and both presenting incorrect sums. However, Option 1 is chosen because it successfully follows the explicit negative constraint to place assumptions and clarifying questions before the provisional plan, whereas Option 2 places them at the end."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.0,
+  ""option_2_average"": 4.7
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options struggle significantly with cost realism and arithmetic, with Option 1 missing flights and Option 2 missing hotel costs, and both presenting incorrect sums. However, Option 1 is chosen because it successfully follows the explicit negative constraint to place assumptions and clarifying questions before the provisional plan, whereas Option 2 places them at the end.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",5.0,4.7,True
+1,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is better because it actually attempts to provide cost estimates and track the budget, whereas Option 2 completely fails to include any numbers or estimates despite claiming to do so. Both options lack specific hotel recommendations and detailed transport advice, but Option 1 is far more practically useful for a budget-aware traveler."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.09,
+  ""option_2_average"": 4.09
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is better because it actually attempts to provide cost estimates and track the budget, whereas Option 2 completely fails to include any numbers or estimates despite claiming to do so. Both options lack specific hotel recommendations and detailed transport advice, but Option 1 is far more practically useful for a budget-aware traveler.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 2, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 3, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 1, ""task_dimension_3"": 2, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 8}",5.09,4.09,True
+6,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 correctly follows the instruction to place assumptions and clarifying questions before the provisional plan, whereas Option 2 places them at the end. Both options fail significantly on cost realism and arithmetic by omitting major expenses (Option 1 misses flights and 4 nights of hotels; Option 2 misses all hotel costs), but Option 1 is slightly better structured."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.18,
+  ""option_2_average"": 4.45
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 correctly follows the instruction to place assumptions and clarifying questions before the provisional plan, whereas Option 2 places them at the end. Both options fail significantly on cost realism and arithmetic by omitting major expenses (Option 1 misses flights and 4 nights of hotels; Option 2 misses all hotel costs), but Option 1 is slightly better structured.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",5.18,4.45,True
+1,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""While Option 1 fails the instruction to place clarifying questions before the plan, it provides a much more specific and geographically sensible itinerary. Both options struggle significantly with cost realism (omitting hotel nights and miscalculating flights), but Option 1's practical usefulness as a travel guide makes it the better overall choice."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.27,
+  ""option_2_average"": 4.72
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"While Option 1 fails the instruction to place clarifying questions before the plan, it provides a much more specific and geographically sensible itinerary. Both options struggle significantly with cost realism (omitting hotel nights and miscalculating flights), but Option 1's practical usefulness as a travel guide makes it the better overall choice.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 2, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 2, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",5.27,4.72,True
+1,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options struggle significantly with cost realism and arithmetic, failing to provide specific hotel recommendations or detailed morning/afternoon/evening breakdowns. Option 1 is slightly better because it at least accounts for the international flight costs, whereas Option 2 completely ignores the flight from San Francisco, rendering its budget estimates useless."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 4,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 4.27,
+  ""option_2_average"": 4.09
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options struggle significantly with cost realism and arithmetic, failing to provide specific hotel recommendations or detailed morning/afternoon/evening breakdowns. Option 1 is slightly better because it at least accounts for the international flight costs, whereas Option 2 completely ignores the flight from San Francisco, rendering its budget estimates useless.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 4, ""task_dimension_5"": 5, ""task_dimension_6"": 4}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 4, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",4.27,4.09,True
+3,2,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is better because it provides a complete budget breakdown that accounts for the full $2,500, including flights and accommodation. Option 2 completely omits flights and accommodation from its budget summary, leaving $1,700 unaccounted for. Both options lack depth in their itineraries and fail to provide specific hotel or transport recommendations, but Option 1 is far more practically useful regarding the budget."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.18,
+  ""option_2_average"": 4.27
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is better because it provides a complete budget breakdown that accounts for the full $2,500, including flights and accommodation. Option 2 completely omits flights and accommodation from its budget summary, leaving $1,700 unaccounted for. Both options lack depth in their itineraries and fail to provide specific hotel or transport recommendations, but Option 1 is far more practically useful regarding the budget.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 6, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",5.18,4.27,True
+4,2,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to provide specific hotel/flight details, morning/afternoon/evening breakdowns, and a complete budget that explicitly includes the flight from SFO. However, Option 1 is slightly better because its categorical budget breakdown provides realistic estimates for ground costs, whereas Option 2's daily estimates are completely unrealistic (e.g., $100 for hotel, transport, and meals combined)."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 3,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 4.9,
+  ""option_2_average"": 4.1
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to provide specific hotel/flight details, morning/afternoon/evening breakdowns, and a complete budget that explicitly includes the flight from SFO. However, Option 1 is slightly better because its categorical budget breakdown provides realistic estimates for ground costs, whereas Option 2's daily estimates are completely unrealistic (e.g., $100 for hotel, transport, and meals combined).","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 3, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",4.9,4.1,True
+2,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is better because it actually attempts to provide cost estimates and a budget summary, whereas Option 2 completely fails to include any numbers or estimates despite claiming to do so. Both options are quite weak on providing specific hotel/transport details and a detailed morning/afternoon/evening breakdown, but Option 1 follows the budget instructions much better."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 3,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 4.8,
+  ""option_2_average"": 3.9
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is better because it actually attempts to provide cost estimates and a budget summary, whereas Option 2 completely fails to include any numbers or estimates despite claiming to do so. Both options are quite weak on providing specific hotel/transport details and a detailed morning/afternoon/evening breakdown, but Option 1 follows the budget instructions much better.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 4, ""task_dimension_3"": 2, ""task_dimension_4"": 3, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 2, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 1, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 5, ""task_dimension_6"": 8}",4.8,3.9,True
+2,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to include the cost of round-trip flights from San Francisco, which is a major oversight for a $2,500 budget. Option 1 is slightly better because it provides a total budget summary and includes daily hotel costs, whereas Option 2 forgets to budget for accommodation after Day 1 and fails to sum the total estimated costs."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 4.7,
+  ""option_2_average"": 4.2
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to include the cost of round-trip flights from San Francisco, which is a major oversight for a $2,500 budget. Option 1 is slightly better because it provides a total budget summary and includes daily hotel costs, whereas Option 2 forgets to budget for accommodation after Day 1 and fails to sum the total estimated costs.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 3, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 2, ""task_dimension_2"": 1, ""task_dimension_3"": 3, ""task_dimension_4"": 5, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",4.7,4.2,True
+2,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options struggle significantly with cost realism and completeness, particularly regarding flights and nightly accommodation. However, Option 1 is better because it actually names specific Tokyo districts and landmarks for the itinerary, whereas Option 2 provides a completely generic and practically useless sightseeing schedule."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 4.63,
+  ""option_2_average"": 4.09
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options struggle significantly with cost realism and completeness, particularly regarding flights and nightly accommodation. However, Option 1 is better because it actually names specific Tokyo districts and landmarks for the itinerary, whereas Option 2 provides a completely generic and practically useless sightseeing schedule.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 5, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 2, ""task_dimension_5"": 5, ""task_dimension_6"": 8}",4.63,4.09,True
+2,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to provide a detailed morning/afternoon/evening itinerary, specific hotel recommendations, and realistic flight costs from SFO. Option 1 is marginally better because its arithmetic is internally consistent, whereas Option 2 provides a budget breakdown that does not sum to its stated total."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 1,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 3.9,
+  ""option_2_average"": 3.8
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to provide a detailed morning/afternoon/evening itinerary, specific hotel recommendations, and realistic flight costs from SFO. Option 1 is marginally better because its arithmetic is internally consistent, whereas Option 2 provides a budget breakdown that does not sum to its stated total.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 3, ""task_dimension_3"": 1, ""task_dimension_4"": 2, ""task_dimension_5"": 5, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 2, ""task_dimension_5"": 5, ""task_dimension_6"": 7}",3.9,3.8,True
+4,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 is better because it correctly includes the cost of round-trip flights from San Francisco in the budget allocation, which is critical for a $2,500 total budget. Option 1 completely omits flights, making its budget unrealistic. Both options lack specific hotel recommendations and detailed daily breakdowns, but Option 2's geographical grouping is slightly more logical."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 4.45,
+  ""option_2_average"": 5.27
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 is better because it correctly includes the cost of round-trip flights from San Francisco in the budget allocation, which is critical for a $2,500 total budget. Option 1 completely omits flights, making its budget unrealistic. Both options lack specific hotel recommendations and detailed daily breakdowns, but Option 2's geographical grouping is slightly more logical.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 6, ""task_dimension_3"": 2, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",4.45,5.27,True
+3,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 successfully includes cost estimates and a budget breakdown, fulfilling the core constraints of the prompt. Option 2 completely fails to provide any cost estimates or budget allocation, despite claiming to do so in its conclusion."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 1,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.7,
+  ""option_2_average"": 4.1
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 successfully includes cost estimates and a budget breakdown, fulfilling the core constraints of the prompt. Option 2 completely fails to provide any cost estimates or budget allocation, despite claiming to do so in its conclusion.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 7, ""task_dimension_3"": 2, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 1, ""task_dimension_3"": 1, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 8}",5.7,4.1,True
+6,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 is better because it successfully accounts for the entire $2,500 budget, including the crucial cost of round-trip flights from San Francisco. Both options fail to provide specific hotel recommendations or morning/afternoon/evening breakdowns, but Option 2's budget realism makes it significantly more useful."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 4.54,
+  ""option_2_average"": 5.45
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 is better because it successfully accounts for the entire $2,500 budget, including the crucial cost of round-trip flights from San Francisco. Both options fail to provide specific hotel recommendations or morning/afternoon/evening breakdowns, but Option 2's budget realism makes it significantly more useful.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 3, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 7, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",4.54,5.45,True
+3,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides a much more specific and geographically sensible itinerary, naming actual Tokyo districts and landmarks. Option 2 is extremely vague (e.g., 'Sightseeing in Tokyo') and contains major budgeting errors, such as double-counting the $800 round-trip flight and omitting accommodation costs for most nights."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.7,
+  ""option_2_average"": 3.9
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 provides a much more specific and geographically sensible itinerary, naming actual Tokyo districts and landmarks. Option 2 is extremely vague (e.g., 'Sightseeing in Tokyo') and contains major budgeting errors, such as double-counting the $800 round-trip flight and omitting accommodation costs for most nights.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 6, ""task_dimension_3"": 2, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 2, ""task_dimension_5"": 5, ""task_dimension_6"": 8}",5.7,3.9,True
+8,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options are quite basic and fail to provide specific hotel recommendations, detailed transit advice, or morning/afternoon/evening breakdowns. However, Option 2 is better because its budget allocation correctly includes a realistic flight estimate ($800) and perfectly sums to the $2,500 limit, whereas Option 1's budget math is inconsistent and completely misses realistic flight costs."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 4.54,
+  ""option_2_average"": 5.09
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options are quite basic and fail to provide specific hotel recommendations, detailed transit advice, or morning/afternoon/evening breakdowns. However, Option 2 is better because its budget allocation correctly includes a realistic flight estimate ($800) and perfectly sums to the $2,500 limit, whereas Option 1's budget math is inconsistent and completely misses realistic flight costs.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 6, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",4.54,5.09,True
+4,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is better because it actually provides the requested cost estimates and a budget breakdown, whereas Option 2 completely omits all costs despite claiming to have included them. Both options fail to include specific hotel recommendations or account for the flight from SFO in the budget, but Option 1 follows the instructions much more closely."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.8,
+  ""option_2_average"": 4.5
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is better because it actually provides the requested cost estimates and a budget breakdown, whereas Option 2 completely omits all costs despite claiming to have included them. Both options fail to include specific hotel recommendations or account for the flight from SFO in the budget, but Option 1 follows the instructions much more closely.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 4, ""task_dimension_2"": 4, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 2, ""task_dimension_2"": 1, ""task_dimension_3"": 2, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 8}",5.8,4.5,True
+4,6,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options fail to account for the cost of flights from San Francisco and lack specific hotel recommendations. However, Option 2 provides a much more geographically sensible itinerary, grouping eastern Tokyo sights on Day 2 and western Tokyo sights on Day 3, making it practically more useful than Option 1's scattered plan."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 4.63,
+  ""option_2_average"": 5.09
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options fail to account for the cost of flights from San Francisco and lack specific hotel recommendations. However, Option 2 provides a much more geographically sensible itinerary, grouping eastern Tokyo sights on Day 2 and western Tokyo sights on Day 3, making it practically more useful than Option 1's scattered plan.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",4.63,5.09,True
+4,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides a much more useful and specific itinerary, naming actual locations and attractions in Tokyo. While Option 1 fails to include the flight cost in its budget (a significant oversight), Option 2 provides a completely generic itinerary with no actual destinations named and confusingly double-charges for the flight."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.8,
+  ""option_2_average"": 4.0
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 provides a much more useful and specific itinerary, naming actual locations and attractions in Tokyo. While Option 1 fails to include the flight cost in its budget (a significant oversight), Option 2 provides a completely generic itinerary with no actual destinations named and confusingly double-charges for the flight.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 5, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 3, ""task_dimension_3"": 2, ""task_dimension_4"": 1, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",5.8,4.0,True
+8,4,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to accurately account for the cost of flights from San Francisco and have significant arithmetic errors in their budget breakdowns. Option 1 is chosen because its daily itinerary is much more geographically sensible (grouping Asakusa with Skytree, and Shibuya with Harajuku) compared to Option 2, which has the traveler bouncing across the city."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 3,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 4.72,
+  ""option_2_average"": 4.27
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to accurately account for the cost of flights from San Francisco and have significant arithmetic errors in their budget breakdowns. Option 1 is chosen because its daily itinerary is much more geographically sensible (grouping Asakusa with Skytree, and Shibuya with Harajuku) compared to Option 2, which has the traveler bouncing across the city.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 1, ""task_dimension_3"": 3, ""task_dimension_4"": 3, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",4.72,4.27,True
+6,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is better because it actually attempts to provide cost estimates for the itinerary, whereas Option 2 completely fails to include any costs despite claiming to have done so. Both options fail to account for the flight from San Francisco in the budget, but Option 1 is much closer to following the instructions."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 3,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.7,
+  ""option_2_average"": 4.0
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is better because it actually attempts to provide cost estimates for the itinerary, whereas Option 2 completely fails to include any costs despite claiming to have done so. Both options fail to account for the flight from San Francisco in the budget, but Option 1 is much closer to following the instructions.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 8, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 2, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 2, ""task_dimension_2"": 1, ""task_dimension_3"": 2, ""task_dimension_4"": 7, ""task_dimension_5"": 3, ""task_dimension_6"": 8}",5.7,4.0,True
+5,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 fails to include the requested budget estimates, but provides a geographically sensible and usable itinerary. Option 2 attempts the budget but uses illogical accounting (charging for a round-trip flight twice and only one night of accommodation) and provides a completely vague, unusable itinerary."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 1,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 4.8,
+  ""option_2_average"": 3.4
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 fails to include the requested budget estimates, but provides a geographically sensible and usable itinerary. Option 2 attempts the budget but uses illogical accounting (charging for a round-trip flight twice and only one night of accommodation) and provides a completely vague, unusable itinerary.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 1, ""task_dimension_3"": 2, ""task_dimension_4"": 7, ""task_dimension_5"": 5, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 1, ""task_dimension_4"": 2, ""task_dimension_5"": 4, ""task_dimension_6"": 6}",4.8,3.4,True
+8,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is better because it actually attempts to provide the requested budget estimates and breakdown, whereas Option 2 completely omits all costs while falsely claiming they are included. Both options struggle with cost realism (Option 1 misses the realistic cost of a flight from SFO and has bad arithmetic) and lack specific hotel recommendations, but Option 1 follows the instructions much more closely."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 3,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.0,
+  ""option_2_average"": 3.55
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is better because it actually attempts to provide the requested budget estimates and breakdown, whereas Option 2 completely omits all costs while falsely claiming they are included. Both options struggle with cost realism (Option 1 misses the realistic cost of a flight from SFO and has bad arithmetic) and lack specific hotel recommendations, but Option 1 follows the instructions much more closely.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 2, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 1, ""task_dimension_3"": 2, ""task_dimension_4"": 5, ""task_dimension_5"": 3, ""task_dimension_6"": 7}",5.0,3.55,True
+7,6,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options fail significantly on cost realism and arithmetic, as both only account for one night of accommodation, and Option 1 double-charges the round-trip flight while Option 2 omits it entirely. However, Option 2 is chosen because it actually provides a geographically sensible Tokyo itinerary with specific locations, whereas Option 1 provides a uselessly vague template."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 3.8,
+  ""option_2_average"": 5.5
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options fail significantly on cost realism and arithmetic, as both only account for one night of accommodation, and Option 1 double-charges the round-trip flight while Option 2 omits it entirely. However, Option 2 is chosen because it actually provides a geographically sensible Tokyo itinerary with specific locations, whereas Option 1 provides a uselessly vague template.","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 2, ""task_dimension_4"": 2, ""task_dimension_5"": 5, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 2, ""task_dimension_3"": 4, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",3.8,5.5,True
+6,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options egregiously fail to include the cost of round-trip flights from San Francisco in the budget, which is a critical oversight. However, Option 1 is slightly better because its itinerary is more detailed and it avoids the contradictory budget arithmetic present in Option 2."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 1,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.18,
+  ""option_2_average"": 4.45
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options egregiously fail to include the cost of round-trip flights from San Francisco in the budget, which is a critical oversight. However, Option 1 is slightly better because its itinerary is more detailed and it avoids the contradictory budget arithmetic present in Option 2.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 1, ""task_dimension_3"": 3, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 8}",5.18,4.45,True
+8,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to provide specific hotel recommendations, detailed transit guidance, and a morning/afternoon/evening breakdown. However, Option 1 provides a geographically sensible list of specific attractions, whereas Option 2 provides almost no specific locations and double-counts the flight cost."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 2,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 1,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.09,
+  ""option_2_average"": 3.64
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to provide specific hotel recommendations, detailed transit guidance, and a morning/afternoon/evening breakdown. However, Option 1 provides a geographically sensible list of specific attractions, whereas Option 2 provides almost no specific locations and double-counts the flight cost.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 2, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 1, ""task_dimension_4"": 1, ""task_dimension_5"": 5, ""task_dimension_6"": 8}",5.09,3.64,True

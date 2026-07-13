@@ -1,0 +1,7 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1.  **Requirements Check:** First, verify the core task requirements. The output must include exactly three bullish and three bearish trends for natural gas prices in 2026. It must also incorporate discussion of specified factors (supply, demand, etc.) and conclude with a brief, high-level summary for investors. Crucially, ensure the response remains a briefing for a client, adopting an appropriate professional tone.
+
+2.  **Plan & Structure:** Outline the response's structure. A logical flow would be: an introductory sentence framing the analysis, two distinct body sections for the bullish and bearish trends (each containing three items), and a concise conclusion. For each trend, plan to explicitly link it to one or more of the provided influencing factors (e.g., a bullish trend driven by LNG export demand and infrastructure).
+
+3.  **Draft -> Self-Review -> Finalize:** Compose the draft according to the structure. Adhere strictly to the requirement of three trends per category. After drafting, perform a self-review to check for clarity, ensure all mandated elements are present and properly integrated, and confirm the tone is suitable for a client briefing. Finally, refine the language for conciseness and impact before finalizing.

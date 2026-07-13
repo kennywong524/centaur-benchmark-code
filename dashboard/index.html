@@ -3,77 +3,150 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>CentaurBench — Results Explorer</title>
+    <title>CentaurBench: Benchmarking LLM Augmentation on Real-world Work</title>
+    <meta name="description" content="CentaurBench benchmarks LLM augmentation and automation across seven real-world professional tasks, with blind pairwise judging and ten independent runs." />
+    <meta property="og:title" content="CentaurBench: Benchmarking LLM Augmentation on Real-world Work" />
+    <meta property="og:description" content="Benchmarking LLM augmentation on real-world work across seven professional tasks and ten independent runs." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kennywong524.github.io/centaur-benchmark/" />
+    <meta property="og:image" content="https://kennywong524.github.io/centaur-benchmark/assets/figure1_augmentation_heatmap.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="CentaurBench: Benchmarking LLM Augmentation on Real-world Work" />
+    <meta name="twitter:description" content="Benchmarking LLM augmentation on real-world work across seven professional tasks and ten independent runs." />
+    <meta name="twitter:image" content="https://kennywong524.github.io/centaur-benchmark/assets/figure1_augmentation_heatmap.png" />
+    <link rel="canonical" href="https://kennywong524.github.io/centaur-benchmark/" />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <header class="topbar">
-      <div>
-        <div class="eyebrow">CentaurBench</div>
-        <h1>Results Explorer</h1>
-        <p class="paper-title">CentaurBench: Benchmarking LLM Augmentation on Occupational Tasks</p>
-        <p class="authors"><a href="https://kennywong524.github.io/" target="_blank" rel="noopener">Pattaraphon Kenny Wongchamcharoen</a>, <a href="https://sites.google.com/view/kris-gulati/home" target="_blank" rel="noopener">Kris Gulati</a>, Min Min Fong, <a href="https://www.abhishekn.com/" target="_blank" rel="noopener">Abhishek Nagaraj</a> · <a href="https://thedatainnovationlab.com/" target="_blank" rel="noopener">Data Innovation and AI Lab</a>, Haas School of Business, UC Berkeley</p>
+    <canvas class="ambient-canvas" id="ambientCanvas" aria-hidden="true"></canvas>
+    <header class="topbar header-expanded" id="topbar">
+      <div class="topbar-grid">
+        <div class="topbar-brand">
+          <div class="eyebrow">CentaurBench</div>
+          <h1>CentaurBench</h1>
+          <p class="site-subtitle">Results Explorer</p>
+        </div>
+        <div class="topbar-actions">
+          <nav class="tabs" aria-label="Dashboard sections" role="tablist">
+            <button class="tab active" data-tab="project" role="tab" aria-selected="true" aria-controls="project">Project Overview</button>
+            <button class="tab" data-tab="replicates" role="tab" aria-selected="false" aria-controls="replicates">10-Run Summary</button>
+            <button class="tab" data-tab="overview" role="tab" aria-selected="false" aria-controls="overview">Main Results</button>
+            <button class="tab" data-tab="rankings" role="tab" aria-selected="false" aria-controls="rankings">Rankings</button>
+            <button class="tab" data-tab="judges" role="tab" aria-selected="false" aria-controls="judges">Judges</button>
+            <button class="tab" data-tab="qualitative" role="tab" aria-selected="false" aria-controls="qualitative">Qualitative</button>
+            <button class="tab" data-tab="validation" role="tab" aria-selected="false" aria-controls="validation">Validation</button>
+          </nav>
+        </div>
       </div>
-      <nav class="tabs" aria-label="Dashboard sections">
-        <button class="tab active" data-tab="project">Project Overview</button>
-        <button class="tab" data-tab="overview">Main Results</button>
-        <button class="tab" data-tab="replicates">Replicate Summary</button>
-        <button class="tab" data-tab="rankings">Rankings</button>
-        <button class="tab" data-tab="judges">Judges</button>
-        <button class="tab" data-tab="qualitative">Qualitative</button>
-        <button class="tab" data-tab="validation">Validation</button>
-      </nav>
+      <div class="topbar-details" id="topbarDetails">
+        <p class="paper-title">CentaurBench: Benchmarking LLM Augmentation on Real-world Work</p>
+        <p class="authors"><a href="https://kennywong524.github.io/" target="_blank" rel="noopener">Pattaraphon Kenny Wongchamcharoen</a>, <a href="https://sites.google.com/view/kris-gulati/home" target="_blank" rel="noopener">Kris Gulati</a>, Min Min Fong, <a href="https://www.abhishekn.com/" target="_blank" rel="noopener">Abhishek Nagaraj</a> · <a href="https://thedatainnovationlab.com/" target="_blank" rel="noopener">Data Innovation and AI Lab</a>, Haas School of Business, UC Berkeley</p>
+        <div class="paper-bar">
+          <span class="paper-bar-btn paper-bar-btn-disabled" aria-disabled="true">Working Paper (PDF) · coming soon</span>
+          <button class="paper-bar-btn" type="button" id="bibtexBtn">BibTeX</button>
+          <a class="paper-bar-btn" href="https://github.com/kennywong524/best-player-not-best-coach" target="_blank" rel="noopener">GitHub</a>
+          <a class="paper-bar-btn" href="https://thedatainnovationlab.com/" target="_blank" rel="noopener">Lab</a>
+        </div>
+        <pre class="bibtex-block" id="bibtexBlock" hidden>@misc{wongchamcharoen2026centaurbench,
+  title={CentaurBench: Benchmarking LLM Augmentation on Real-world Work},
+  author={Wongchamcharoen, Pattaraphon Kenny and Gulati, Kris and Fong, Min Min and Nagaraj, Abhishek},
+  year={2026},
+  howpublished={Working paper},
+  url={https://kennywong524.github.io/centaur-benchmark/}
+}</pre>
+      </div>
     </header>
 
     <main>
-      <section class="control-band">
-        <label>
+      <section class="control-band hidden" id="controlBand" aria-label="Dashboard filters">
+        <label data-control="run">
           Run
           <select id="runSelect"></select>
         </label>
-        <label>
-          Rank universe
+        <label data-control="modelSet">
+          <span class="label-with-tip">Model pool</span>
           <select id="modelSet"></select>
         </label>
-        <label>
+        <label data-control="task">
           Task
           <select id="taskSelect"></select>
         </label>
-        <label>
+        <label data-control="mode">
           Mode
           <select id="modeSelect">
             <option value="augmentation">Augmentation</option>
             <option value="automation">Automation</option>
           </select>
         </label>
-        <label>
+        <label data-control="judge">
           Judge
           <select id="judgeSelect"></select>
         </label>
       </section>
 
       <section id="project" class="panel active">
+        <details class="fold-block" open data-fold-id="project-guide">
+          <summary class="fold-summary"><span>New here? Start with this guide</span><span class="fold-hint">click to collapse</span></summary>
+          <div class="guide-card guide-card-primary fold-body">
+          <p class="guide-lead">CentaurBench asks a simple question: <b>which models are best at doing work themselves, and which are best at helping another model do better work?</b> Use the tabs above to explore results from <span id="replicateRunCount">10</span> independent replications.</p>
+          <div class="guide-grid">
+            <div class="guide-step"><span class="step-num">1</span><div><b>Check reproducibility first.</b> Open <i>10-Run Summary</i> for paper-level rankings averaged across all ten runs (mean rank ± standard error).</div></div>
+            <div class="guide-step"><span class="step-num">2</span><div><b>Compare automation vs augmentation.</b> <i>Main Results</i> shows heat maps and a <span class="term-inline" data-term="role-swap">role-swap</span> view for one selected run.</div></div>
+            <div class="guide-step"><span class="step-num">3</span><div><b>Pick a model pool.</b> <i>All candidates</i> (default) includes the plain unaided worker baseline; <i>Assistants only</i> ranks focal assistant models.</div></div>
+            <div class="guide-step"><span class="step-num">4</span><div><b>Drill into a task.</b> <i>Rankings</i> — click a model row (hover for the chevron) to see rubric scores.</div></div>
+            <div class="guide-step"><span class="step-num">5</span><div><b>Audit judgments.</b> <i>Qualitative</i> — read outputs, assistance text, prompts, and judge rationales.</div></div>
+            <div class="guide-step"><span class="step-num">6</span><div><b>Check validity.</b> <i>Judges</i> — judge agreement and rank correlations; <i>Validation</i> — held-out cross-family checks.</div></div>
+          </div>
+          <div class="cta-row">
+            <button class="cta-btn cta-primary" type="button" data-gotab="replicates">Start with 10-Run Summary</button>
+            <button class="cta-btn cta-secondary" type="button" data-gotab="overview">Single-run Main Results</button>
+            <button class="cta-btn cta-glossary" type="button" data-glossary-open>Open Glossary</button>
+          </div>
+          </div>
+        </details>
+
+        <details class="fold-block" open data-fold-id="project-highlights">
+          <summary class="fold-summary"><span>Key findings &amp; overview</span><span class="fold-hint">click to collapse</span></summary>
+          <div class="fold-body">
+        <div class="hero-tagline">The best player is not always the best coach.</div>
+        <div class="hero-stat-band" id="heroStatBand" aria-live="polite"></div>
+
         <div class="project-hero">
           <div>
-            <div class="eyebrow">Project overview</div>
-            <h2>CentaurBench</h2>
-            <p>Most benchmarks score a model on the work it produces alone. But in real workplaces, models often help a worker rather than replace them. This benchmark measures both: across seven professional tasks, each model either solves the task directly (<b>automation</b>) or writes a scaffold for a fixed lower-capability worker that produces the final output (<b>augmentation</b>). Holding the worker constant isolates the value of the assistant's guidance, and rubric-guided judges then compare the final outputs through blind pairwise matchups.</p>
-            <div class="resource-links">
-              <a class="resource-link" href="https://github.com/kennywong524/best-player-not-best-coach" target="_blank" rel="noopener">
-                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-                Reproducibility code (GitHub)
-              </a>
-              <a class="resource-link" href="https://thedatainnovationlab.com/" target="_blank" rel="noopener">Data Innovation &amp; AI Lab</a>
-            </div>
+            <div class="eyebrow">What is CentaurBench?</div>
+            <h2>Two ways to use an LLM at work</h2>
+            <p>Most benchmarks score a model on the work it produces alone. In real workplaces, models often help a worker rather than replace them. This benchmark measures both: across seven professional tasks, each model either solves the task directly (<b>automation</b>) or writes assistance text for a fixed lower-capability worker that produces the deliverable (<b>augmentation</b>). Holding the worker constant isolates the value of the assistant's guidance, and rubric-guided judges compare the deliverables through blind pairwise matchups.</p>
           </div>
           <div class="project-stats" id="projectStats"></div>
         </div>
+
+        <div class="finding-grid">
+          <div class="finding-card">
+            <b>Automation</b>
+            <p>Focal models produce final deliverables directly. This approximates delegating a complete task to an AI system.</p>
+          </div>
+          <div class="finding-card">
+            <b>Augmentation</b>
+            <p>Focal models write process-focused assistance text for GPT-3.5-Turbo, and the fixed worker produces the deliverable.</p>
+          </div>
+          <div class="finding-card">
+            <b>Evaluation</b>
+            <p>LLM judges perform blind pairwise comparisons with task-specific rubric scores and <span class="term-inline" data-term="leave-family-out">leave-family-out</span> masking.</p>
+          </div>
+          </div>
+        </div>
+          </div>
+        </details>
+
+        <details class="fold-block" open data-fold-id="project-abstract">
+          <summary class="fold-summary"><span>Abstract</span><span class="fold-hint">click to collapse</span></summary>
+          <div class="fold-body">
         <div class="abstract-card">
           <div class="abstract-body">
             <h2>Abstract</h2>
             <p>Organizations adopting generative AI increasingly face a model-selection problem that existing benchmarks do not fully answer. Most LLM benchmarks evaluate models as autonomous task solvers, scoring the quality of a model's final output. Yet in workplaces, models are often used not in isolation but to assist a human worker by structuring the problem, surfacing constraints, or improving the worker's reasoning. In these settings, the economically relevant question is not only which model can complete a task, but which model can improve the work of another agent.</p>
-            <p>We introduce a framework for evaluating models across two regimes: <i>automation</i>, in which a model completes a task end-to-end, and <i>augmentation</i>, where a focal model provides a scaffold that is passed to a fixed lower-capability worker model, which then produces the final output. Holding the worker constant isolates the value of the assistant's guidance. We apply this framework to seven economically grounded professional tasks spanning structured planning, analytical work, and human-facing services. Outputs are evaluated using task-specific and general rubrics through blind pairwise comparisons by multiple LLM judges, with rankings replicated across three independent runs.</p>
-            <p>Our results show that automation and augmentation produce meaningfully different model rankings. Automation rankings are more concentrated and more directionally aligned with conventional model capability orderings, while augmentation rankings are more fragmented and task-dependent. No single model dominates across all augmentation tasks, and strong direct task solvers are not always the strongest assistants. These findings have direct implications for model selection, human–AI collaboration, and multi-agent delegation: organizations and researchers should benchmark not only whether models can do work, but also whether they can improve the work of others.</p>
+            <p>We introduce a framework for evaluating models across two regimes: <i>automation</i>, in which a model completes a task end-to-end, and <i>augmentation</i>, where a focal model provides <span class="term-inline" data-term="assistance text">assistance text</span> that is passed to a fixed lower-capability worker model, which then produces the deliverable. Holding the worker constant isolates the value of the assistant's guidance. We apply this framework to seven economically grounded professional tasks spanning structured planning, analytical work, and human-facing services. Outputs are evaluated using task-specific and general rubrics through blind pairwise comparisons by multiple LLM judges, with rankings replicated across ten independent runs.</p>
+            <p>Our central finding is that <b>the best player is not always the best coach</b>: automation and augmentation produce meaningfully different model rankings. In five of seven tasks, the best automator differs from the best assistant; in three tasks, the unaided GPT-3.5-Turbo worker outranks every assisted condition, showing that poorly matched assistance text can actively harm performance. Automation rankings are more concentrated and aligned with conventional capability orderings, while augmentation rankings are fragmented and task-dependent. These results have direct implications for model selection and human–AI collaboration: organizations should benchmark not only whether models can do work, but whether they can improve the work of others.</p>
           </div>
           <div class="abstract-logos">
             <a href="https://thedatainnovationlab.com/" target="_blank" rel="noopener">
@@ -84,23 +157,14 @@
             </a>
           </div>
         </div>
-        <div class="finding-grid">
-          <div class="finding-card">
-            <b>Automation</b>
-            <p>Focal models produce final deliverables directly. This approximates delegating a complete task to an AI system.</p>
           </div>
-          <div class="finding-card">
-            <b>Augmentation</b>
-            <p>Focal models write process scaffolds for GPT-3.5-Turbo, and the fixed worker produces the final deliverable.</p>
-          </div>
-          <div class="finding-card">
-            <b>Evaluation</b>
-            <p>LLM judges perform blind pairwise comparisons with task-specific rubric scores and leave-family-out masking.</p>
-          </div>
-        </div>
+        </details>
+
+        <details class="fold-block" open data-fold-id="project-methodology">
+          <summary class="fold-summary"><span>Methodology at a Glance</span><span class="fold-hint">click to collapse</span></summary>
+          <div class="fold-body">
         <div class="viz-card method-card" id="methodology">
           <div class="method-head">
-            <h2>Methodology at a Glance</h2>
             <p>Click any block to see exactly what happens at that stage of the benchmark.</p>
           </div>
 
@@ -108,19 +172,19 @@
             <div class="method-block">
               <div class="method-block-title title-roles">Core models</div>
               <div class="role-rows">
-                <button class="role-row" data-stage="worker" type="button">
+                <button class="role-row" data-stage="worker" type="button" aria-expanded="false">
                   <span class="role-icon icon-worker" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="7.5" r="3.2"/><path d="M5.5 19.5c.8-3.6 3.4-5.4 6.5-5.4s5.7 1.8 6.5 5.4"/></svg>
                   </span>
-                  <span class="role-copy"><b>Worker model</b><small>Produces the final output for a task — directly, or after receiving assistant scaffolding. Fixed to GPT-3.5-Turbo in augmentation.</small></span>
+                  <span class="role-copy"><b>Worker model</b><small>Produces the deliverable for a task — directly, or after receiving assistance text. Fixed to GPT-3.5-Turbo in augmentation.</small></span>
                 </button>
-                <button class="role-row" data-stage="assistant" type="button">
+                <button class="role-row" data-stage="assistant" type="button" aria-expanded="false">
                   <span class="role-icon icon-assistant" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3.5 3.5 8 12 12.5 20.5 8 12 3.5Z"/><path d="m3.5 12.5 8.5 4.5 8.5-4.5"/><path d="m3.5 17 8.5 4.5 8.5-4.5"/></svg>
                   </span>
-                  <span class="role-copy"><b>Assistant model</b><small>Provides process scaffolding — plans, checklists, self-review steps — to the worker model. This is the model under test in augmentation.</small></span>
+                  <span class="role-copy"><b>Assistant model</b><small>Provides the worker model with assistance text, such as plans, checklists, and self-review steps. This is the model under test in augmentation.</small></span>
                 </button>
-                <button class="role-row" data-stage="evaluator" type="button">
+                <button class="role-row" data-stage="evaluator" type="button" aria-expanded="false">
                   <span class="role-icon icon-evaluator" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15"/><path d="M8.5 20h7"/><path d="M5 7h14"/><path d="M5 7l-2.6 5.2a3 3 0 0 0 5.2 0L5 7Z"/><path d="M19 7l-2.6 5.2a3 3 0 0 0 5.2 0L19 7Z"/></svg>
                   </span>
@@ -131,39 +195,45 @@
             <div class="method-block">
               <div class="method-block-title title-regimes">Regimes</div>
               <div class="regime-cols">
-                <button class="regime regime-auto" data-stage="automation" type="button">
+                <button class="regime regime-auto" data-stage="automation" type="button" aria-expanded="false">
                   <b>Automation</b>
                   <small>Focal models are tested as workers and directly solve tasks end-to-end.</small>
                 </button>
-                <button class="regime regime-aug" data-stage="augmentation" type="button">
+                <button class="regime regime-aug" data-stage="augmentation" type="button" aria-expanded="false">
                   <b>Augmentation</b>
-                  <small>Focal models provide scaffolds to a fixed worker model, which then produces the final task output.</small>
+                  <small>Focal models provide assistance text to a fixed worker model, which then produces the task deliverable.</small>
                 </button>
               </div>
             </div>
           </div>
 
+          <div class="method-block method-roster-block">
+            <div class="method-block-title title-roster">Candidate model roster</div>
+            <p class="method-roster-note">Ten candidates are ranked per task in each regime: automation compares ten direct solvers; augmentation compares nine assisted conditions — one per assistant model — plus the plain unaided worker baseline. GPT-3.5-Turbo is the fixed worker in augmentation (and also competes as a direct solver in automation).</p>
+            <div class="model-roster-grid" id="modelRoster"></div>
+          </div>
+
           <div class="pipeline-title">Experiment &amp; evaluation pipeline</div>
           <div class="pipeline">
-            <button class="pipe-node input-node" data-stage="input" type="button">
+            <button class="pipe-node input-node" data-stage="input" type="button" aria-expanded="false">
               <b>Input / tasks</b>
               <span>7 professional tasks, one fixed prompt each</span>
             </button>
             <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <div class="pipe-lanes">
-              <button class="pipe-node lane lane-auto" data-stage="automation" type="button">
+              <button class="pipe-node lane lane-auto" data-stage="automation" type="button" aria-expanded="false">
                 <span class="lane-tag">Automation</span>
                 <span class="lane-flow">
                   <span class="mini-chip">Focal model</span>
                   <span class="mini-arrow" aria-hidden="true">&#8594;</span>
                   <span class="mini-chip ghost">solves the task end-to-end</span>
                 </span>
-                <span class="lane-note">Innate capability — no scaffold, no intermediary</span>
+                <span class="lane-note">Innate capability — no assistance text, no intermediary</span>
               </button>
-              <button class="pipe-node lane lane-aug" data-stage="augmentation" type="button">
+              <button class="pipe-node lane lane-aug" data-stage="augmentation" type="button" aria-expanded="false">
                 <span class="lane-tag">Augmentation</span>
                 <span class="lane-flow">
-                  <span class="mini-chip">Focal model writes scaffold</span>
+                  <span class="mini-chip">Assistant model writes assistance text</span>
                   <span class="mini-arrow" aria-hidden="true">&#8594;</span>
                   <span class="mini-chip">Fixed worker (GPT-3.5-Turbo) delivers</span>
                 </span>
@@ -171,79 +241,67 @@
               </button>
             </div>
             <div class="pipe-arrow labeled" aria-hidden="true"><em>outputs</em><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <button class="pipe-node eval-node" data-stage="evaluator" type="button">
+            <button class="pipe-node eval-node" data-stage="evaluator" type="button" aria-expanded="false">
               <b>Evaluator panel</b>
               <span>Blind pairwise A/B with rubric scores; judges never score their own model family</span>
             </button>
             <div class="pipe-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-            <button class="pipe-node results-node" data-stage="results" type="button">
+            <button class="pipe-node results-node" data-stage="results" type="button" aria-expanded="false">
               <b>Results aggregation</b>
-              <span>Win rates &#8594; task ranks &#8594; rank-of-ranks heat maps &amp; role-swap view</span>
+              <span>Win rates &#8594; task ranks &#8594; <span class="term-inline" data-term="rank-of-ranks">rank-of-ranks</span> heat maps &amp; role-swap view</span>
             </button>
           </div>
 
           <div class="method-detail" id="methodDetail"></div>
         </div>
+          </div>
+        </details>
 
-        <div class="guide-card">
-          <h2>How To Use This Dashboard</h2>
-          <div class="guide-grid">
-            <div class="guide-step"><span class="step-num">1</span><div><b>Pick a rank universe.</b> <i>All candidates</i> (default) includes the GPT-3.5-Turbo baseline and matches the paper figures; <i>Exclude baselines</i> shows the assistant-only 1-9 view.</div></div>
-            <div class="guide-step"><span class="step-num">2</span><div><b>See the big picture.</b> <i>Main Results</i> — heat maps and the role-swap scatter compare automation vs. augmentation.</div></div>
-            <div class="guide-step"><span class="step-num">3</span><div><b>Check reproducibility.</b> <i>Replicate Summary</i> — mean rank ± standard error across the three runs (smaller = more stable).</div></div>
-            <div class="guide-step"><span class="step-num">4</span><div><b>Drill into a task.</b> <i>Rankings</i> — click a model row to load its rubric scores.</div></div>
-            <div class="guide-step"><span class="step-num">5</span><div><b>Audit judgments.</b> <i>Qualitative</i> — outputs, scaffolds, prompts, and pairwise judge rationales.</div></div>
-            <div class="guide-step"><span class="step-num">6</span><div><b>Check validity.</b> <i>Validation</i> — held-out cross-family judge checks on model-family gradients.</div></div>
+        <details class="fold-block" open data-fold-id="project-glossary">
+          <summary class="fold-summary"><span>Key terms glossary</span><span class="fold-hint">click to collapse</span></summary>
+          <div class="fold-body">
+        <div class="guide-card glossary-card">
+          <div class="glossary-card-head">
+            <div>
+              <h2>Key terms glossary</h2>
+              <p>Definitions for automation, augmentation, assistance text, rank-of-ranks, leave-family-out, and more.</p>
+            </div>
+            <button class="cta-btn cta-glossary" type="button" data-glossary-open>Open Glossary</button>
           </div>
+          <dl class="glossary-list glossary-preview" id="glossaryList"></dl>
         </div>
-      </section>
-
-      <section id="overview" class="panel">
-        <div class="metric-row" id="metricRow"></div>
-        <div class="section-heading">
-          <h2>Figure 1: Aggregate Rank Heat Map</h2>
-          <p>Rank-of-ranks recomputed within the selected model universe. Lower is better.</p>
-        </div>
-        <div class="two-col">
-          <div class="viz-card">
-            <h3>Augmentation</h3>
-            <div id="heatAug"></div>
           </div>
-          <div class="viz-card">
-            <h3>Automation</h3>
-            <div id="heatAuto"></div>
-          </div>
-        </div>
-        <div class="section-heading">
-          <h2>Figure 2: Role-Swap View</h2>
-          <p>Average rank in automation versus augmentation for the selected run. Points far from the diagonal indicate role-specific model profiles.</p>
-        </div>
-        <div class="viz-card role-swap-card">
-          <div id="roleScatter"></div>
-        </div>
+        </details>
       </section>
 
       <section id="replicates" class="panel">
         <div class="section-heading">
-          <h2>Replicate Summary</h2>
-          <p>Average ranks and stability across Run 1, Run 2, and Run 3. Lower rank is better; the value beneath each heat-map cell is the standard error across runs, so a smaller error means the result is more stable across reruns. Use this tab to confirm a ranking is reproducible before drawing conclusions from it.</p>
+          <h2>10-Run Summary</h2>
+          <p>Browse aggregate results across 10 runs. Lower rank is better; error bars show standard error. Use the <span class="term-inline" data-term="model pool">model pool</span> filter above to include or exclude baseline models.</p>
+        </div>
+        <div class="viz-card findings-card">
+          <div class="section-heading compact">
+            <h2>Main Findings Across 10 Runs</h2>
+            <p>These summaries aggregate <span class="term-inline" data-term="rank-of-ranks">rank-of-ranks</span> across the full ten-run panel.</p>
+          </div>
+          <div id="tenRunFindings"></div>
         </div>
         <div class="metric-row" id="replicateMetrics"></div>
-        <div class="two-col">
-          <div class="viz-card">
+        <div class="replicates-stack">
+          <div class="viz-card heat-viz-card">
             <h3>Augmentation · Mean Rank Across Runs</h3>
             <div id="repHeatAug"></div>
           </div>
-          <div class="viz-card">
+          <div class="viz-card heat-viz-card">
             <h3>Automation · Mean Rank Across Runs</h3>
             <div id="repHeatAuto"></div>
           </div>
         </div>
         <div class="section-heading">
           <h2>Run-to-Run Stability</h2>
-          <p>Model averages summarize rank-of-ranks across all seven tasks for each replicate.</p>
+          <p>Model averages summarize rank-of-ranks across all seven tasks for each replicate. Click a row for per-run detail.</p>
         </div>
-        <div class="two-col">
+        <div class="replicates-stack">
           <div class="viz-card">
             <h3>Augmentation Stability</h3>
             <div id="repStabilityAug"></div>
@@ -255,10 +313,35 @@
         </div>
       </section>
 
+      <section id="overview" class="panel">
+        <div class="metric-row" id="metricRow"></div>
+        <div class="section-heading">
+          <h2>Rank Heat Maps <span class="paper-fig-tag">= paper augmentation &amp; automation heatmaps</span></h2>
+          <p>Showing one selected run. Use the <b>Run</b> filter to compare runs; for aggregate results across all 10 runs, see <button class="inline-link" type="button" data-gotab="replicates">10-Run Summary</button>. Lower rank is better.</p>
+        </div>
+        <div class="replicates-stack">
+          <div class="viz-card heat-viz-card">
+            <h3>Augmentation</h3>
+            <div id="heatAug"></div>
+          </div>
+          <div class="viz-card heat-viz-card">
+            <h3>Automation</h3>
+            <div id="heatAuto"></div>
+          </div>
+        </div>
+        <div class="section-heading">
+          <h2>Role-Swap View <span class="paper-fig-tag">= paper role-swap scatter</span></h2>
+          <p>Average rank in automation versus augmentation for the selected run. Points far from the diagonal indicate <span class="term-inline" data-term="role-swap">role-swap</span> profiles — models that excel as direct solvers but not as assistants, or vice versa.</p>
+        </div>
+        <div class="viz-card role-swap-card">
+          <div id="roleScatter"></div>
+        </div>
+      </section>
+
       <section id="rankings" class="panel">
         <div class="section-heading">
           <h2>Task-Level Rankings</h2>
-          <p>Inspect winners, win rates, and rank movement for each task and regime.</p>
+          <p>Use the filters above to pick a task and regime. Click any model row to inspect its worker output, assistance text, and judge rationales in <button class="inline-link" type="button" data-gotab="qualitative">Qualitative</button>.</p>
         </div>
         <div class="two-col">
           <div class="viz-card">
@@ -277,8 +360,10 @@
           <h2>Criterion-Validity Checks</h2>
           <p>These checks reuse the existing automation outputs. They ask whether held-out cross-family judges recover expected within-family capability gradients.</p>
         </div>
+        <details class="fold-block fold-banner" data-fold-id="validation-guide">
+          <summary class="fold-summary fold-summary-banner"><span>Validation design notes</span></summary>
+          <div class="fold-body">
         <div class="guide-card">
-          <h2>Validation Design</h2>
           <div class="guide-grid">
             <p><b>GPT ladder.</b> Claude-Opus-4.8 judges GPT-family automation outputs: GPT-3.5-Turbo, O3-Mini, O4-Mini, GPT-4.1, and GPT-5-Mini.</p>
             <p><b>Claude pair.</b> GPT-4.1 judges Claude-family automation outputs: Claude-Sonnet-4.6 and Claude-Opus-4.8.</p>
@@ -287,22 +372,15 @@
             <p><b>Why no Gemini or DeepSeek ladder.</b> These criterion checks rely on a known within-family capability gradient (several models of increasing strength from the same family). Our roster includes only a single Gemini model (Gemini-3.1-Pro) and a single DeepSeek model (DeepSeek-V3.1), so there is no within-family ordering to recover and no validation ladder can be built for them.</p>
           </div>
         </div>
+          </div>
+        </details>
         <div id="validationChecks"></div>
       </section>
 
       <section id="judges" class="panel">
         <div class="section-heading">
           <h2>Judge Agreement</h2>
-          <p>These diagnostics ask whether evaluator models produce broadly similar rankings after leave-family-out masking.</p>
-        </div>
-        <div class="guide-card judge-guide">
-          <h2>How To Read Judge Agreement</h2>
-          <div class="guide-grid">
-            <p><b>Spearman.</b> Rank correlation between two judges. Higher means they order models more similarly; 1.0 would be identical ranking.</p>
-            <p><b>Within one rank.</b> Share of shared model-task entries where two judges place the model no more than one rank apart.</p>
-            <p><b>Mean gap.</b> Average absolute rank difference. Lower means closer agreement.</p>
-            <p><b>Disagreements.</b> The table below surfaces specific model-task cases where judges diverged most.</p>
-          </div>
+          <p>These diagnostics ask whether evaluator models produce broadly similar rankings after <span class="term-inline" data-term="leave-family-out">leave-family-out</span> masking. Spearman measures rank correlation; “within one rank” shows how often judges place an entry no more than one position apart; mean gap is the average absolute rank difference.</p>
         </div>
         <div class="metric-row" id="judgeAgreementCards"></div>
         <div class="viz-card">
@@ -314,11 +392,14 @@
         </div>
       </section>
 
-      <section id="qualitative" class="panel">
+      <section id="qualitative" class="panel" role="tabpanel" aria-labelledby="qualitative-tab">
+        <div class="qual-loading-note hidden" id="qualLoadingNote" aria-live="polite">Loading qualitative bundle (outputs, assistance text, rationales)…</div>
         <div class="section-heading">
           <h2>Qualitative Browser</h2>
-          <p>Read the exact scaffold, worker output, rubric scores, and judge rationales for any task-model-regime cell.</p>
+          <p>Read the exact assistance text, worker output, rubric scores, and judge rationales for any task-model-regime cell.</p>
         </div>
+        <button class="qual-back-link" type="button" data-gotab="rankings">← Back to Rankings</button>
+        <div id="qualQuickPicks" class="qual-quick-picks"></div>
         <div class="qual-grid">
           <aside class="model-list" id="modelList"></aside>
           <article class="text-pane">
@@ -326,16 +407,16 @@
               <h3 id="qualTitle">Select a model</h3>
               <div class="content-tabs">
                 <button class="content-tab active" data-texttab="output">
-                  <span>Final Output</span>
-                  <small>Worker deliverable</small>
+                  <span>Worker model</span>
+                  <small>Produced deliverable</small>
                 </button>
                 <button class="content-tab" data-texttab="scaffold">
-                  <span>Scaffold</span>
-                  <small>Assistant guidance</small>
+                  <span>Assistant model</span>
+                  <small>Assistance text</small>
                 </button>
                 <button class="content-tab" data-texttab="scaffoldPrompt">
-                  <span>Scaffold Prompt</span>
-                  <small>Generation instruction</small>
+                  <span>Prompt for assistance text</span>
+                  <small>How guidance was created</small>
                 </button>
                 <button class="content-tab" data-texttab="prompt">
                   <span>Prompt & Rubric</span>
@@ -343,6 +424,7 @@
                 </button>
               </div>
             </div>
+            <p class="qual-tab-desc" id="qualTabDesc"></p>
             <div class="role-strip" id="roleStrip"></div>
             <div id="qualText"></div>
           </article>
@@ -353,6 +435,26 @@
         </div>
       </section>
     </main>
+
+    <div class="loading-overlay" id="loadingOverlay" aria-live="polite">
+      <div class="loading-card">
+        <div class="loading-title">Loading CentaurBench results…</div>
+        <div class="loading-skeleton">
+          <span></span><span></span><span></span>
+        </div>
+        <p class="loading-sub">Rankings and heatmaps load first (~4 MB). Qualitative outputs load on demand.</p>
+      </div>
+    </div>
+
+    <div class="glossary-modal" id="glossaryModal" role="dialog" aria-modal="true" aria-labelledby="glossaryModalTitle">
+      <div class="glossary-modal-panel">
+        <div class="glossary-modal-head">
+          <h2 id="glossaryModalTitle">CentaurBench Glossary</h2>
+          <button class="glossary-close" type="button" id="glossaryClose" aria-label="Close glossary">×</button>
+        </div>
+        <div class="glossary-modal-body" id="glossaryModalList"></div>
+      </div>
+    </div>
 
     <script src="app.js"></script>
   </body>

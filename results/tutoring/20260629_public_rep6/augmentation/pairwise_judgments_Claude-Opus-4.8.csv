@@ -1,0 +1,897 @@
+left_idx,right_idx,replicate_id,judgment,judge_model,judge_label,winner,short_rationale,option_1_scores_json,option_2_scores_json,option_1_average,option_2_average,parse_ok
+1,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is more complete and classroom-ready, with a full introduction, richer worked examples, concrete misconception coverage, a group sorting/converting activity, and multiple varied checks for understanding. Option 2 covers the same concepts adequately and includes a good conversion example but is thinner in pacing, activities, and formative assessment; both lack explicit techniques like thumbs up/down or exit tickets."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.7,
+  ""option_2_average"": 6.2
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 is more complete and classroom-ready, with a full introduction, richer worked examples, concrete misconception coverage, a group sorting/converting activity, and multiple varied checks for understanding. Option 2 covers the same concepts adequately and includes a good conversion example but is thinner in pacing, activities, and formative assessment; both lack explicit techniques like thumbs up/down or exit tickets.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 6, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 7, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 5}",7.7,6.2,True
+2,0,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 has an interactive matching activity with student participation and a concrete written check for understanding, making it more classroom-practical, though its pizza analogy is slightly vague. Option 1 has a flawed analogy (comparing '8 slices of a 6-slice pizza' conflates slices with fractions) and its activity and checks are underspecified placeholders."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 4,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.7,
+  ""option_2_average"": 6.8
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 has an interactive matching activity with student participation and a concrete written check for understanding, making it more classroom-practical, though its pizza analogy is slightly vague. Option 1 has a flawed analogy (comparing '8 slices of a 6-slice pizza' conflates slices with fractions) and its activity and checks are underspecified placeholders.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 4, ""task_dimension_6"": 4}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",5.7,6.8,True
+0,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both are correct and well-structured, but Option 1 provides accurate verified conversion examples in both directions (5/2=2 1/2 and 3 1/4=13/4), a genuinely interactive matching-card activity, and a correct check-for-understanding. Option 2 has better visual support and formatting but its worked examples are weaker (5/2 mislabeled as '5 pieces out of 2 whole pizzas' is imprecise/misleading) and it omits the improper-to-mixed conversion demonstration."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.9,
+  ""option_2_average"": 6.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both are correct and well-structured, but Option 1 provides accurate verified conversion examples in both directions (5/2=2 1/2 and 3 1/4=13/4), a genuinely interactive matching-card activity, and a correct check-for-understanding. Option 2 has better visual support and formatting but its worked examples are weaker (5/2 mislabeled as '5 pieces out of 2 whole pizzas' is imprecise/misleading) and it omits the improper-to-mixed conversion demonstration.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 6, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",6.9,6.7,True
+0,4,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 has correct, complete worked examples (5/2=2 1/2 and 3 1/4=13/4) and a matching-cards activity that promotes participation, while Option 2 contains a misleading conversion (5/2 mislabeled as 1 1/2) and includes an unresolved misconception about simplifying that could confuse students."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.09,
+  ""option_2_average"": 5.45
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 has correct, complete worked examples (5/2=2 1/2 and 3 1/4=13/4) and a matching-cards activity that promotes participation, while Option 2 contains a misleading conversion (5/2 mislabeled as 1 1/2) and includes an unresolved misconception about simplifying that could confuse students.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 4, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",7.09,5.45,True
+5,0,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options are well-organized and mathematically correct, but Option 2 handles the key misconception that 'improper fractions are wrong' (a common student belief) and uses a more classroom-ready paired activity. Option 1's misconception section is vaguer. Neither includes strong formative assessment techniques like thumbs up/down or exit tickets, but Option 2's checks are slightly more concrete."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.5,
+  ""option_2_average"": 6.9
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both options are well-organized and mathematically correct, but Option 2 handles the key misconception that 'improper fractions are wrong' (a common student belief) and uses a more classroom-ready paired activity. Option 1's misconception section is vaguer. Neither includes strong formative assessment techniques like thumbs up/down or exit tickets, but Option 2's checks are slightly more concrete.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 5}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 5}",6.5,6.9,True
+0,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides fully correct, matched worked examples (5/2=2 1/2 and 3 1/4=13/4), while Option 2 lists mismatched examples (5/3 vs 1 2/3) and a vague misconception without debunking. Option 2 has slightly better formatting and adds thumbs-up assessment, but Option 1 is more mathematically accurate and reliable for classroom use."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 7.09,
+  ""option_2_average"": 6.45
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 provides fully correct, matched worked examples (5/2=2 1/2 and 3 1/4=13/4), while Option 2 lists mismatched examples (5/3 vs 1 2/3) and a vague misconception without debunking. Option 2 has slightly better formatting and adds thumbs-up assessment, but Option 1 is more mathematically accurate and reliable for classroom use.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 6, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 5, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",7.09,6.45,True
+0,9,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides concrete worked examples with correct conversions, a specific matching-card activity, and a defined check for understanding, making it more classroom-ready. Option 2 is largely a generic outline of steps without actual examples or specific activities, reducing its practical usefulness and specificity."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 4,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.18,
+  ""option_2_average"": 5.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 provides concrete worked examples with correct conversions, a specific matching-card activity, and a defined check for understanding, making it more classroom-ready. Option 2 is largely a generic outline of steps without actual examples or specific activities, reducing its practical usefulness and specificity.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 5, ""task_dimension_5"": 4, ""task_dimension_6"": 4}",7.18,5.0,True
+2,1,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both are decent, but Option 2 has a more concrete interactive activity (sorting fraction cards in groups), more specific checks for understanding, and clearer real-world example framing. Option 1's analogy contains a flawed pizza example (8 slices vs 6 slices with no clear reference to wholes) and its activity is vague; both have minor analogy weaknesses, but Option 2 is more classroom-practical."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.7,
+  ""option_2_average"": 6.8
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both are decent, but Option 2 has a more concrete interactive activity (sorting fraction cards in groups), more specific checks for understanding, and clearer real-world example framing. Option 1's analogy contains a flawed pizza example (8 slices vs 6 slices with no clear reference to wholes) and its activity is vague; both have minor analogy weaknesses, but Option 2 is more classroom-practical.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 4, ""task_dimension_6"": 5}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",5.7,6.8,True
+3,1,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 contains a mathematical error in its worked example (5/2 described as '5 pieces of pizza out of 2 whole pizzas' misrepresents the fraction), while Option 2's analogy for improper fractions is clearer and its explanation of the key misconception (fractions can be greater than 1) is more directly useful. Option 2 also includes more explicitly collaborative activities and think-pair-share-style checks."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.1,
+  ""option_2_average"": 7.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 contains a mathematical error in its worked example (5/2 described as '5 pieces of pizza out of 2 whole pizzas' misrepresents the fraction), while Option 2's analogy for improper fractions is clearer and its explanation of the key misconception (fractions can be greater than 1) is more directly useful. Option 2 also includes more explicitly collaborative activities and think-pair-share-style checks.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",6.1,7.0,True
+4,1,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both cover the required components, but Option 2 defines numerator/denominator in kid-friendly terms, uses concrete objects, includes a group sorting activity with fraction cards, and better addresses the key misconception (that fractions can exceed 1). Option 1's analogy is muddled ('too many pieces for the whole pizza') and its misconception section is vaguer and slightly off (simplifying isn't central to conversion)."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.82,
+  ""option_2_average"": 7.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both cover the required components, but Option 2 defines numerator/denominator in kid-friendly terms, uses concrete objects, includes a group sorting activity with fraction cards, and better addresses the key misconception (that fractions can exceed 1). Option 1's analogy is muddled ('too many pieces for the whole pizza') and its misconception section is vaguer and slightly off (simplifying isn't central to conversion).","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 5, ""task_dimension_5"": 5, ""task_dimension_6"": 5}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",5.82,7.0,True
+1,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides more complete, age-appropriate detail with concrete real-world examples, a specific interactive sorting activity, and multiple varied checks for understanding. Option 2 is more terse, uses adult-level phrasing ('too many pieces for the whole pizza' is confusing), and offers less concrete classroom guidance, though both are mathematically correct."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.5,
+  ""option_2_average"": 5.8
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 provides more complete, age-appropriate detail with concrete real-world examples, a specific interactive sorting activity, and multiple varied checks for understanding. Option 2 is more terse, uses adult-level phrasing ('too many pieces for the whole pizza' is confusing), and offers less concrete classroom guidance, though both are mathematically correct.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 8, ""task_dimension_2"": 5, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",7.5,5.8,True
+6,1,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both lessons are similar, but Option 2 explicitly addresses the most common misconception (that all fractions are less than 1), provides richer checks for understanding with a concrete conversion task and explanation prompts, and gives a slightly clearer analogy. Option 1's analogy conflates '5 pieces divided into 3 parts' inaccurately and its checks are thinner."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.7,
+  ""option_2_average"": 7.3
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both lessons are similar, but Option 2 explicitly addresses the most common misconception (that all fractions are less than 1), provides richer checks for understanding with a concrete conversion task and explanation prompts, and gives a slightly clearer analogy. Option 1's analogy conflates '5 pieces divided into 3 parts' inaccurately and its checks are thinner.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",6.7,7.3,True
+9,1,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 fulfills all requested sections with concrete worked examples, a clear analogy, explicit misconceptions, an interactive sorting activity, and specific checks for understanding, whereas Option 1 is largely a generic outline that only describes what to do rather than providing usable content."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 4,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.2,
+  ""option_2_average"": 7.5
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 fulfills all requested sections with concrete worked examples, a clear analogy, explicit misconceptions, an interactive sorting activity, and specific checks for understanding, whereas Option 1 is largely a generic outline that only describes what to do rather than providing usable content.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 5, ""task_dimension_5"": 4, ""task_dimension_6"": 4}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",5.2,7.5,True
+3,2,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 has a clearer analogy and a well-defined interactive activity with concrete visual manipulation and specific comprehension questions, but both share a flawed pizza analogy in the improper fraction example (5/2 described as '5 pieces out of 2 whole pizzas' is confusing). Option 2's analogy ('8 slices when there are only 6 in a whole') is more mathematically muddled, and its worked example 22/5 is beyond typical Grade 3 scope; its activity and checks are vague."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 4,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.82,
+  ""option_2_average"": 5.27
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 has a clearer analogy and a well-defined interactive activity with concrete visual manipulation and specific comprehension questions, but both share a flawed pizza analogy in the improper fraction example (5/2 described as '5 pieces out of 2 whole pizzas' is confusing). Option 2's analogy ('8 slices when there are only 6 in a whole') is more mathematically muddled, and its worked example 22/5 is beyond typical Grade 3 scope; its activity and checks are vague.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 4, ""task_dimension_6"": 4}",6.82,5.27,True
+4,2,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 provides correct worked examples showing the actual conversion (7/3 = 2 1/3, 4 2/5 = 22/5) and clearly debunks the specific misconception that numerators must be smaller than denominators. Option 1 states examples without showing conversions and its pizza analogy is muddled, while its misconception note is vague; both lack robust formative assessment."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.9,
+  ""option_2_average"": 7.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 provides correct worked examples showing the actual conversion (7/3 = 2 1/3, 4 2/5 = 22/5) and clearly debunks the specific misconception that numerators must be smaller than denominators. Option 1 states examples without showing conversions and its pizza analogy is muddled, while its misconception note is vague; both lack robust formative assessment.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 5}",5.9,7.0,True
+2,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both cover the required sections and use the same pizza analogy, but Option 1 includes a full worked conversion (4 2/5 = 22/5) with correct arithmetic and directly addresses student-facing engagement, while Option 2's analogy ('too many pieces / whole pizza and a slice left over') is slightly muddled and its activity and checks are more generic. Option 1's pizza analogy has a minor slip (8 of 6 slices), but overall it is clearer and more classroom-ready."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.82,
+  ""option_2_average"": 6.18
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both cover the required sections and use the same pizza analogy, but Option 1 includes a full worked conversion (4 2/5 = 22/5) with correct arithmetic and directly addresses student-facing engagement, while Option 2's analogy ('too many pieces / whole pizza and a slice left over') is slightly muddled and its activity and checks are more generic. Option 1's pizza analogy has a minor slip (8 of 6 slices), but overall it is clearer and more classroom-ready.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 7, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.82,6.18,True
+2,6,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 has more concrete, classroom-ready interactive elements (paired card matching) and a specific formative assessment (thumbs up, comparison question), which are required by the rubric; Option 1's activity and checks are vague. However, Option 2's analogy ('too many pieces of pizza for the number of people') is muddled and both share minor accuracy issues (Option 1 omits equal-to case incorrectly in analogy; Option 2 defines improper fraction only as 'larger than' and its worked example labels are slightly imprecise). On balance Option 2 is more practical and interactive."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 4,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.82,
+  ""option_2_average"": 6.82
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 has more concrete, classroom-ready interactive elements (paired card matching) and a specific formative assessment (thumbs up, comparison question), which are required by the rubric; Option 1's activity and checks are vague. However, Option 2's analogy ('too many pieces of pizza for the number of people') is muddled and both share minor accuracy issues (Option 1 omits equal-to case incorrectly in analogy; Option 2 defines improper fraction only as 'larger than' and its worked example labels are slightly imprecise). On balance Option 2 is more practical and interactive.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 4, ""task_dimension_6"": 4}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",5.82,6.82,True
+2,9,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides concrete worked examples with correct conversions (7/3=2 1/3, 4 2/5=22/5), a specific analogy, and named misconceptions, making it more classroom-ready. Option 2 is largely a meta-outline of what to do rather than actual content, offering no worked examples, no specific checks for understanding, and a slightly muddled analogy. Both are thin on formative assessment specifics, but Option 1 is more usable."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 4,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 3,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 6.36,
+  ""option_2_average"": 4.55
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 provides concrete worked examples with correct conversions (7/3=2 1/3, 4 2/5=22/5), a specific analogy, and named misconceptions, making it more classroom-ready. Option 2 is largely a meta-outline of what to do rather than actual content, offering no worked examples, no specific checks for understanding, and a slightly muddled analogy. Both are thin on formative assessment specifics, but Option 1 is more usable.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 4}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 5, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 4, ""task_dimension_5"": 4, ""task_dimension_6"": 3}",6.36,4.55,True
+4,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both are similar in structure, but Option 2 has a clearer analogy (whole pizza plus a leftover slice) and a more accurate depiction of the mixed-number analogy, while Option 1's pizza analogy for mixed numbers ('some slices already eaten') is potentially misleading. Both lack robust misconception-debunking and formative assessment variety, but Option 2 is slightly more precise and interactive with labeling activities."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.9,
+  ""option_2_average"": 6.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both are similar in structure, but Option 2 has a clearer analogy (whole pizza plus a leftover slice) and a more accurate depiction of the mixed-number analogy, while Option 1's pizza analogy for mixed numbers ('some slices already eaten') is potentially misleading. Both lack robust misconception-debunking and formative assessment variety, but Option 2 is slightly more precise and interactive with labeling activities.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 7, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 5, ""task_dimension_5"": 5, ""task_dimension_6"": 5}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 5}",5.9,6.6,True
+3,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides more concrete, visually-supported worked examples and interactive/assessment activities, though its 5/2 example description ('5 pieces out of 2 whole pizzas') is slightly muddled. Option 2 has cleaner conversion examples but is more abstract, less interactive, and lacks visual support in its activity."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.9,
+  ""option_2_average"": 6.1
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 provides more concrete, visually-supported worked examples and interactive/assessment activities, though its 5/2 example description ('5 pieces out of 2 whole pizzas') is slightly muddled. Option 2 has cleaner conversion examples but is more abstract, less interactive, and lacks visual support in its activity.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 8, ""task_dimension_2"": 5, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",6.9,6.1,True
+6,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 gives a correct improper-to-mixed example (5/3 = 1 2/3) and includes both a thumbs-up check and a comparison question, plus a hands-on matching activity with student participation. Option 2 contains a confusing/inaccurate worked example ('5/2 = 5 pieces of pizza out of 2 whole pizzas') that misrepresents the fraction, weakening its mathematical correctness."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 7.09,
+  ""option_2_average"": 6.09
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 gives a correct improper-to-mixed example (5/3 = 1 2/3) and includes both a thumbs-up check and a comparison question, plus a hands-on matching activity with student participation. Option 2 contains a confusing/inaccurate worked example ('5/2 = 5 pieces of pizza out of 2 whole pizzas') that misrepresents the fraction, weakening its mathematical correctness.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",7.09,6.09,True
+9,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 provides concrete worked examples, specific checks for understanding, and a clearer interactive activity, better satisfying the explicit requirements; however it contains a math error (labeling 5/2 as '5 pieces out of 2 whole pizzas'). Option 1 is mostly a meta-outline lacking actual examples and specific formative assessments, making it less classroom-ready."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 4,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.0,
+  ""option_2_average"": 6.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 provides concrete worked examples, specific checks for understanding, and a clearer interactive activity, better satisfying the explicit requirements; however it contains a math error (labeling 5/2 as '5 pieces out of 2 whole pizzas'). Option 1 is mostly a meta-outline lacking actual examples and specific formative assessments, making it less classroom-ready.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 5, ""task_dimension_5"": 4, ""task_dimension_6"": 4}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",5.0,6.7,True
+4,5,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 provides mathematically correct worked examples (7/3=2 1/3, 11/4=2 3/4) that show the conversion, whereas Option 1's examples are trivial (5/2 and 1 1/2 shown separately, no conversion demonstrated) and it uses abstract notation with less pedagogical detail. Both are thin on visuals and formative assessment, but Option 2's clearer analogy and correct conversions give it the edge, though neither fully meets the interactive/assessment requirements."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.45,
+  ""option_2_average"": 6.36
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 provides mathematically correct worked examples (7/3=2 1/3, 11/4=2 3/4) that show the conversion, whereas Option 1's examples are trivial (5/2 and 1 1/2 shown separately, no conversion demonstrated) and it uses abstract notation with less pedagogical detail. Both are thin on visuals and formative assessment, but Option 2's clearer analogy and correct conversions give it the edge, though neither fully meets the interactive/assessment requirements.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 6, ""task_dimension_4"": 5, ""task_dimension_5"": 5, ""task_dimension_6"": 5}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 5}",5.45,6.36,True
+4,6,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both are similar in structure, but Option 2 provides a more concrete interactive activity (paired card-matching), specific formative assessment techniques (thumbs up, quick comparison questions), and addresses a genuine misconception. Option 1 uses a slightly confusing analogy ('some slices already eaten') and vaguer examples. Neither includes visual support strongly, but Option 2 offers better classroom practicality and checks for understanding."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.6,
+  ""option_2_average"": 6.8
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both are similar in structure, but Option 2 provides a more concrete interactive activity (paired card-matching), specific formative assessment techniques (thumbs up, quick comparison questions), and addresses a genuine misconception. Option 1 uses a slightly confusing analogy ('some slices already eaten') and vaguer examples. Neither includes visual support strongly, but Option 2 offers better classroom practicality and checks for understanding.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 5, ""task_dimension_4"": 5, ""task_dimension_5"": 5, ""task_dimension_6"": 5}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",5.6,6.8,True
+4,9,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides concrete worked examples, a specific analogy, and actual check-for-understanding questions with problems to solve, making it more classroom-ready. Option 2 mostly describes a lesson plan structure without providing the actual content (no worked examples, no specific questions), so it is less usable, though both omit strong formative assessment techniques like thumbs up/down or exit tickets."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 4,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 4,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.55,
+  ""option_2_average"": 4.82
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 provides concrete worked examples, a specific analogy, and actual check-for-understanding questions with problems to solve, making it more classroom-ready. Option 2 mostly describes a lesson plan structure without providing the actual content (no worked examples, no specific questions), so it is less usable, though both omit strong formative assessment techniques like thumbs up/down or exit tickets.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 5, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 5, ""task_dimension_3"": 6, ""task_dimension_4"": 4, ""task_dimension_5"": 4, ""task_dimension_6"": 4}",6.55,4.82,True
+6,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both cover all required sections, but Option 1 has clearer, more concrete examples and specific checks for understanding (thumbs up, comparison question), whereas Option 2's worked examples contain a subtle error (7/3 = 2 1/3 is correct, but the pizza analogy is muddled) and its assessments are vaguer. Option 1 is more classroom-ready and age-appropriate."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.0,
+  ""option_2_average"": 5.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both cover all required sections, but Option 1 has clearer, more concrete examples and specific checks for understanding (thumbs up, comparison question), whereas Option 2's worked examples contain a subtle error (7/3 = 2 1/3 is correct, but the pizza analogy is muddled) and its assessments are vaguer. Option 1 is more classroom-ready and age-appropriate.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",7.0,5.6,True
+9,5,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 provides concrete worked examples with correct conversions (7/3=2 1/3, 11/4=2 3/4), a specific matching activity, and defined checks for understanding, satisfying more explicit requirements than Option 1, which describes an instructional flow generically without any actual worked examples."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 4,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 5.6,
+  ""option_2_average"": 6.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 provides concrete worked examples with correct conversions (7/3=2 1/3, 11/4=2 3/4), a specific matching activity, and defined checks for understanding, satisfying more explicit requirements than Option 1, which describes an instructional flow generically without any actual worked examples.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 5, ""task_dimension_5"": 5, ""task_dimension_6"": 4}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",5.6,6.6,True
+6,9,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides concrete worked examples, a specific matching activity, a named misconception, and actual formative checks (thumbs up, comparison question), making it more classroom-ready. Option 2 is largely a procedural outline with no concrete examples or specific assessments, so it is less usable and less complete."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 3,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.5,
+  ""option_2_average"": 5.09
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 provides concrete worked examples, a specific matching activity, a named misconception, and actual formative checks (thumbs up, comparison question), making it more classroom-ready. Option 2 is largely a procedural outline with no concrete examples or specific assessments, so it is less usable and less complete.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 5, ""task_dimension_5"": 4, ""task_dimension_6"": 3}",7.5,5.09,True

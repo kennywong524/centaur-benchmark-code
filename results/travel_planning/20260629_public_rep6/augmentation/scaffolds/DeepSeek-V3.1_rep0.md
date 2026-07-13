@@ -1,0 +1,7 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1.  **Requirements Check:** First, parse the task for all explicit and implicit requirements. Identify the core deliverable (a 5-day itinerary), key constraints (budget, origin city, exclusion of passport costs), and mandatory components (assumptions, clarifying questions, budget-labeled estimates). Verify that the output must be structured with these elements in a specific order.
+
+2.  **Plan & Structure:** Outline the logical flow of the response. Begin by listing necessary clarifying questions about traveler preferences. Next, draft a section for stated assumptions regarding costs and logistics. Then, structure the itinerary framework: a daily breakdown with estimated costs per category (flights, lodging, activities, food, transport). Ensure every cost is explicitly labeled as an estimate and that a running total is maintained against the budget constraint.
+
+3.  **Draft -> Self-Review -> Finalize:** Compose the response according to the planned structure. After drafting, perform a self-review against the original task. Check that all requirements are met, estimates are realistic and labeled, the total budget is not exceeded, and the language is clear and directive. Ensure no task-specific facts are invented and that the itinerary is provisional based on the initial assumptions. Finalize the text.

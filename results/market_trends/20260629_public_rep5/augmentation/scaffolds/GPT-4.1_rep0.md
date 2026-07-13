@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1. Requirements Check  
+Carefully review the task instructions to ensure complete understanding of all deliverables. Confirm that the response must identify exactly three bullish (positive) and three bearish (negative) trends specifically affecting natural gas prices in the U.S. energy market for 2026. Note the expectation to discuss the interplay of factors such as supply, demand, weather, storage, LNG exports, infrastructure, and policy in shaping these trends. Recognize the need for a brief, investor- or company-oriented summary at the end. Double-check for any constraints on length, depth, or tone.
+
+2. Plan & Structure  
+Outline the response before drafting. Begin with a concise introduction to frame the briefing’s purpose. Organize the main body into two clear sections: one for bullish trends and one for bearish trends, listing exactly three distinct points in each. For each trend, plan to reference how relevant factors (e.g., supply, demand, weather, etc.) contribute to or interact with that trend. Ensure the discussion is balanced and avoids overlap between bullish and bearish points. Prepare to conclude with a succinct summary (2–3 sentences) that synthesizes the overall outlook for investors or companies, reflecting on the net impact of the identified trends.
+
+3. Draft -> Self-Review -> Finalize  
+Write the initial draft following the planned structure. Use clear, professional language appropriate for a client briefing. After completing the draft, review it for completeness, accuracy, clarity, and adherence to the requirements (e.g., exactly three trends per category, proper discussion of influencing factors, and a concise conclusion). Edit for coherence, conciseness, and logical flow. Make final adjustments to ensure the response is polished and ready for delivery.

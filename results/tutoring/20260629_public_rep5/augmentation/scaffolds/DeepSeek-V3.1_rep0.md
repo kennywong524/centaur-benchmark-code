@@ -1,0 +1,7 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1.  **Requirements Check:** Systematically verify the task's hard constraints. Confirm the target audience (age, grade) and all required components (e.g., learning objective, analogy, activity). Identify any implicit needs, such as the necessity for visual aids and concrete language. Flag any ambiguous terms for clarification to ensure the final output is classroom-ready and age-appropriate.
+
+2.  **Plan & Structure:** Outline a logical flow for the lesson segment that sequences concepts from simple to complex. Decide on a central, relatable analogy to anchor the explanation. Brainstorm a simple, hands-on activity requiring minimal materials. Plan where to insert checks for understanding and how to visually represent each worked example. Allocate each required component to a specific part of the segment's structure.
+
+3.  **Draft -> Self-Review -> Finalize:** Compose the initial draft using the planned structure and simple, direct language. Perform a self-review against the initial requirements checklist: Is the language concrete? Is every abstract concept visually supported? Is the activity truly interactive? Ensure the explanation preempts the noted common misconceptions. Refine the draft for clarity, conciseness, and a supportive tone before finalizing.

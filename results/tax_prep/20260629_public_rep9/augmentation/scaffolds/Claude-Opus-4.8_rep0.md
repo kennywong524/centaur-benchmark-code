@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+**Phase 1 — Requirements Check**
+Begin by cataloging every deliverable the task explicitly requests: discrepancy identification, rule explanation, recalculation under stated assumptions, and form/schedule correction notes. Inventory the data you've been given and flag categories where inputs are absent or ambiguous. Distinguish hard facts from client assertions that may need verification. Note any place where the task tells you to surface missing information rather than invent it, and decide how you'll signal those gaps. Confirm the assumed tax year and jurisdiction govern which rules apply.
+
+**Phase 2 — Plan & Structure**
+Organize the work into logical groupings that mirror the questions asked: income items, deductions, filing-status eligibility, dependent treatment, self-employment obligations, and the state carryover. For each grouping, plan to first compare what's pre-filled against the source facts, then identify the governing rule, then show the recalculation framework. Sequence interdependent items so upstream figures resolve before downstream ones. Decide where a definitive number is possible versus where you'll present a conditional estimate or framework. Sketch a consistent format for presenting each discrepancy alongside its correcting form or schedule.
+
+**Phase 3 — Draft → Self-Review → Finalize**
+Draft each section following your structure, keeping rule explanations separate from computations. Then self-review: verify every flagged discrepancy is addressed, confirm assumptions are stated explicitly, check that missing-data items are clearly labeled with what's needed, and ensure federal-to-state flow is internally consistent. Confirm tone is clear and professional. Finalize by checking completeness against Phase 1's deliverable list.

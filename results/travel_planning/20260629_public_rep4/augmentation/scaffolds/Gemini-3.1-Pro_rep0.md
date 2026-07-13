@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+**1. Requirements Check**
+Carefully analyze the prompt to extract all core constraints. Identify the trip duration, traveler count, departure origin, timeframe, specific budget ceiling, and explicitly excluded expenses. Note the strict structural mandates: you must present your baseline assumptions and a set of clarifying questions before introducing the provisional schedule. Additionally, recognize the requirement to use realistic financial figures, ensure every figure is explicitly labeled as an estimate, and maintain strict budget awareness throughout the entire response.
+
+**2. Plan & Structure**
+Develop a structural outline for your response. Begin by establishing a section for logistical and lifestyle assumptions that will guide your planning. Next, outline a distinct section for strategic clarifying questions designed to narrow down user preferences. Following this, create a chronological framework for the daily schedule. Before drafting the daily activities, map out a high-level budget allocation across primary categories (such as international transit, lodging, daily meals, local transportation, and entertainment) to guarantee the proposed schedule remains mathematically feasible within the specified financial boundaries.
+
+**3. Draft -> Self-Review -> Finalize**
+Execute the draft by filling in the structured outline. Ensure the preliminary sections (assumptions and questions) are fully developed before detailing the daily activities. As you build the schedule, align proposed activities with your predetermined budget allocations. During the self-review step, calculate the sum of all projected expenses to verify they strictly adhere to the maximum limit. Confirm that every single financial figure includes the required estimate label. Polish the formatting for clarity, ensure all constraints are met, and finalize the output.

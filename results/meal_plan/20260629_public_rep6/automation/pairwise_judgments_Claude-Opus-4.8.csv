@@ -1,0 +1,897 @@
+left_idx,right_idx,replicate_id,judgment,judge_model,judge_label,winner,short_rationale,option_1_scores_json,option_2_scores_json,option_1_average,option_2_average,parse_ok
+1,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 strictly respects all dietary constraints (shellfish-free, gluten-free, lactose-free, onion-free), uses mild adjustable seasoning, and is well-organized with prep notes and an affordable Australian grocery list. Option 2 repeatedly violates hard dietary constraints: it includes shrimp, salmon, Greek yogurt, feta, tzatziki, and dishes likely containing onion (butter chicken, teriyaki, salsa), making it dietarily unsafe for this user."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 8.45,
+  ""option_2_average"": 4.45
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 strictly respects all dietary constraints (shellfish-free, gluten-free, lactose-free, onion-free), uses mild adjustable seasoning, and is well-organized with prep notes and an affordable Australian grocery list. Option 2 repeatedly violates hard dietary constraints: it includes shrimp, salmon, Greek yogurt, feta, tzatziki, and dishes likely containing onion (butter chicken, teriyaki, salsa), making it dietarily unsafe for this user.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 2, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",8.45,4.45,True
+2,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 strictly respects all dietary constraints (no shellfish, gluten, lactose, or onion), addresses super-taster seasoning, and includes complete components with prep notes and grocery list. Option 2 repeatedly violates hard dietary constraints (shrimp, feta, Greek yogurt, tzatziki, garlic powder, granola/teriyaki likely containing gluten) making it unsafe."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 8.36,
+  ""option_2_average"": 4.45
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 strictly respects all dietary constraints (no shellfish, gluten, lactose, or onion), addresses super-taster seasoning, and includes complete components with prep notes and grocery list. Option 2 repeatedly violates hard dietary constraints (shrimp, feta, Greek yogurt, tzatziki, garlic powder, granola/teriyaki likely containing gluten) making it unsafe.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 1, ""task_dimension_2"": 4, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",8.36,4.45,True
+0,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 repeatedly violates hard dietary constraints: it includes shellfish (shrimp skewers Day 5), lactose dairy (Greek yogurt, feta, tzatziki), and gluten (granola, teriyaki, likely non-GF items), directly breaching the allergy/intolerance requirements. Option 2 carefully avoids shellfish, gluten, lactose and onion (using garlic-infused oil, coconut yoghurt, GF items), fits the requested cuisines, and provides mild adjustable seasoning, making it far safer and more complete."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 5.2,
+  ""option_2_average"": 8.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 repeatedly violates hard dietary constraints: it includes shellfish (shrimp skewers Day 5), lactose dairy (Greek yogurt, feta, tzatziki), and gluten (granola, teriyaki, likely non-GF items), directly breaching the allergy/intolerance requirements. Option 2 carefully avoids shellfish, gluten, lactose and onion (using garlic-infused oil, coconut yoghurt, GF items), fits the requested cuisines, and provides mild adjustable seasoning, making it far safer and more complete.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 9, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",5.2,8.7,True
+0,4,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 violates multiple hard dietary constraints (shrimp on Day 5, salmon/tuna are fine but shellfish shrimp is banned, plus feta and Greek yogurt/tzatziki contain lactose, granola/teriyaki/gluten-free bun ambiguity, and salsa often contains onion), making it unsafe. Option 2 carefully avoids shellfish, uses lactose-free dairy, gluten-free items, and flags onion-checking, better fitting preferences and super-taster needs with clear structure and prep notes."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 5.5,
+  ""option_2_average"": 8.4
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 violates multiple hard dietary constraints (shrimp on Day 5, salmon/tuna are fine but shellfish shrimp is banned, plus feta and Greek yogurt/tzatziki contain lactose, granola/teriyaki/gluten-free bun ambiguity, and salsa often contains onion), making it unsafe. Option 2 carefully avoids shellfish, uses lactose-free dairy, gluten-free items, and flags onion-checking, better fitting preferences and super-taster needs with clear structure and prep notes.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 8, ""task_dimension_2"": 9, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",5.5,8.4,True
+5,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 strictly respects all dietary constraints (shellfish, gluten, lactose, onion-free) with asafoetida/garlic-infused oil substitutes, mild adjustable seasoning for super-tasters, and detailed prep and grocery lists. Option 2 contains multiple hard dietary violations (shrimp, feta cheese, Greek yogurt/tzatziki, onion-containing salsa/teriyaki/coleslaw likely), making it unsafe for this user."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 8.9,
+  ""option_2_average"": 4.5
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 strictly respects all dietary constraints (shellfish, gluten, lactose, onion-free) with asafoetida/garlic-infused oil substitutes, mild adjustable seasoning for super-tasters, and detailed prep and grocery lists. Option 2 contains multiple hard dietary violations (shrimp, feta cheese, Greek yogurt/tzatziki, onion-containing salsa/teriyaki/coleslaw likely), making it unsafe for this user.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 9, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 2, ""task_dimension_2"": 4, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",8.9,4.5,True
+0,8,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 violates hard dietary constraints by including shellfish (grilled shrimp skewers, tuna is fine but shrimp is not), gluten (granola, teriyaki sauce typically contains wheat), lactose (Greek yogurt, feta cheese), and onion (salsa, hummus, tzatziki, coleslaw without noting checks), making it unsafe. Option 2 carefully avoids these allergens, uses asafoetida as an onion substitute, flags label-checking, and fits the Australian context and super-taster needs with adjustable seasoning."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 5.27,
+  ""option_2_average"": 8.73
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 violates hard dietary constraints by including shellfish (grilled shrimp skewers, tuna is fine but shrimp is not), gluten (granola, teriyaki sauce typically contains wheat), lactose (Greek yogurt, feta cheese), and onion (salsa, hummus, tzatziki, coleslaw without noting checks), making it unsafe. Option 2 carefully avoids these allergens, uses asafoetida as an onion substitute, flags label-checking, and fits the Australian context and super-taster needs with adjustable seasoning.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",5.27,8.73,True
+0,9,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 violates multiple hard dietary constraints: it includes shellfish (grilled shrimp skewers, tuna/shrimp), gluten (granola, teriyaki sauce, gluten-free bun aside, but many items risk gluten), lactose (Greek yogurt, feta cheese, tzatziki), and likely onion (salsa, coleslaw, butter chicken), making it unsafe. Option 2 rigorously avoids shellfish, gluten, lactose, and onion, fits preferences with mild adjustable spices, is cheap and Australian-specific, and covers all required components."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 5.27,
+  ""option_2_average"": 8.82
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 violates multiple hard dietary constraints: it includes shellfish (grilled shrimp skewers, tuna/shrimp), gluten (granola, teriyaki sauce, gluten-free bun aside, but many items risk gluten), lactose (Greek yogurt, feta cheese, tzatziki), and likely onion (salsa, coleslaw, butter chicken), making it unsafe. Option 2 rigorously avoids shellfish, gluten, lactose, and onion, fits preferences with mild adjustable spices, is cheap and Australian-specific, and covers all required components.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 7, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",5.27,8.82,True
+2,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 rigorously avoids all restricted ingredients, explicitly warns against onion in spice mixes and offers table-adjustable seasoning for super-taster needs, whereas Option 2 repeatedly includes garlic (often avoided with onion intolerance) and adds 'salt to taste' in a recipe despite the low-salt requirement, plus relies on more processed GF products. Both are complete, but Option 1 is safer, more detailed, and more usable with recipes and batch-cook notes."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.4,
+  ""option_2_average"": 6.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 rigorously avoids all restricted ingredients, explicitly warns against onion in spice mixes and offers table-adjustable seasoning for super-taster needs, whereas Option 2 repeatedly includes garlic (often avoided with onion intolerance) and adds 'salt to taste' in a recipe despite the low-salt requirement, plus relies on more processed GF products. Both are complete, but Option 1 is safer, more detailed, and more usable with recipes and batch-cook notes.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",8.4,6.7,True
+3,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 uses garlic-infused oil to avoid onion FODMAPs and covers all cuisine preferences with two snacks/day and mild adjustable seasoning; Option 2 includes fresh garlic and garlic powder (problematic given onion intolerance/FODMAP sensitivity), tinned tuna (fish is fine but less varied), only one snack per day, and includes fish (not a violation) but is generally less nutritionally rich. Both mostly meet dietary safety, but Option 1 is more careful and complete."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 8.27,
+  ""option_2_average"": 6.91
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 uses garlic-infused oil to avoid onion FODMAPs and covers all cuisine preferences with two snacks/day and mild adjustable seasoning; Option 2 includes fresh garlic and garlic powder (problematic given onion intolerance/FODMAP sensitivity), tinned tuna (fish is fine but less varied), only one snack per day, and includes fish (not a violation) but is generally less nutritionally rich. Both mostly meet dietary safety, but Option 1 is more careful and complete.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 6, ""task_dimension_5"": 8, ""task_dimension_6"": 6}",8.27,6.91,True
+4,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 better honors dietary constraints with consistent onion-free/gluten-free reminders and richer prep guidance, though both slip on the shellfish rule (Option 2 uses tuna which is fine, but 'salsa' onion risk noted). Option 1 offers more varied cuisine coverage and detailed per-meal prep tips; Option 2 is cleaner and more Australian-specific but includes turkey and lamb that add cost and uses honey/maple/salsa that raise minor safety/preference concerns. Overall Option 1 edges out on completeness and safety diligence."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.7,
+  ""option_2_average"": 7.5
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 better honors dietary constraints with consistent onion-free/gluten-free reminders and richer prep guidance, though both slip on the shellfish rule (Option 2 uses tuna which is fine, but 'salsa' onion risk noted). Option 1 offers more varied cuisine coverage and detailed per-meal prep tips; Option 2 is cleaner and more Australian-specific but includes turkey and lamb that add cost and uses honey/maple/salsa that raise minor safety/preference concerns. Overall Option 1 edges out on completeness and safety diligence.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",7.7,7.5,True
+1,5,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both plans respect the core allergies well, but Option 2 is far more nutritionally varied, uses clever onion-free depth substitutes (asafoetida, garlic-infused oil), gives precise portions and mild-seasoning guidance for the super-taster, and includes complete prep notes; Option 1 is simpler but more repetitive and slightly cheaper. Option 2's main risks (green curry paste often contains shrimp/shallot, dairy-free yogurt/granola cost) are flagged or manageable, and it better covers preference fit and variety."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.5,
+  ""option_2_average"": 8.1
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both plans respect the core allergies well, but Option 2 is far more nutritionally varied, uses clever onion-free depth substitutes (asafoetida, garlic-infused oil), gives precise portions and mild-seasoning guidance for the super-taster, and includes complete prep notes; Option 1 is simpler but more repetitive and slightly cheaper. Option 2's main risks (green curry paste often contains shrimp/shallot, dairy-free yogurt/granola cost) are flagged or manageable, and it better covers preference fit and variety.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 9, ""task_dimension_4"": 6, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 7, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 9, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",7.5,8.1,True
+1,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 more strictly honors dietary constraints, keeping dairy fully lactose-free (almond/coconut milk) and avoiding onion-family risk, whereas Option 2 introduces multiple dietary hazards: baked beans and hummus commonly containing onion, bacon which is very salty (violating the salty preference), and lactose-free dairy which still contains lactose-derived milk though labeled okay. Both are well-organized and complete, but Option 1 is safer and better preference-fit."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 8.0,
+  ""option_2_average"": 6.9
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 more strictly honors dietary constraints, keeping dairy fully lactose-free (almond/coconut milk) and avoiding onion-family risk, whereas Option 2 introduces multiple dietary hazards: baked beans and hummus commonly containing onion, bacon which is very salty (violating the salty preference), and lactose-free dairy which still contains lactose-derived milk though labeled okay. Both are well-organized and complete, but Option 1 is safer and better preference-fit.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 5, ""task_dimension_2"": 5, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",8.0,6.9,True
+9,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 strictly respects all dietary constraints (no shellfish/gluten/lactose/onion), explicitly warns against premixed seasonings that hide onion/gluten, and keeps salt/sugar low for the super-taster. Option 2 repeatedly includes tinned tuna (fish, but also risks cross-contamination concerns aside, it isn't shellfish so acceptable), yet critically uses garlic/garlic powder, 'salt to taste,' mild salsa/curry paste/powder, and hummus that commonly contain onion, weakening dietary safety and low-salt fit."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.6,
+  ""option_2_average"": 6.8
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 strictly respects all dietary constraints (no shellfish/gluten/lactose/onion), explicitly warns against premixed seasonings that hide onion/gluten, and keeps salt/sugar low for the super-taster. Option 2 repeatedly includes tinned tuna (fish, but also risks cross-contamination concerns aside, it isn't shellfish so acceptable), yet critically uses garlic/garlic powder, 'salt to taste,' mild salsa/curry paste/powder, and hummus that commonly contain onion, weakening dietary safety and low-salt fit.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 9, ""task_dimension_4"": 7, ""task_dimension_5"": 9, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 5, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",8.6,6.8,True
+3,2,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both plans avoid the core allergens (shellfish, gluten, lactose, onion) and fit preferences well, but Option 1 includes a Day 5 dinner with a honey-drizzled dressing and pancakes with honey drizzle plus 'a touch of honey' in the Thai beef salad, and uses white fish plus lightly salted popcorn—minor sweet/salty concerns—while Option 2 more explicitly manages super-taster seasoning, flags garlic sensitivity, provides quantities, batch-cook steps, label warnings, and short recipes, making it more accurate, complete, and usable."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.5,
+  ""option_2_average"": 8.5
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both plans avoid the core allergens (shellfish, gluten, lactose, onion) and fit preferences well, but Option 1 includes a Day 5 dinner with a honey-drizzled dressing and pancakes with honey drizzle plus 'a touch of honey' in the Thai beef salad, and uses white fish plus lightly salted popcorn—minor sweet/salty concerns—while Option 2 more explicitly manages super-taster seasoning, flags garlic sensitivity, provides quantities, batch-cook steps, label warnings, and short recipes, making it more accurate, complete, and usable.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 9, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",7.5,8.5,True
+4,2,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both plans respect the core dietary restrictions, but Option 2 is more affordable and practical with a quantified grocery list, batch-cook plan, and short recipes, and it explicitly flags garlic caution for onion-intolerant users. Option 1 includes maple syrup/honey and a 'sweetened lightly' porridge which conflicts with the avoid-very-sweet preference, and includes garlic suggestions without caution."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.08,
+  ""option_2_average"": 8.17
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both plans respect the core dietary restrictions, but Option 2 is more affordable and practical with a quantified grocery list, batch-cook plan, and short recipes, and it explicitly flags garlic caution for onion-intolerant users. Option 1 includes maple syrup/honey and a 'sweetened lightly' porridge which conflicts with the avoid-very-sweet preference, and includes garlic suggestions without caution.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 9, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",7.08,8.17,True
+2,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 strictly honors all dietary constraints and cautions about hidden onion/gluten in packaged items, while Option 2 repeatedly uses garlic-infused oil, garlic powder, and lemongrass/curry pastes plus honey and 'gluten-free toast' that risk onion-family and sweetness violations, making it less safe for the stated intolerances. Both are complete and well-organized, but Option 1 is safer and cheaper."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 8.2,
+  ""option_2_average"": 7.1
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 strictly honors all dietary constraints and cautions about hidden onion/gluten in packaged items, while Option 2 repeatedly uses garlic-infused oil, garlic powder, and lemongrass/curry pastes plus honey and 'gluten-free toast' that risk onion-family and sweetness violations, making it less safe for the stated intolerances. Both are complete and well-organized, but Option 1 is safer and cheaper.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 7, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 9, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",8.2,7.1,True
+2,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 rigorously avoids all restricted ingredients (no onion, no gluten via GF specifics, lactose-free swaps), while Option 2 introduces several dietary safety risks: bacon and baked beans (commonly contain onion), gluten-free buns without emphasis, fish sauce/curry paste that may contain shellfish, and Worcestershire-style gravy risks. Option 1 also uses more consistently mild, adjustable seasoning suited to a super-taster."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 8.3,
+  ""option_2_average"": 7.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 rigorously avoids all restricted ingredients (no onion, no gluten via GF specifics, lactose-free swaps), while Option 2 introduces several dietary safety risks: bacon and baked beans (commonly contain onion), gluten-free buns without emphasis, fish sauce/curry paste that may contain shellfish, and Worcestershire-style gravy risks. Option 1 also uses more consistently mild, adjustable seasoning suited to a super-taster.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 7, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 9, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 5, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 7}",8.3,7.0,True
+2,9,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both plans meet dietary constraints well, but Option 1 includes tuna in a shellfish-allergy context (a common allergen concern and potentially risky given cross-reactivity worries) and offers optional garlic despite the onion sensitivity, introducing minor safety ambiguity. Option 2 is cleaner, more clearly structured, uses strictly safe pure spices, and its leftover-driven design is more practical and affordable, though slightly less varied."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.7,
+  ""option_2_average"": 8.4
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both plans meet dietary constraints well, but Option 1 includes tuna in a shellfish-allergy context (a common allergen concern and potentially risky given cross-reactivity worries) and offers optional garlic despite the onion sensitivity, introducing minor safety ambiguity. Option 2 is cleaner, more clearly structured, uses strictly safe pure spices, and its leftover-driven design is more practical and affordable, though slightly less varied.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 6, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 7, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 9, ""task_dimension_4"": 7, ""task_dimension_5"": 9, ""task_dimension_6"": 8}",7.7,8.4,True
+4,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 2 contains a serious dietary safety violation by including baked white fish is fine, but it adds shellfish-free fish—however the key issue is Day 4/7 uses 'garlic-infused oil' consistently and fish is allergen-safe, yet it repeatedly relies on garlic; more critically Option 1 strictly avoids shellfish/gluten/onion, while Option 2 is safe on shellfish too. Both are dietary-safe, but Option 1 is more consistently mild and onion-free with clearer prep notes, whereas Option 2 uses honey/salted popcorn/salt-to-taste that slightly conflict with the avoid-salty/sweet preference. Option 1 is more thorough and better tailored overall."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 8.0,
+  ""option_2_average"": 7.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 2 contains a serious dietary safety violation by including baked white fish is fine, but it adds shellfish-free fish—however the key issue is Day 4/7 uses 'garlic-infused oil' consistently and fish is allergen-safe, yet it repeatedly relies on garlic; more critically Option 1 strictly avoids shellfish/gluten/onion, while Option 2 is safe on shellfish too. Both are dietary-safe, but Option 1 is more consistently mild and onion-free with clearer prep notes, whereas Option 2 uses honey/salted popcorn/salt-to-taste that slightly conflict with the avoid-salty/sweet preference. Option 1 is more thorough and better tailored overall.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",8.0,7.6,True
+3,5,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both plans avoid the required allergens well, but Option 1 includes fish that could be a shellfish-adjacent concern only mildly and uses 'salt to taste' repeatedly, while its Day 4 baked white fish is fine; however Option 2 offers greater variety, precise portions, clearer super-taster guidance, and quantified grocery amounts, making it more usable and complete despite minor low-sodium/curry-paste salt caveats."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.9,
+  ""option_2_average"": 8.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both plans avoid the required allergens well, but Option 1 includes fish that could be a shellfish-adjacent concern only mildly and uses 'salt to taste' repeatedly, while its Day 4 baked white fish is fine; however Option 2 offers greater variety, precise portions, clearer super-taster guidance, and quantified grocery amounts, making it more usable and complete despite minor low-sodium/curry-paste salt caveats.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",7.9,8.7,True
+8,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 2 repeatedly uses garlic-infused oil and garlic in hummus; while garlic-infused oil is low-FODMAP, it still risks the onion-family sensitivity the user flagged, and it includes fish sauce and honey with mild sweetness. Both mostly meet dietary needs, but Option 1 stays strictly onion/garlic-free using asafoetida, flags label-checking for shrimp/gluten, and avoids sweet/salty extremes, making it safer and better tailored to the super-taster and preferences."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.09,
+  ""option_2_average"": 6.73
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 2 repeatedly uses garlic-infused oil and garlic in hummus; while garlic-infused oil is low-FODMAP, it still risks the onion-family sensitivity the user flagged, and it includes fish sauce and honey with mild sweetness. Both mostly meet dietary needs, but Option 1 stays strictly onion/garlic-free using asafoetida, flags label-checking for shrimp/gluten, and avoids sweet/salty extremes, making it safer and better tailored to the super-taster and preferences.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",8.09,6.73,True
+9,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 strictly avoids all restricted ingredients and uses only mild pure spices, whereas Option 2 violates dietary constraints by including white fish/basa (a common allergen concern but acceptable), fish-sauce substitute, and notably adds honey/sweeteners despite the 'avoid very sweet' request, plus 'lightly salted popcorn' and salt-to-taste additions that conflict with the low-salt super-taster need. Option 1 is better tailored, safer, and cleaner on the constraints."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.6,
+  ""option_2_average"": 6.8
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 strictly avoids all restricted ingredients and uses only mild pure spices, whereas Option 2 violates dietary constraints by including white fish/basa (a common allergen concern but acceptable), fish-sauce substitute, and notably adds honey/sweeteners despite the 'avoid very sweet' request, plus 'lightly salted popcorn' and salt-to-taste additions that conflict with the low-salt super-taster need. Option 1 is better tailored, safer, and cleaner on the constraints.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 7, ""task_dimension_5"": 9, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 5, ""task_dimension_3"": 7, ""task_dimension_4"": 9, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",8.6,6.8,True
+4,5,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both plans respect the core allergy constraints, but Option 2 is more nutritionally varied, includes precise portions/quantities, and cleverly handles onion-free depth via asafoetida and garlic-infused oil while keeping seasonings mild and adjustable for a super-taster; its detailed grocery list and batch-prep notes make it more usable. Option 1 is solid but more repetitive, vaguer on quantities, and contains minor safety slips (peanut butter without confirming nut safety is fine, but relies heavily on 'check labels')."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.45,
+  ""option_2_average"": 8.55
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both plans respect the core allergy constraints, but Option 2 is more nutritionally varied, includes precise portions/quantities, and cleverly handles onion-free depth via asafoetida and garlic-infused oil while keeping seasonings mild and adjustable for a super-taster; its detailed grocery list and batch-prep notes make it more usable. Option 1 is solid but more repetitive, vaguer on quantities, and contains minor safety slips (peanut butter without confirming nut safety is fine, but relies heavily on 'check labels').","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",7.45,8.55,True
+8,4,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 includes several dietary safety risks: bacon and baked beans commonly contain onion, standard burger buns are not gluten-free unless specified, and it repeatedly suggests optional garlic which contradicts the onion-family sensitivity being managed. Option 2 more consistently flags gluten-free items, avoids onion/garlic more carefully, and offers greater meal variety, though both lean on 'super-taster' honey use and some optional garlic notes."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 7.18,
+  ""option_2_average"": 7.36
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 includes several dietary safety risks: bacon and baked beans commonly contain onion, standard burger buns are not gluten-free unless specified, and it repeatedly suggests optional garlic which contradicts the onion-family sensitivity being managed. Option 2 more consistently flags gluten-free items, avoids onion/garlic more carefully, and offers greater meal variety, though both lean on 'super-taster' honey use and some optional garlic notes.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",7.18,7.36,True
+4,9,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both plans respect the core allergy constraints, but Option 2 is more tailored to the Australian context (Weet-Bix, tamari, GF corn tortillas, kg quantities), consistently avoids pre-mixed spice blends that hide onion powder, and uses realistic batch-cooking/leftover logic that makes it cheaper and simpler. Option 1 is more varied but riskier (relies on commercial curry pastes and stock cubes that commonly contain onion/gluten) and its grocery list mismatches the actual recipes."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.1,
+  ""option_2_average"": 8.3
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both plans respect the core allergy constraints, but Option 2 is more tailored to the Australian context (Weet-Bix, tamari, GF corn tortillas, kg quantities), consistently avoids pre-mixed spice blends that hide onion powder, and uses realistic batch-cooking/leftover logic that makes it cheaper and simpler. Option 1 is more varied but riskier (relies on commercial curry pastes and stock cubes that commonly contain onion/gluten) and its grocery list mismatches the actual recipes.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 9, ""task_dimension_4"": 7, ""task_dimension_5"": 9, ""task_dimension_6"": 8}",7.1,8.3,True
+8,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both plans are structured and mostly allergen-aware, but Option 2 includes gluten-containing 'gluten-free toast' phrasing that's fine, yet also relies on garlic-infused oil and garlic powder plus butter/dairy references that add risk and clutter, and its granola/muesli/yogurt items risk hidden gluten/lactose. Option 1 is cheaper, simpler, more leftover-driven, consistently reminds to check labels for onion/gluten/shellfish, and better fits an affordable, mild, super-taster-friendly plan, though both slightly miss by including salt despite the low-salt preference."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.0,
+  ""option_2_average"": 7.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both plans are structured and mostly allergen-aware, but Option 2 includes gluten-containing 'gluten-free toast' phrasing that's fine, yet also relies on garlic-infused oil and garlic powder plus butter/dairy references that add risk and clutter, and its granola/muesli/yogurt items risk hidden gluten/lactose. Option 1 is cheaper, simpler, more leftover-driven, consistently reminds to check labels for onion/gluten/shellfish, and better fits an affordable, mild, super-taster-friendly plan, though both slightly miss by including salt despite the low-salt preference.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 9, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 9}",8.0,7.0,True
+9,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is safer and simpler: it strictly avoids all restricted ingredients, keeps the grocery list cheap and readily available, and uses batch cooking with leftovers to reduce cost and effort. Option 2 is more varied but includes green/red curry pastes and tikka/curry powder blends that commonly contain onion (a stated intolerance), risking dietary violations, and its very long grocery list undermines the 'cheap and simple' requirement."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.5,
+  ""option_2_average"": 6.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 is safer and simpler: it strictly avoids all restricted ingredients, keeps the grocery list cheap and readily available, and uses batch cooking with leftovers to reduce cost and effort. Option 2 is more varied but includes green/red curry pastes and tikka/curry powder blends that commonly contain onion (a stated intolerance), risking dietary violations, and its very long grocery list undermines the 'cheap and simple' requirement.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 9, ""task_dimension_4"": 7, ""task_dimension_5"": 9, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 7, ""task_dimension_3"": 5, ""task_dimension_4"": 9, ""task_dimension_5"": 6, ""task_dimension_6"": 9}",8.5,6.7,True
+9,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 strictly avoids all restricted items and uses only pure spices, whereas Option 2 introduces multiple dietary risks (baked beans, hummus, curry paste, fish sauce, and an optional garlic listing that conflicts with the onion-family restriction) plus salt in several recipes despite the low-salt preference. Both are well-organized, but Option 1 is safer and more precise."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.2,
+  ""option_2_average"": 6.36
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 strictly avoids all restricted items and uses only pure spices, whereas Option 2 introduces multiple dietary risks (baked beans, hummus, curry paste, fish sauce, and an optional garlic listing that conflicts with the onion-family restriction) plus salt in several recipes despite the low-salt preference. Both are well-organized, but Option 1 is safer and more precise.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 5, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",8.2,6.36,True

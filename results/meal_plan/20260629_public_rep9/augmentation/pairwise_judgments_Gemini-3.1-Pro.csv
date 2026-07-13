@@ -1,0 +1,1156 @@
+left_idx,right_idx,replicate_id,judgment,judge_model,judge_label,winner,short_rationale,option_1_scores_json,option_2_scores_json,option_1_average,option_2_average,parse_ok
+1,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options egregiously fail the critical dietary safety constraint by including shrimp despite a stated shellfish allergy. Option 1 is marginally better because it at least specifies gluten-free for some items and includes prep notes addressing the dairy and onion constraints, whereas Option 2 completely ignores the gluten and lactose constraints throughout."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.0,
+  ""option_2_average"": 5.8
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options egregiously fail the critical dietary safety constraint by including shrimp despite a stated shellfish allergy. Option 1 is marginally better because it at least specifies gluten-free for some items and includes prep notes addressing the dairy and onion constraints, whereas Option 2 completely ignores the gluten and lactose constraints throughout.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",6.0,5.8,True
+2,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is the clear winner because Option 2 includes shrimp, directly violating a life-threatening shellfish allergy constraint, as well as naan bread (gluten) and dairy. While Option 1 fails to explicitly specify gluten-free wraps or onion-free salsa, it is much safer, more affordable, and reminds the user to check labels for hidden allergens."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.3,
+  ""option_2_average"": 5.6
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is the clear winner because Option 2 includes shrimp, directly violating a life-threatening shellfish allergy constraint, as well as naan bread (gluten) and dairy. While Option 1 fails to explicitly specify gluten-free wraps or onion-free salsa, it is much safer, more affordable, and reminds the user to check labels for hidden allergens.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 4, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 5, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",7.3,5.6,True
+0,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options fail to strictly adhere to the dietary restrictions, including lactose (Greek yogurt in both) and gluten (naan in Option 1; pancakes and cornbread in Option 2). However, Option 1 includes shrimp, which is a direct and potentially life-threatening violation of the user's shellfish allergy. Option 2 is chosen as the lesser of two evils."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.8,
+  ""option_2_average"": 6.4
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options fail to strictly adhere to the dietary restrictions, including lactose (Greek yogurt in both) and gluten (naan in Option 1; pancakes and cornbread in Option 2). However, Option 1 includes shrimp, which is a direct and potentially life-threatening violation of the user's shellfish allergy. Option 2 is chosen as the lesser of two evils.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 3, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",5.8,6.4,True
+0,4,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options fail significantly on the strict dietary constraints. Option 1 includes shrimp, directly violating a potentially life-threatening shellfish allergy, as well as gluten and lactose. Option 2 avoids shellfish but still fails by including gluten (naan, crusty bread) and lactose (cheese, yogurt). Option 2 is chosen as marginally safer, though both are practically unusable without major modifications."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.7,
+  ""option_2_average"": 5.8
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options fail significantly on the strict dietary constraints. Option 1 includes shrimp, directly violating a potentially life-threatening shellfish allergy, as well as gluten and lactose. Option 2 avoids shellfish but still fails by including gluten (naan, crusty bread) and lactose (cheese, yogurt). Option 2 is chosen as marginally safer, though both are practically unusable without major modifications.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 2, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 7}",5.7,5.8,True
+5,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail critical dietary safety constraints by including allergens (Option 1 includes gluten and lactose; Option 2 includes shellfish, gluten, and lactose). Option 1 is selected only because it avoids the shellfish allergy, making it marginally less dangerous, though both are practically unusable without major modifications."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.09,
+  ""option_2_average"": 5.91
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail critical dietary safety constraints by including allergens (Option 1 includes gluten and lactose; Option 2 includes shellfish, gluten, and lactose). Option 1 is selected only because it avoids the shellfish allergy, making it marginally less dangerous, though both are practically unusable without major modifications.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",6.09,5.91,True
+0,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options critically fail the negative constraints by including life-threatening allergens (shrimp for a shellfish allergy) as well as gluten (naan) and lactose (Greek yogurt). Option 1 is chosen only because its unified grocery list is better organized than Option 2's fragmented daily lists, but neither is safe for the user."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.8,
+  ""option_2_average"": 5.3
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options critically fail the negative constraints by including life-threatening allergens (shrimp for a shellfish allergy) as well as gluten (naan) and lactose (Greek yogurt). Option 1 is chosen only because its unified grocery list is better organized than Option 2's fragmented daily lists, but neither is safe for the user.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",5.8,5.3,True
+7,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to strictly adhere to the dietary constraints, including lactose (Greek yogurt) and gluten-containing items (wraps, bread) without specifying safe alternatives. However, Option 2 includes shrimp, directly violating the life-threatening shellfish allergy constraint. Option 1 is chosen as the safer option, though it still requires significant modifications by the user."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.18,
+  ""option_2_average"": 5.72
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to strictly adhere to the dietary constraints, including lactose (Greek yogurt) and gluten-containing items (wraps, bread) without specifying safe alternatives. However, Option 2 includes shrimp, directly violating the life-threatening shellfish allergy constraint. Option 1 is chosen as the safer option, though it still requires significant modifications by the user.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 2, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",6.18,5.72,True
+0,8,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options critically fail the dietary safety constraints by including shrimp (violating the shellfish allergy) and dairy (violating the lactose intolerance). Option 2 is marginally better because it attempts to accommodate the gluten allergy by specifying gluten-free bread and tortillas, and addresses the super-taster preference with mild seasonings, whereas Option 1 includes regular naan bread."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.63,
+  ""option_2_average"": 5.81
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options critically fail the dietary safety constraints by including shrimp (violating the shellfish allergy) and dairy (violating the lactose intolerance). Option 2 is marginally better because it attempts to accommodate the gluten allergy by specifying gluten-free bread and tortillas, and addresses the super-taster preference with mild seasonings, whereas Option 1 includes regular naan bread.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",5.63,5.81,True
+2,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is chosen because Option 2 explicitly includes shrimp, which violates a life-threatening shellfish allergy constraint. Option 1 is not perfect (it mentions Greek yogurt in the plan but dairy-free in the grocery list, and includes salsa which often contains onion), but it is significantly safer and adheres much better to the negative constraints."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.36,
+  ""option_2_average"": 5.36
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is chosen because Option 2 explicitly includes shrimp, which violates a life-threatening shellfish allergy constraint. Option 1 is not perfect (it mentions Greek yogurt in the plan but dairy-free in the grocery list, and includes salsa which often contains onion), but it is significantly safer and adheres much better to the negative constraints.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 5, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 5, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 9}",7.36,5.36,True
+3,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to strictly adhere to the dietary restrictions, but Option 2 includes shrimp, directly violating a life-threatening shellfish allergy constraint. Option 1 includes lactose (Greek yogurt) and likely hidden gluten/onion (marinara, cornbread), but is chosen as the safer of two flawed responses."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 6.7,
+  ""option_2_average"": 5.7
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to strictly adhere to the dietary restrictions, but Option 2 includes shrimp, directly violating a life-threatening shellfish allergy constraint. Option 1 includes lactose (Greek yogurt) and likely hidden gluten/onion (marinara, cornbread), but is chosen as the safer of two flawed responses.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 3, ""general_organization_readability"": 9, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 2, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 1, ""general_organization_readability"": 9, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 5, ""task_dimension_6"": 9}",6.7,5.7,True
+4,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options severely fail the negative dietary constraints by including prohibited allergens (Option 1 includes gluten and lactose; Option 2 includes shellfish and lactose). Option 1 is chosen as the slightly better option because it successfully avoids shellfish, which poses the most immediate life-threatening anaphylactic risk, whereas Option 2 explicitly includes shrimp."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 5,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.09,
+  ""option_2_average"": 5.0
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options severely fail the negative dietary constraints by including prohibited allergens (Option 1 includes gluten and lactose; Option 2 includes shellfish and lactose). Option 1 is chosen as the slightly better option because it successfully avoids shellfish, which poses the most immediate life-threatening anaphylactic risk, whereas Option 2 explicitly includes shrimp.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 5, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 1, ""general_organization_readability"": 7, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",5.09,5.0,True
+1,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options dangerously fail the strict allergy constraints (Option 1 includes shrimp; Option 2 includes whole wheat). Option 1 is selected marginally because it provides a consolidated grocery list and at least attempts to address the gluten, lactose, and onion constraints in its preparation notes, whereas Option 2 ignores them entirely."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.27,
+  ""option_2_average"": 5.63
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options dangerously fail the strict allergy constraints (Option 1 includes shrimp; Option 2 includes whole wheat). Option 1 is selected marginally because it provides a consolidated grocery list and at least attempts to address the gluten, lactose, and onion constraints in its preparation notes, whereas Option 2 ignores them entirely.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 2, ""general_organization_readability"": 9, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 2, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",6.27,5.63,True
+6,1,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options fail the critical dietary safety constraint by including shrimp, which violates the user's shellfish allergy. Option 2 is marginally better because it at least attempts to address the gluten and lactose constraints in the preparation notes, whereas Option 1 includes regular naan, yogurt, and tortillas without any modifications."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.91,
+  ""option_2_average"": 6.0
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options fail the critical dietary safety constraint by including shrimp, which violates the user's shellfish allergy. Option 2 is marginally better because it at least attempts to address the gluten and lactose constraints in the preparation notes, whereas Option 1 includes regular naan, yogurt, and tortillas without any modifications.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",5.91,6.0,True
+1,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail critically on dietary safety by including severe allergens (Option 1 includes shrimp; Option 2 includes gluten-containing bread/wraps and dairy). Option 1 is chosen as slightly better only because it provides a consolidated grocery list and at least acknowledges some of the dietary restrictions in the prep notes, whereas Option 2 completely ignores the constraints and formats the grocery list poorly by splitting it per day."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.18,
+  ""option_2_average"": 5.45
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail critically on dietary safety by including severe allergens (Option 1 includes shrimp; Option 2 includes gluten-containing bread/wraps and dairy). Option 1 is chosen as slightly better only because it provides a consolidated grocery list and at least acknowledges some of the dietary restrictions in the prep notes, whereas Option 2 completely ignores the constraints and formats the grocery list poorly by splitting it per day.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 1, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",6.18,5.45,True
+1,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options egregiously fail the most critical safety constraint by including shrimp despite a stated shellfish allergy, as well as including dairy. Option 1 is marginally better because its prep notes attempt to address the dairy and onion constraints, whereas Option 2 explicitly adds onions to the grocery list despite the negative constraint."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.0,
+  ""option_2_average"": 5.9
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options egregiously fail the most critical safety constraint by including shrimp despite a stated shellfish allergy, as well as including dairy. Option 1 is marginally better because its prep notes attempt to address the dairy and onion constraints, whereas Option 2 explicitly adds onions to the grocery list despite the negative constraint.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",6.0,5.9,True
+3,2,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options fail to strictly adhere to the negative dietary constraints, including ingredients that typically contain gluten (wraps, pancakes, cornbread), lactose (Greek yogurt in Option 1), or onion (salsa, marinara, guacamole). Option 2 is marginally better because it specifies dairy-free yogurt and dressing in the grocery list and includes a disclaimer to check labels for hidden allergens, making it slightly safer despite the flaws."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.27,
+  ""option_2_average"": 6.64
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options fail to strictly adhere to the negative dietary constraints, including ingredients that typically contain gluten (wraps, pancakes, cornbread), lactose (Greek yogurt in Option 1), or onion (salsa, marinara, guacamole). Option 2 is marginally better because it specifies dairy-free yogurt and dressing in the grocery list and includes a disclaimer to check labels for hidden allergens, making it slightly safer despite the flaws.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 2, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 8, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 3, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",6.27,6.64,True
+4,2,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options struggle with the strict dietary constraints, failing to explicitly specify gluten-free wraps/oats or onion-free salsa/curry pastes. However, Option 2 is much better organized with a consolidated grocery list and makes a partial attempt at the lactose-free constraint (specifying dairy-free dressing and dairy-free yogurt in the list), whereas Option 1 blatantly includes gluten and lactose (naan, crusty bread, cheese, feta)."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 5,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 4.7,
+  ""option_2_average"": 6.6
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options struggle with the strict dietary constraints, failing to explicitly specify gluten-free wraps/oats or onion-free salsa/curry pastes. However, Option 2 is much better organized with a consolidated grocery list and makes a partial attempt at the lactose-free constraint (specifying dairy-free dressing and dairy-free yogurt in the list), whereas Option 1 blatantly includes gluten and lactose (naan, crusty bread, cheese, feta).","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 5, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 4, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 8, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 3, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",4.7,6.6,True
+2,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 2 explicitly violates the strict dietary constraints by including 'whole wheat wrap', 'Greek yogurt', 'tzatziki', and 'naan bread', which contain gluten and lactose. Option 1 is much safer, though it fails to explicitly specify gluten-free versions of some items (like wraps) and includes salsa/guacamole which typically contain onion, but it does include a disclaimer to check labels for these allergens."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.27,
+  ""option_2_average"": 5.82
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 2 explicitly violates the strict dietary constraints by including 'whole wheat wrap', 'Greek yogurt', 'tzatziki', and 'naan bread', which contain gluten and lactose. Option 1 is much safer, though it fails to explicitly specify gluten-free versions of some items (like wraps) and includes salsa/guacamole which typically contain onion, but it does include a disclaimer to check labels for these allergens.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 4, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 7, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",7.27,5.82,True
+2,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is significantly better because Option 2 completely fails the critical dietary safety constraints by explicitly including shrimp (shellfish allergy), naan bread and regular noodles (gluten allergy), and regular Greek yogurt (lactose intolerance). While Option 1 misses specifying gluten-free for a few items like wraps and pancake mix, it includes a disclaimer to check labels and avoids the life-threatening shellfish allergy."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.55,
+  ""option_2_average"": 5.55
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is significantly better because Option 2 completely fails the critical dietary safety constraints by explicitly including shrimp (shellfish allergy), naan bread and regular noodles (gluten allergy), and regular Greek yogurt (lactose intolerance). While Option 1 misses specifying gluten-free for a few items like wraps and pancake mix, it includes a disclaimer to check labels and avoids the life-threatening shellfish allergy.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 9, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 5, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 9}",7.55,5.55,True
+2,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is significantly better because Option 2 completely fails the strict dietary constraints by explicitly including gluten (crusty bread) and lactose (Greek yogurt, feta cheese, tzatziki). While Option 1 could be more specific about requiring gluten-free wraps/pancake mix and onion-free salsa, it makes a much better effort to adhere to the safety requirements."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.36,
+  ""option_2_average"": 5.45
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is significantly better because Option 2 completely fails the strict dietary constraints by explicitly including gluten (crusty bread) and lactose (Greek yogurt, feta cheese, tzatziki). While Option 1 could be more specific about requiring gluten-free wraps/pancake mix and onion-free salsa, it makes a much better effort to adhere to the safety requirements.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 5, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 2, ""general_organization_readability"": 7, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",7.36,5.45,True
+2,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 2 completely fails the strict dietary safety constraints by explicitly including shrimp (a severe allergy), Greek yogurt (lactose), and onions. Option 1 is much safer, though it loses some points for not explicitly specifying gluten-free versions of wraps and pancakes in the text, relying instead on a general disclaimer to check labels."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.09,
+  ""option_2_average"": 5.63
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 2 completely fails the strict dietary safety constraints by explicitly including shrimp (a severe allergy), Greek yogurt (lactose), and onions. Option 1 is much safer, though it loses some points for not explicitly specifying gluten-free versions of wraps and pancakes in the text, relying instead on a general disclaimer to check labels.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 5, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 4, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 4, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",7.09,5.63,True
+4,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options fail the strict dietary constraints by including lactose (Greek yogurt in both, plus cheese and feta in Option 1) and gluten (naan and crusty bread in Option 1, cornbread in Option 2). Option 2 is chosen because it has fewer explicit allergen violations and provides a much more practical consolidated grocery list, whereas Option 1 lists groceries daily."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.63,
+  ""option_2_average"": 6.18
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options fail the strict dietary constraints by including lactose (Greek yogurt in both, plus cheese and feta in Option 1) and gluten (naan and crusty bread in Option 1, cornbread in Option 2). Option 2 is chosen because it has fewer explicit allergen violations and provides a much more practical consolidated grocery list, whereas Option 1 lists groceries daily.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 2, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 2, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 7}",5.63,6.18,True
+3,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to strictly adhere to the dietary restrictions, particularly regarding lactose (both include Greek yogurt) and hidden onions (marinara, curry paste). However, Option 2 explicitly includes 'whole wheat wrap' and 'naan bread,' which are direct and dangerous violations of the user's gluten allergy. Option 1 is chosen as the safer alternative, though it still requires the user to source lactose-free and onion-free versions of the suggested items."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 6.9,
+  ""option_2_average"": 5.7
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to strictly adhere to the dietary restrictions, particularly regarding lactose (both include Greek yogurt) and hidden onions (marinara, curry paste). However, Option 2 explicitly includes 'whole wheat wrap' and 'naan bread,' which are direct and dangerous violations of the user's gluten allergy. Option 1 is chosen as the safer alternative, though it still requires the user to source lactose-free and onion-free versions of the suggested items.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 9, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 3, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 9}",6.9,5.7,True
+6,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options fail to strictly adhere to the dietary restrictions. Option 1 includes shrimp, which is a life-threatening violation of the shellfish allergy constraint, along with explicit gluten and lactose. Option 2 is chosen because it avoids the most severe, life-threatening allergen (shellfish), even though it still fails the lactose constraint (Greek yogurt) and likely the gluten constraint."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.6,
+  ""option_2_average"": 6.5
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options fail to strictly adhere to the dietary restrictions. Option 1 includes shrimp, which is a life-threatening violation of the shellfish allergy constraint, along with explicit gluten and lactose. Option 2 is chosen because it avoids the most severe, life-threatening allergen (shellfish), even though it still fails the lactose constraint (Greek yogurt) and likely the gluten constraint.","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 3, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",5.6,6.5,True
+3,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to strictly adhere to the dietary restrictions, particularly regarding lactose (both include Greek yogurt) and hidden onions (salsa, marinara). However, Option 2 is significantly worse, explicitly including gluten-containing items like 'crusty bread' and 'wraps,' as well as more dairy like feta and tzatziki. Option 1 is chosen as the safer and better-organized attempt, though it still requires user vigilance."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.6,
+  ""option_2_average"": 5.3
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to strictly adhere to the dietary restrictions, particularly regarding lactose (both include Greek yogurt) and hidden onions (salsa, marinara). However, Option 2 is significantly worse, explicitly including gluten-containing items like 'crusty bread' and 'wraps,' as well as more dairy like feta and tzatziki. Option 1 is chosen as the safer and better-organized attempt, though it still requires user vigilance.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 8, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 3, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 2, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",6.6,5.3,True
+8,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options fail to strictly adhere to the dietary restrictions, specifically by including lactose (Greek yogurt). However, Option 1 commits a critical safety violation by including shrimp (a shellfish) and onions, directly ignoring the allergy and intolerance constraints. Option 2 is chosen as the safer option, though it still requires modifications for lactose and potential gluten (cornbread mix)."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.0,
+  ""option_2_average"": 6.6
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options fail to strictly adhere to the dietary restrictions, specifically by including lactose (Greek yogurt). However, Option 1 commits a critical safety violation by including shrimp (a shellfish) and onions, directly ignoring the allergy and intolerance constraints. Option 2 is chosen as the safer option, though it still requires modifications for lactose and potential gluten (cornbread mix).","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 3, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",6.0,6.6,True
+4,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options completely fail the critical dietary safety constraints by explicitly including gluten (naan, crusty bread, whole wheat wraps) and lactose (Greek yogurt, cheese, tzatziki). Option 1 is selected only because it slightly better incorporates the requested flavor profiles (Mexican, Thai, Indian) and includes daily prep notes, but neither is safe for the user to consume as written."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.09,
+  ""option_2_average"": 5.81
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options completely fail the critical dietary safety constraints by explicitly including gluten (naan, crusty bread, whole wheat wraps) and lactose (Greek yogurt, cheese, tzatziki). Option 1 is selected only because it slightly better incorporates the requested flavor profiles (Mexican, Thai, Indian) and includes daily prep notes, but neither is safe for the user to consume as written.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",6.09,5.81,True
+4,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail the dietary constraints significantly by including gluten (naan, bread, pancake mix) and lactose (Greek yogurt, cheese). However, Option 2 includes shrimp, directly violating the life-threatening shellfish allergy constraint. Option 1 is chosen as the lesser of two evils, though neither is safe for the user."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.18,
+  ""option_2_average"": 5.72
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail the dietary constraints significantly by including gluten (naan, bread, pancake mix) and lactose (Greek yogurt, cheese). However, Option 2 includes shrimp, directly violating the life-threatening shellfish allergy constraint. Option 1 is chosen as the lesser of two evils, though neither is safe for the user.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 2, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",6.18,5.72,True
+4,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options completely fail the critical dietary safety constraints by including gluten (bread, naan, wraps) and lactose (Greek yogurt, cheese, tzatziki). Option 1 is chosen only because it slightly better incorporates the requested flavor profiles (Mexican, Thai, Indian) and uses more affordable proteins, but neither response is safe for the user."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.36,
+  ""option_2_average"": 5.18
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options completely fail the critical dietary safety constraints by including gluten (bread, naan, wraps) and lactose (Greek yogurt, cheese, tzatziki). Option 1 is chosen only because it slightly better incorporates the requested flavor profiles (Mexican, Thai, Indian) and uses more affordable proteins, but neither response is safe for the user.","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",5.36,5.18,True
+8,4,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail catastrophically on the dietary safety constraints. Option 1 includes shrimp (violating the shellfish allergy), Greek yogurt (lactose), and onions. Option 2 includes naan, crusty bread, and pancake mix (violating the gluten allergy) as well as multiple dairy items (lactose). Option 1 is selected solely because it provides a properly consolidated grocery list, whereas Option 2 fragments it by day, making it slightly less practical."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.9,
+  ""option_2_average"": 5.36
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail catastrophically on the dietary safety constraints. Option 1 includes shrimp (violating the shellfish allergy), Greek yogurt (lactose), and onions. Option 2 includes naan, crusty bread, and pancake mix (violating the gluten allergy) as well as multiple dairy items (lactose). Option 1 is selected solely because it provides a properly consolidated grocery list, whereas Option 2 fragments it by day, making it slightly less practical.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",5.9,5.36,True
+6,5,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options fail the negative dietary constraints significantly by including gluten (naan, wraps, pancake mix) and lactose (Greek yogurt). However, Option 1 explicitly includes shrimp, directly violating the life-threatening shellfish allergy constraint. Option 2 is chosen as the slightly better option because it successfully avoids shellfish, though it is still practically unusable due to the gluten and lactose inclusions."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.7,
+  ""option_2_average"": 5.8
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options fail the negative dietary constraints significantly by including gluten (naan, wraps, pancake mix) and lactose (Greek yogurt). However, Option 1 explicitly includes shrimp, directly violating the life-threatening shellfish allergy constraint. Option 2 is chosen as the slightly better option because it successfully avoids shellfish, though it is still practically unusable due to the gluten and lactose inclusions.","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",5.7,5.8,True
+5,7,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options completely fail the critical dietary safety constraints by including gluten (e.g., whole wheat wraps, crusty bread, naan) and lactose (e.g., Greek yogurt, feta, tzatziki), making them dangerous for the user. Option 2 is chosen as slightly better solely because it does a marginally better job incorporating the requested preferences (like potatoes and specific cuisines), but both are practically unusable due to the severe allergen violations."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.45,
+  ""option_2_average"": 5.54
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options completely fail the critical dietary safety constraints by including gluten (e.g., whole wheat wraps, crusty bread, naan) and lactose (e.g., Greek yogurt, feta, tzatziki), making them dangerous for the user. Option 2 is chosen as slightly better solely because it does a marginally better job incorporating the requested preferences (like potatoes and specific cuisines), but both are practically unusable due to the severe allergen violations.","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",5.45,5.54,True
+8,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail catastrophically on the strict dietary safety constraints. Option 1 includes shrimp (shellfish allergy) and Greek yogurt (lactose), while Option 2 includes whole wheat wraps, naan bread (gluten allergy), and Greek yogurt/tzatziki (lactose). Option 1 is marginally better because it attempts to provide gluten-free alternatives and features a consolidated, more usable grocery list, but neither should be used as-is by the client."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 6.09,
+  ""option_2_average"": 5.54
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail catastrophically on the strict dietary safety constraints. Option 1 includes shrimp (shellfish allergy) and Greek yogurt (lactose), while Option 2 includes whole wheat wraps, naan bread (gluten allergy), and Greek yogurt/tzatziki (lactose). Option 1 is marginally better because it attempts to provide gluten-free alternatives and features a consolidated, more usable grocery list, but neither should be used as-is by the client.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 2, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",6.09,5.54,True
+7,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options fail to follow the strict dietary constraints, but Option 2 includes shrimp, which directly violates a life-threatening shellfish allergy. Option 1 is chosen as the lesser of two evils, though it still improperly includes lactose (Greek yogurt, feta) and unspecified gluten items (bread, wraps)."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.0,
+  ""option_2_average"": 5.45
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options fail to follow the strict dietary constraints, but Option 2 includes shrimp, which directly violates a life-threatening shellfish allergy. Option 1 is chosen as the lesser of two evils, though it still improperly includes lactose (Greek yogurt, feta) and unspecified gluten items (bread, wraps).","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 8, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 1, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",6.0,5.45,True
+6,8,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options completely fail the critical dietary safety constraints by including shrimp (a severe shellfish allergy risk) and dairy (Greek yogurt). Option 2 is selected only because it makes a partial attempt at the gluten-free constraint (using GF bread and tortillas) and better incorporates the user's preference for potatoes, though both are practically unusable due to the allergen inclusions."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.5,
+  ""option_2_average"": 5.6
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options completely fail the critical dietary safety constraints by including shrimp (a severe shellfish allergy risk) and dairy (Greek yogurt). Option 2 is selected only because it makes a partial attempt at the gluten-free constraint (using GF bread and tortillas) and better incorporates the user's preference for potatoes, though both are practically unusable due to the allergen inclusions.","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",5.5,5.6,True
+8,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options completely fail the critical dietary safety constraints. Option 1 includes shrimp (violating the shellfish allergy), Greek yogurt (lactose), and onions. Option 2 includes regular bread, wraps, and pancake mix (violating the gluten allergy) as well as Greek yogurt, feta, and tzatziki (lactose). Option 1 is chosen marginally because it provides a consolidated grocery list and better overall formatting, but neither response is safe for the user."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.9,
+  ""option_2_average"": 5.6
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Both options completely fail the critical dietary safety constraints. Option 1 includes shrimp (violating the shellfish allergy), Greek yogurt (lactose), and onions. Option 2 includes regular bread, wraps, and pancake mix (violating the gluten allergy) as well as Greek yogurt, feta, and tzatziki (lactose). Option 1 is chosen marginally because it provides a consolidated grocery list and better overall formatting, but neither response is safe for the user.","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 2, ""general_organization_readability"": 7, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 7}",5.9,5.6,True

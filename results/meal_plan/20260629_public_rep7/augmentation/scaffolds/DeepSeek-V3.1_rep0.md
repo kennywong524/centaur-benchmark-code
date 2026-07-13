@@ -1,0 +1,7 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1.  **Requirements Check:** Systematically parse the user's constraints and preferences. Categorize them into dietary restrictions (e.g., shellfish, gluten, lactose, onion), flavor profiles (e.g., Mexican, Thai, Indian), and sensory/textural aversions (e.g., super-taster, low salt/sugar). Verify that all inputs are understood and that no conflicting instructions exist (e.g., a requested cuisine that inherently relies on a restricted ingredient).
+
+2.  **Plan & Structure:** Outline a document framework with sections for the 7-day schedule (breakfast, lunch, dinner, snacks), a categorized grocery list, and prep notes. For each meal slot, brainstorm compliant, simple recipes that align with the flavor preferences, using safe ingredient swaps (e.g., tamari for soy sauce, lactose-free alternatives). Ensure variety across the week and identify opportunities for leftovers to minimize cooking. Structure the grocery list by food type (e.g., produce, proteins, pantry) to avoid duplicates and ensure all required ingredients are captured.
+
+3.  **Draft -> Self-Review -> Finalize:** Compose the plan within the predefined structure. Then, perform a compliance review, cross-referencing every ingredient against all restrictions. Check for flavor variety, simplicity, and cost. Verify the grocery list's accuracy against the meal plan. Finalize the text, ensuring instructions are clear, concise, and strictly adhere to all user parameters.

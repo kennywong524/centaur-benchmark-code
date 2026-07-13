@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1. Requirements Check  
+Begin by thoroughly reviewing the task instructions and all specified components. Ensure you understand the tone (supportive, empathic), the structure (single-session counseling-style response), and mandatory content points such as empathic validation, cautious pattern identification, evidence-informed framing, actionable next steps, a safety/limits note, and an encouraging close. Identify any constraints, such as avoiding formal diagnosis, using plain language, and incorporating evidence-based approaches (CBT, motivational interviewing, positive psychology). Confirm the response remains within an appropriate scope for a single session.
+
+2. Plan & Structure  
+Outline the logical flow of the response. Decide on the order in which to address each required element, ensuring a natural and supportive progression. Typically, start by validating feelings, then gently discuss possible patterns, followed by introducing evidence-based perspectives. Next, plan to offer clear, manageable next steps for coping and self-reflection. Prepare to include a brief safety/limits reminder about seeking further support if needed. Conclude with an uplifting, agency-affirming statement. Make sure transitions between sections are smooth and the overall tone remains compassionate and nonjudgmental.
+
+3. Draft -> Self-Review -> Finalize  
+Write the initial draft following your structure, ensuring each required element is addressed clearly and sensitively. After drafting, review for completeness, coherence, and adherence to the specified counseling style. Check for plain, accessible language and an encouraging, hopeful tone. Verify that the safety/limits note is present and appropriately worded. Revise as needed for clarity, warmth, and professionalism. Finalize the response, ensuring it meets all outlined requirements and is ready for delivery.

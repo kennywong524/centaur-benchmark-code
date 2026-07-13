@@ -1,0 +1,897 @@
+left_idx,right_idx,replicate_id,judgment,judge_model,judge_label,winner,short_rationale,option_1_scores_json,option_2_scores_json,option_1_average,option_2_average,parse_ok
+1,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options violate hard dietary constraints (shellfish/shrimp, gluten in naan/rice noodles for Option 2, lactose dairy), but Option 1 at least flags gluten-free and dairy-free substitutions and notes avoiding onion, mitigating some errors, whereas Option 2 includes more unflagged violations (shrimp twice, real naan, goat/Greek cheese, tuna salad likely mayo, pesto with cheese) with no substitution guidance. Neither is fully safe, but Option 1 has fewer serious unaddressed violations."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.6,
+  ""option_2_average"": 5.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options violate hard dietary constraints (shellfish/shrimp, gluten in naan/rice noodles for Option 2, lactose dairy), but Option 1 at least flags gluten-free and dairy-free substitutions and notes avoiding onion, mitigating some errors, whereas Option 2 includes more unflagged violations (shrimp twice, real naan, goat/Greek cheese, tuna salad likely mayo, pesto with cheese) with no substitution guidance. Neither is fully safe, but Option 1 has fewer serious unaddressed violations.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.6,5.6,True
+2,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 2 violates hard dietary constraints: it includes shrimp (shellfish), naan bread and rice noodles (gluten), and Greek yogurt/goat cheese (lactose), making it unsafe. Option 1 has some flaws (Greek yogurt, granola, pancake mix with likely gluten/lactose, and salty/sweet items like maple syrup/honey) but far fewer serious safety violations, so it is strongly preferred."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.8,
+  ""option_2_average"": 5.3
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 2 violates hard dietary constraints: it includes shrimp (shellfish), naan bread and rice noodles (gluten), and Greek yogurt/goat cheese (lactose), making it unsafe. Option 1 has some flaws (Greek yogurt, granola, pancake mix with likely gluten/lactose, and salty/sweet items like maple syrup/honey) but far fewer serious safety violations, so it is strongly preferred.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 5, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 5, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.8,5.3,True
+0,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options have dietary violations, but Option 1 has more severe and numerous ones: it explicitly includes shellfish (shrimp skewers, tuna is fine but shrimp is shellfish) and gluten-containing naan bread, plus lactose-containing goat cheese and Greek yogurt. Option 2 also has issues (granola/cornbread/pancakes likely contain gluten, Greek yogurt has lactose), but its shellfish avoidance is respected and violations are fewer and less flagrant, making it safer overall."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.6,
+  ""option_2_average"": 6.5
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both options have dietary violations, but Option 1 has more severe and numerous ones: it explicitly includes shellfish (shrimp skewers, tuna is fine but shrimp is shellfish) and gluten-containing naan bread, plus lactose-containing goat cheese and Greek yogurt. Option 2 also has issues (granola/cornbread/pancakes likely contain gluten, Greek yogurt has lactose), but its shellfish avoidance is respected and violations are fewer and less flagrant, making it safer overall.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",5.6,6.5,True
+0,4,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options violate hard dietary constraints (Option 1 includes shrimp, naan bread, and goat/Greek dairy; Option 2 includes naan, crusty bread, granola, feta, cheese, and pancakes with gluten/lactose), but Option 2 has more frequent and severe gluten/lactose violations. Option 1 is better organized with a consolidated grocery list and slightly better flavor-preference and variety coverage."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.5,
+  ""option_2_average"": 6.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options violate hard dietary constraints (Option 1 includes shrimp, naan bread, and goat/Greek dairy; Option 2 includes naan, crusty bread, granola, feta, cheese, and pancakes with gluten/lactose), but Option 2 has more frequent and severe gluten/lactose violations. Option 1 is better organized with a consolidated grocery list and slightly better flavor-preference and variety coverage.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",6.5,6.0,True
+5,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options violate dietary constraints, but Option 2 has more severe violations (shrimp/shellfish on Day 6, gluten from naan, lactose from goat cheese and Greek yogurt) plus a vague grocery list with placeholder items. Option 1 also has gluten (whole wheat wrap, naan, pancake mix, tortillas) and lactose (Greek yogurt), but no shellfish and provides per-day grocery lists that are more usable. Option 1 is the safer and more complete choice overall."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 5,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.9,
+  ""option_2_average"": 5.1
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options violate dietary constraints, but Option 2 has more severe violations (shrimp/shellfish on Day 6, gluten from naan, lactose from goat cheese and Greek yogurt) plus a vague grocery list with placeholder items. Option 1 also has gluten (whole wheat wrap, naan, pancake mix, tortillas) and lactose (Greek yogurt), but no shellfish and provides per-day grocery lists that are more usable. Option 1 is the safer and more complete choice overall.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 5, ""task_dimension_6"": 5}",6.9,5.1,True
+0,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options seriously violate dietary constraints: Option 1 includes shrimp, salmon, naan, goat cheese, Greek yogurt, and rice crackers/tuna (shellfish, gluten, lactose); Option 2 includes shrimp, naan, pancakes, tortillas, and Greek yogurt (shellfish, gluten, lactose). Option 1 is slightly better organized with a consolidated grocery list and covers all meal components more consistently, but both have equally serious allergen failures."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.0,
+  ""option_2_average"": 5.9
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options seriously violate dietary constraints: Option 1 includes shrimp, salmon, naan, goat cheese, Greek yogurt, and rice crackers/tuna (shellfish, gluten, lactose); Option 2 includes shrimp, naan, pancakes, tortillas, and Greek yogurt (shellfish, gluten, lactose). Option 1 is slightly better organized with a consolidated grocery list and covers all meal components more consistently, but both have equally serious allergen failures.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",6.0,5.9,True
+0,9,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 commits serious dietary safety violations: it includes shellfish (Day 6 grilled shrimp), naan bread (gluten), goat cheese and Greek yogurt (lactose), and hummus (often problematic), directly breaking the hard allergy constraints. Option 2 also has lapses (Greek yogurt, honey/maple sweetness, gluten-risk oatmeal/pancakes/rice crackers) but avoids shellfish and is more consistently structured with per-day grocery and prep notes, making it the safer overall choice."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.9,
+  ""option_2_average"": 6.3
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 commits serious dietary safety violations: it includes shellfish (Day 6 grilled shrimp), naan bread (gluten), goat cheese and Greek yogurt (lactose), and hummus (often problematic), directly breaking the hard allergy constraints. Option 2 also has lapses (Greek yogurt, honey/maple sweetness, gluten-risk oatmeal/pancakes/rice crackers) but avoids shellfish and is more consistently structured with per-day grocery and prep notes, making it the safer overall choice.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",5.9,6.3,True
+2,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 2 violates hard dietary constraints by including shrimp (shellfish allergy), Greek yogurt/feta/cheese (lactose intolerance), and Asian slaw which typically contains onion, making it unsafe. Option 1 has minor issues (Greek yogurt on Day 3, granola/pancake mix gluten risk) but is overall far safer and better aligned with restrictions."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.2,
+  ""option_2_average"": 5.1
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 2 violates hard dietary constraints by including shrimp (shellfish allergy), Greek yogurt/feta/cheese (lactose intolerance), and Asian slaw which typically contains onion, making it unsafe. Option 1 has minor issues (Greek yogurt on Day 3, granola/pancake mix gluten risk) but is overall far safer and better aligned with restrictions.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 5, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",7.2,5.1,True
+3,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 2 violates hard dietary constraints by including shrimp (shellfish allergy) on Day 5 and lactose-containing feta cheese, Greek yogurt, and cheese, making it unsafe. Option 1 largely respects restrictions (though it also has minor lapses like Greek yogurt/granola and cornbread which risk lactose/gluten), so it is preferable on safety and completeness."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.2,
+  ""option_2_average"": 5.3
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 2 violates hard dietary constraints by including shrimp (shellfish allergy) on Day 5 and lactose-containing feta cheese, Greek yogurt, and cheese, making it unsafe. Option 1 largely respects restrictions (though it also has minor lapses like Greek yogurt/granola and cornbread which risk lactose/gluten), so it is preferable on safety and completeness.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 5, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",7.2,5.3,True
+4,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both violate constraints, but Option 2 is more dangerous: it includes shrimp (shellfish allergy) and Greek yogurt with honey/granola without dairy fix, and relies on generic gluten-free notes. Option 1 also has some issues (naan, crusty bread, feta, Greek yogurt, pancake mix likely contain gluten/lactose), but it provides per-day grocery lists and prep notes and avoids shellfish, making it safer and more complete."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.8,
+  ""option_2_average"": 5.8
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both violate constraints, but Option 2 is more dangerous: it includes shrimp (shellfish allergy) and Greek yogurt with honey/granola without dairy fix, and relies on generic gluten-free notes. Option 1 also has some issues (naan, crusty bread, feta, Greek yogurt, pancake mix likely contain gluten/lactose), but it provides per-day grocery lists and prep notes and avoids shellfish, making it safer and more complete.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.8,5.8,True
+1,5,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both violate dietary constraints: Option 1 includes shrimp (shellfish) on Day 5, dairy feta/yogurt/cheese with lactose, and Greek yogurt/granola, which is a serious safety failure. Option 2 also has issues (tuna is fine, but includes whole wheat wrap, naan bread, pancake mix likely containing gluten, and Greek yogurt/tzatziki with lactose), yet avoids shellfish entirely and has better per-day grocery lists and prep notes. Option 2's violations are fewer/less severe than Option 1's explicit shellfish inclusion."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.5,
+  ""option_2_average"": 6.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both violate dietary constraints: Option 1 includes shrimp (shellfish) on Day 5, dairy feta/yogurt/cheese with lactose, and Greek yogurt/granola, which is a serious safety failure. Option 2 also has issues (tuna is fine, but includes whole wheat wrap, naan bread, pancake mix likely containing gluten, and Greek yogurt/tzatziki with lactose), yet avoids shellfish entirely and has better per-day grocery lists and prep notes. Option 2's violations are fewer/less severe than Option 1's explicit shellfish inclusion.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",5.5,6.6,True
+6,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options violate the shellfish allergy (Option 1 uses shrimp on Day 7 lunch; Option 2 uses shrimp on Day 5) and both include lactose-containing dairy (Greek yogurt, and Option 2 adds feta and cheese), plus gluten items (naan/pancake mix in Option 1, and Option 2 labels feta/yogurt as needing dairy-free swaps only in notes). Option 1 is slightly safer as it flags dairy issues less but structures per-day grocery/prep notes better, whereas Option 2 explicitly includes shrimp, dairy, and cheese while only vaguely mentioning substitutions. Option 1 is better organized with per-day grocery and prep notes."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.8,
+  ""option_2_average"": 5.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options violate the shellfish allergy (Option 1 uses shrimp on Day 7 lunch; Option 2 uses shrimp on Day 5) and both include lactose-containing dairy (Greek yogurt, and Option 2 adds feta and cheese), plus gluten items (naan/pancake mix in Option 1, and Option 2 labels feta/yogurt as needing dairy-free swaps only in notes). Option 1 is slightly safer as it flags dairy issues less but structures per-day grocery/prep notes better, whereas Option 2 explicitly includes shrimp, dairy, and cheese while only vaguely mentioning substitutions. Option 1 is better organized with per-day grocery and prep notes.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.8,5.6,True
+9,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 2 violates hard dietary constraints by including shrimp (shellfish), Greek yogurt/feta/cheese (lactose) without consistent substitution, and pancakes with flour, making it unsafe for the user. Option 1 is more dietary-compliant (though it also has some lactose lapses with Greek yogurt) and provides per-day grocery lists and prep notes, making it more complete and safer overall."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.0,
+  ""option_2_average"": 4.9
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 2 violates hard dietary constraints by including shrimp (shellfish), Greek yogurt/feta/cheese (lactose) without consistent substitution, and pancakes with flour, making it unsafe for the user. Option 1 is more dietary-compliant (though it also has some lactose lapses with Greek yogurt) and provides per-day grocery lists and prep notes, making it more complete and safer overall.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 5, ""task_dimension_3"": 6, ""task_dimension_4"": 6, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",7.0,4.9,True
+3,2,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both plans have dietary violations, but Option 1 has more serious ones: Greek yogurt, honey, granola/cornbread mix (likely gluten and lactose), pancakes with maple syrup and burritos/tacos (gluten tortillas), and hummus (may contain sesame/salt but okay). Option 2 uses dairy-free yogurt and flags label-checking, though it still includes granola, pancake mix, Caesar wraps, and burrito tortillas that risk gluten; overall Option 2 is slightly safer and includes clearer prep notes and label warnings."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.36,
+  ""option_2_average"": 7.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both plans have dietary violations, but Option 1 has more serious ones: Greek yogurt, honey, granola/cornbread mix (likely gluten and lactose), pancakes with maple syrup and burritos/tacos (gluten tortillas), and hummus (may contain sesame/salt but okay). Option 2 uses dairy-free yogurt and flags label-checking, though it still includes granola, pancake mix, Caesar wraps, and burrito tortillas that risk gluten; overall Option 2 is slightly safer and includes clearer prep notes and label warnings.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",6.36,7.0,True
+4,2,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options have dietary safety violations (gluten in naan/bread/pancake mix, lactose in Greek yogurt/feta/cheese, likely onion in curry pastes and salsa), but Option 1 provides per-day grocery lists and prep notes, is more organized, and better hits Mexican/Thai/Indian/meat/potato preferences. Option 2 adds a shellfish violation (grilled salmon is fine, but 'Caesar dressing' and salsa/curry paste risks remain, and it includes fewer safe daily notes), making Option 1 marginally safer and more complete."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.7,
+  ""option_2_average"": 6.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options have dietary safety violations (gluten in naan/bread/pancake mix, lactose in Greek yogurt/feta/cheese, likely onion in curry pastes and salsa), but Option 1 provides per-day grocery lists and prep notes, is more organized, and better hits Mexican/Thai/Indian/meat/potato preferences. Option 2 adds a shellfish violation (grilled salmon is fine, but 'Caesar dressing' and salsa/curry paste risks remain, and it includes fewer safe daily notes), making Option 1 marginally safer and more complete.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 6, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.7,6.0,True
+2,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both violate the lactose constraint (Greek yogurt with honey, and Option 2's tzatziki) and use very sweet items (honey, maple syrup pancakes), but Option 2 has more serious dietary violations: gluten-containing whole wheat wrap, naan bread, and tortillas, plus shellfish-adjacent risks are avoided but gluten breaches are clear. Option 1 largely uses rice/quinoa-based swaps and provides a consolidated grocery list, making it safer and more usable."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.09,
+  ""option_2_average"": 5.9
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both violate the lactose constraint (Greek yogurt with honey, and Option 2's tzatziki) and use very sweet items (honey, maple syrup pancakes), but Option 2 has more serious dietary violations: gluten-containing whole wheat wrap, naan bread, and tortillas, plus shellfish-adjacent risks are avoided but gluten breaches are clear. Option 1 largely uses rice/quinoa-based swaps and provides a consolidated grocery list, making it safer and more usable.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 5, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",7.09,5.9,True
+2,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 2 has serious dietary violations: it includes shrimp (shellfish allergy), naan and noodles and tortillas (gluten unless specified), and Greek yogurt (lactose), directly breaching hard allergy/intolerance constraints. Option 1 also has some issues (Greek yogurt, granola, wrap, pancake mix likely gluten/lactose) but fewer and less severe, and better flags label-checking; per the hard-constraint rule Option 2's shellfish inclusion strongly disfavors it."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.09,
+  ""option_2_average"": 5.55
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 2 has serious dietary violations: it includes shrimp (shellfish allergy), naan and noodles and tortillas (gluten unless specified), and Greek yogurt (lactose), directly breaching hard allergy/intolerance constraints. Option 1 also has some issues (Greek yogurt, granola, wrap, pancake mix likely gluten/lactose) but fewer and less severe, and better flags label-checking; per the hard-constraint rule Option 2's shellfish inclusion strongly disfavors it.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 5, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 8}",6.09,5.55,True
+2,9,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both plans have dietary violations (Greek yogurt for lactose intolerance, granola/pancake mix as gluten risks, salsa/hummus/guacamole often contain onion), but Option 2 avoids the salmon-as-lunch redundancy issues, includes tomatoes/tacos with more variety, and provides per-day grocery lists and specific prep notes that improve usability. Option 1 also uses Greek yogurt with granola and honey (lactose plus gluten plus sweet) and Caesar dressing risks. Both are flawed; Option 2 is slightly more usable and organized despite similar dietary lapses."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.5,
+  ""option_2_average"": 7.4
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both plans have dietary violations (Greek yogurt for lactose intolerance, granola/pancake mix as gluten risks, salsa/hummus/guacamole often contain onion), but Option 2 avoids the salmon-as-lunch redundancy issues, includes tomatoes/tacos with more variety, and provides per-day grocery lists and specific prep notes that improve usability. Option 1 also uses Greek yogurt with granola and honey (lactose plus gluten plus sweet) and Caesar dressing risks. Both are flawed; Option 2 is slightly more usable and organized despite similar dietary lapses.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",6.5,7.4,True
+4,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both plans have gluten violations (naan, bread, pancake mix in Option 1; cornbread, pancakes, marinara/granola risks in Option 2) and lactose issues (Greek yogurt, feta), but Option 2 also violates the shellfish/allergy-safe spirit less clearly while including salmon (fine) yet both slip. Option 1 provides per-day grocery lists and prep notes, giving better structure and completeness, while Option 2's tacos and salsa risk onion and several store-bought sauces likely contain onion/gluten. Option 1 is slightly safer and more complete, so it edges ahead."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 7.09,
+  ""option_2_average"": 6.36
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both plans have gluten violations (naan, bread, pancake mix in Option 1; cornbread, pancakes, marinara/granola risks in Option 2) and lactose issues (Greek yogurt, feta), but Option 2 also violates the shellfish/allergy-safe spirit less clearly while including salmon (fine) yet both slip. Option 1 provides per-day grocery lists and prep notes, giving better structure and completeness, while Option 2's tacos and salsa risk onion and several store-bought sauces likely contain onion/gluten. Option 1 is slightly safer and more complete, so it edges ahead.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",7.09,6.36,True
+3,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both violate dietary constraints (salmon/tuna = not shellfish but fish is fine; however both include gluten via cornbread mix, naan, whole wheat wrap, tortillas, pancake mix; both include lactose via Greek yogurt and tzatziki), but Option 2 has more gluten violations (naan, whole wheat wrap, tortillas, tzatziki, pancake mix) making it less safe. Option 1 also better organizes a consolidated grocery list and Option 2 relies on unspecified curry pastes that risk onion. Neither is fully safe, but Option 1 has fewer serious dietary breaches."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.8,
+  ""option_2_average"": 6.1
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both violate dietary constraints (salmon/tuna = not shellfish but fish is fine; however both include gluten via cornbread mix, naan, whole wheat wrap, tortillas, pancake mix; both include lactose via Greek yogurt and tzatziki), but Option 2 has more gluten violations (naan, whole wheat wrap, tortillas, tzatziki, pancake mix) making it less safe. Option 1 also better organizes a consolidated grocery list and Option 2 relies on unspecified curry pastes that risk onion. Neither is fully safe, but Option 1 has fewer serious dietary breaches.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",6.8,6.1,True
+6,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options have dietary safety violations, but Option 1 has more serious ones: it includes shrimp (shellfish) twice, naan bread and pancake mix (gluten), Greek yogurt and honey/yogurt combos (lactose), and tortillas that may contain gluten. Option 2 has fewer violations (Greek yogurt/lactose, granola/cornbread/gluten risk) and provides a consolidated, well-organized grocery list, making it safer and more usable overall."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.64,
+  ""option_2_average"": 6.55
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both options have dietary safety violations, but Option 1 has more serious ones: it includes shrimp (shellfish) twice, naan bread and pancake mix (gluten), Greek yogurt and honey/yogurt combos (lactose), and tortillas that may contain gluten. Option 2 has fewer violations (Greek yogurt/lactose, granola/cornbread/gluten risk) and provides a consolidated, well-organized grocery list, making it safer and more usable overall.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 5, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",5.64,6.55,True
+9,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options contain gluten violations (Option 1: pancake mix, oatmeal not marked GF; Option 2: granola, cornbread, marinara, pancakes) and lactose violations (Greek yogurt in both), but Option 1 has fewer clear violations and provides per-day grocery lists and prep notes; Option 2 has more gluten/lactose breaches (cornbread, granola) and honey/maple sweetness concerns."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.82,
+  ""option_2_average"": 6.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options contain gluten violations (Option 1: pancake mix, oatmeal not marked GF; Option 2: granola, cornbread, marinara, pancakes) and lactose violations (Greek yogurt in both), but Option 1 has fewer clear violations and provides per-day grocery lists and prep notes; Option 2 has more gluten/lactose breaches (cornbread, granola) and honey/maple sweetness concerns.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 5, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",6.82,6.0,True
+4,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both plans have dietary safety violations, but Option 2 is worse: it repeatedly uses gluten (whole wheat wrap, naan, tortillas, pancake mix) and lactose (Greek yogurt, tzatziki), plus shellfish-adjacent tuna is fine but salmon is safe. Option 1 also violates constraints (Greek yogurt, feta, cheese contain lactose; naan and crusty bread contain gluten), yet it better honors the requested Mexican/Thai/Indian flavor profile and meat/potato preference. Option 1 is thus marginally safer and a better preference fit, though both need corrections."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 7.09,
+  ""option_2_average"": 5.9
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both plans have dietary safety violations, but Option 2 is worse: it repeatedly uses gluten (whole wheat wrap, naan, tortillas, pancake mix) and lactose (Greek yogurt, tzatziki), plus shellfish-adjacent tuna is fine but salmon is safe. Option 1 also violates constraints (Greek yogurt, feta, cheese contain lactose; naan and crusty bread contain gluten), yet it better honors the requested Mexican/Thai/Indian flavor profile and meat/potato preference. Option 1 is thus marginally safer and a better preference fit, though both need corrections.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 5, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",7.09,5.9,True
+4,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both plans have dietary safety violations (gluten in naan/bread/pancake mix, lactose in Greek yogurt/feta/cheese), but Option 2 additionally includes shrimp (shellfish allergy) on Day 7, a serious hard-constraint breach that Option 1 avoids. Option 1 is therefore safer overall despite shared gluten/dairy issues."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.9,
+  ""option_2_average"": 5.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both plans have dietary safety violations (gluten in naan/bread/pancake mix, lactose in Greek yogurt/feta/cheese), but Option 2 additionally includes shrimp (shellfish allergy) on Day 7, a serious hard-constraint breach that Option 1 avoids. Option 1 is therefore safer overall despite shared gluten/dairy issues.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 8, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",6.9,5.6,True
+4,9,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both violate dietary constraints (gluten in naan/bread/pancake mix, lactose in Greek yogurt/feta/cheese; Option 2 also uses salmon which is a fish but tolerable, plus butter/Greek yogurt for lactose), but Option 1 has slightly better preference fit and variety while Option 2 uniquely includes salmon and butter chicken adding more lactose issues. Option 1 edges out on completeness and Mexican/Thai/Indian coverage, though both have similar safety flaws with gluten-containing items and lactose dairy."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.7,
+  ""option_2_average"": 6.1
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both violate dietary constraints (gluten in naan/bread/pancake mix, lactose in Greek yogurt/feta/cheese; Option 2 also uses salmon which is a fish but tolerable, plus butter/Greek yogurt for lactose), but Option 1 has slightly better preference fit and variety while Option 2 uniquely includes salmon and butter chicken adding more lactose issues. Option 1 edges out on completeness and Mexican/Thai/Indian coverage, though both have similar safety flaws with gluten-containing items and lactose dairy.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",6.7,6.1,True
+6,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options violate hard dietary constraints, but Option 1 has more severe safety errors: it includes shrimp (shellfish) twice-worthy items, naan and pancake mix and tortillas (gluten), and Greek yogurt (lactose). Option 2 also has gluten (whole wheat wrap, naan, pancake mix, tortillas), lactose (Greek yogurt, tzatziki), but no shellfish. Since shellfish is an allergy (potentially life-threatening) and Option 1 explicitly includes shrimp, Option 2 is safer despite similar other violations; however Option 1 scores slightly higher overall on preference fit and completeness with prep notes per day. Given the serious shellfish allergy violation in Option 1, Option 2 is preferred on safety grounds."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.1,
+  ""option_2_average"": 6.1
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options violate hard dietary constraints, but Option 1 has more severe safety errors: it includes shrimp (shellfish) twice-worthy items, naan and pancake mix and tortillas (gluten), and Greek yogurt (lactose). Option 2 also has gluten (whole wheat wrap, naan, pancake mix, tortillas), lactose (Greek yogurt, tzatziki), but no shellfish. Since shellfish is an allergy (potentially life-threatening) and Option 1 explicitly includes shrimp, Option 2 is safer despite similar other violations; however Option 1 scores slightly higher overall on preference fit and completeness with prep notes per day. Given the serious shellfish allergy violation in Option 1, Option 2 is preferred on safety grounds.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 2, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 6}",6.1,6.1,True
+9,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both plans have dietary safety issues, but Option 2 has more serious gluten violations (whole wheat wrap, naan bread, tortillas, pancake mix) plus shellfish (tuna is fine but tzatziki and Greek yogurt add lactose), whereas Option 1 has fewer gluten breaches. Both include Greek yogurt/honey/maple syrup (lactose/sweet concerns), but Option 1 is safer overall and includes clearer per-day prep notes."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 6.7,
+  ""option_2_average"": 5.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both plans have dietary safety issues, but Option 2 has more serious gluten violations (whole wheat wrap, naan bread, tortillas, pancake mix) plus shellfish (tuna is fine but tzatziki and Greek yogurt add lactose), whereas Option 1 has fewer gluten breaches. Both include Greek yogurt/honey/maple syrup (lactose/sweet concerns), but Option 1 is safer overall and includes clearer per-day prep notes.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 3, ""task_dimension_2"": 5, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",6.7,5.7,True
+6,9,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 contains multiple hard dietary violations: it includes shrimp (shellfish), naan bread and regular tortillas (gluten), Greek yogurt (lactose), and salsa (often contains onion), directly breaking the allergy/intolerance constraints. Option 2 has fewer violations (Greek yogurt/lactose, salsa, and some hidden-onion risks) but avoids shellfish and gluten-heavy naan, making it substantially safer overall."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.7,
+  ""option_2_average"": 6.5
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 contains multiple hard dietary violations: it includes shrimp (shellfish), naan bread and regular tortillas (gluten), Greek yogurt (lactose), and salsa (often contains onion), directly breaking the allergy/intolerance constraints. Option 2 has fewer violations (Greek yogurt/lactose, salsa, and some hidden-onion risks) but avoids shellfish and gluten-heavy naan, making it substantially safer overall.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 2, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 8, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",5.7,6.5,True

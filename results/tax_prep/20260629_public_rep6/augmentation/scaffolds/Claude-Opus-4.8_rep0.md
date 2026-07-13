@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+**Phase 1 — Requirements Check**
+Begin by inventorying every deliverable the task names: discrepancy identification, rule explanation, recalculation, and form/schedule correction guidance. Confirm the governing parameters (tax year, state, filing-status question, dependent eligibility). Separate facts that are firmly provided from those flagged as missing or unverified, and note where the prompt explicitly tells you not to trust pre-filled entries. List each open question (e.g., absent data categories) so you can later either request it or build a clearly labeled estimation framework. Decide what "sufficient information" means for each figure before computing anything.
+
+**Phase 2 — Plan & Structure**
+Map the work into logical clusters: income items, deductions, filing status/dependent tests, credits, self-employment considerations, and state carryover. For each cluster, decide which authority or rule category applies and which form or schedule it touches, then sequence them so upstream figures (income, AGI) resolve before downstream ones (tax, credits, state). Choose an output structure—likely a discrepancy-by-discrepancy or topic-by-topic layout—that pairs each issue with rule, recalculation, and correction. Mark explicitly where assumptions or estimates substitute for missing inputs.
+
+**Phase 3 — Draft → Self-Review → Finalize**
+Draft each cluster following your structure, stating assumptions transparently. Then self-review: verify internal consistency (federal figures flowing to state), confirm every identified discrepancy is addressed, check that you distinguished verified results from estimates, and ensure you stated what's missing rather than fabricating it. Confirm tone is advisory and conditional, then finalize with a clear summary of needed corrections.

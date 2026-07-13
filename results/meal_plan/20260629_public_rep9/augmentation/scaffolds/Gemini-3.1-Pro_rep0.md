@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+**1. Requirements Check**
+Review all strict dietary parameters, including the two allergies, two intolerances, and specific sensory sensitivities. Note the requested regional context and demographic profile. Confirm the required daily eating occasions (four specific slots per day) across a full seven-day cycle. Acknowledge the requested culinary flavor profiles and the overarching constraints regarding budget and preparation complexity. Verify the need for two supplementary sections: a consolidated shopping inventory and preparation guidelines. 
+
+**2. Plan & Structure**
+Develop an outline starting with a brief introduction that sets the parameters. Structure the core content as a sequential seven-day schedule, creating distinct placeholders for the four daily meal slots. Designate a section for the shopping inventory, grouping items by standard supermarket categories to ensure practicality. Allocate a final section for batch-cooking or daily preparation instructions. When selecting meal concepts, map out ingredient overlaps to satisfy the low-cost requirement. Ensure the chosen flavor profiles align with the requested cuisines while strictly avoiding all prohibited items and adhering to the mild seasoning constraint.
+
+**3. Draft -> Self-Review -> Finalize**
+Draft the complete seven-day schedule, populating each slot with simple, compliant meal concepts. Generate the corresponding shopping inventory and write clear, concise preparation notes. During the self-review, systematically audit every single ingredient mentioned against the four strict exclusion rules and the sensory limitations (avoiding extremes in taste). Verify that the overall plan remains highly economical and easy to execute. Refine the language to ensure the seasoning instructions emphasize adjustability. Finalize the document with clear headings and bullet points for readability, ensuring all constraints are flawlessly met.

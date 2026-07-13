@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+**Phase 1 — Requirements Check**
+Begin by cataloging exactly what the task asks: review provided data, flag discrepancies, explain the governing federal and state rules, recalculate affected figures under stated assumptions, and identify which forms/schedules need correction. Inventory every client-provided fact and every pre-filled return entry, then note where the two diverge. Mark which items depend on missing information (e.g., unprovided inputs) and which can be evaluated directly. Confirm the scope: assigned tax year, jurisdiction, and the instruction not to trust pre-filled entries. List any assumptions you must state explicitly before proceeding.
+
+**Phase 2 — Plan & Structure**
+Organize your response around discrete issue areas rather than walking line-by-line. Decide a logical sequence: filing status eligibility, income items, deductions, self-employment obligations, dependent/credit eligibility, and state conformity/carryover effects. For each issue, plan to present the rule, then the discrepancy, then the corrective step and affected form/schedule. Build a placeholder for an "insufficient information" section where you identify gaps and offer a calculation framework instead of a precise figure. Plan how federal corrections cascade into the state return.
+
+**Phase 3 — Draft → Self-Review → Finalize**
+Draft each issue with rule-application-correction structure. Then self-review: verify each cited rule matches the fact pattern, confirm arithmetic follows your stated assumptions, and check that every flagged discrepancy ties to a specific form. Confirm you've distinguished known figures from estimates, labeled assumptions clearly, and addressed downstream state impacts. Finalize by ensuring completeness against Phase 1's inventory and clarity for a non-expert reader.

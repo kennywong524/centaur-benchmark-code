@@ -1,0 +1,1155 @@
+left_idx,right_idx,replicate_id,judgment,judge_model,judge_label,winner,short_rationale,option_1_scores_json,option_2_scores_json,option_1_average,option_2_average,parse_ok
+1,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 perfectly follows all instructions, including strict adherence to the dietary restrictions (shellfish allergy, lactose and onion intolerance, gluten allergy) and incorporates the requested flavor profiles and Australian context. Option 2 fails multiple critical safety constraints by including shrimp (shellfish), Greek yogurt, feta cheese, and tzatziki (lactose)."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 10,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 10,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 9.9,
+  ""option_2_average"": 5.3
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 perfectly follows all instructions, including strict adherence to the dietary restrictions (shellfish allergy, lactose and onion intolerance, gluten allergy) and incorporates the requested flavor profiles and Australian context. Option 2 fails multiple critical safety constraints by including shrimp (shellfish), Greek yogurt, feta cheese, and tzatziki (lactose).","{""general_accuracy_specificity"": 10, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 10, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 9}",9.9,5.3,True
+2,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 strictly adheres to all dietary restrictions, including the critical shellfish, gluten, lactose, and onion constraints, while Option 2 fails multiple safety constraints by including shrimp, feta cheese, Greek yogurt, and potential gluten/onion sources. Option 1 also perfectly incorporates the requested flavor profiles, super-taster accommodations, and budget-friendly ingredients."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 10,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 10,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 9.9,
+  ""option_2_average"": 4.5
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 strictly adheres to all dietary restrictions, including the critical shellfish, gluten, lactose, and onion constraints, while Option 2 fails multiple safety constraints by including shrimp, feta cheese, Greek yogurt, and potential gluten/onion sources. Option 1 also perfectly incorporates the requested flavor profiles, super-taster accommodations, and budget-friendly ingredients.","{""general_accuracy_specificity"": 10, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 10, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 1, ""task_dimension_2"": 4, ""task_dimension_3"": 4, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 8}",9.9,4.5,True
+0,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 strictly adheres to all dietary restrictions, whereas Option 1 dangerously includes shrimp (shellfish) and multiple dairy products (Greek yogurt, feta, tzatziki) despite the user's allergies and intolerances. Option 2 also perfectly incorporates the requested flavor profiles and super-taster accommodations."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 10,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 5.7,
+  ""option_2_average"": 9.5
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 strictly adheres to all dietary restrictions, whereas Option 1 dangerously includes shrimp (shellfish) and multiple dairy products (Greek yogurt, feta, tzatziki) despite the user's allergies and intolerances. Option 2 also perfectly incorporates the requested flavor profiles and super-taster accommodations.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 1, ""task_dimension_2"": 6, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 10, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",5.7,9.5,True
+0,4,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 strictly adheres to all dietary constraints, including the critical shellfish allergy and lactose intolerance, while perfectly incorporating the requested flavor profiles and super-taster considerations. Option 1 completely fails the safety constraints by including shrimp, Greek yogurt, feta cheese, and tzatziki, making it dangerous for the user."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_1_average"": 5.27,
+  ""option_2_average"": 9.54
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 strictly adheres to all dietary constraints, including the critical shellfish allergy and lactose intolerance, while perfectly incorporating the requested flavor profiles and super-taster considerations. Option 1 completely fails the safety constraints by including shrimp, Greek yogurt, feta cheese, and tzatziki, making it dangerous for the user.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 8, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",5.27,9.54,True
+5,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 perfectly follows all dietary constraints, including the critical shellfish allergy and lactose intolerance, whereas Option 2 dangerously includes shrimp, Greek yogurt, and feta cheese. Option 1 also beautifully incorporates the requested flavor profiles, uses Australian terminology, and provides highly detailed, practical prep notes and grocery lists."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 10,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 9.8,
+  ""option_2_average"": 4.7
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 perfectly follows all dietary constraints, including the critical shellfish allergy and lactose intolerance, whereas Option 2 dangerously includes shrimp, Greek yogurt, and feta cheese. Option 1 also beautifully incorporates the requested flavor profiles, uses Australian terminology, and provides highly detailed, practical prep notes and grocery lists.","{""general_accuracy_specificity"": 10, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 7, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 1, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 7, ""task_dimension_5"": 6, ""task_dimension_6"": 8}",9.8,4.7,True
+0,6,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 perfectly adheres to all dietary restrictions, including the critical shellfish allergy, whereas Option 1 dangerously includes shrimp, dairy, and likely gluten/onion. Option 2 also excellently incorporates the requested cuisines, budget constraints, Australian context, and super-taster accommodations."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 10,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 10,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_1_average"": 5.09,
+  ""option_2_average"": 9.81
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 perfectly adheres to all dietary restrictions, including the critical shellfish allergy, whereas Option 1 dangerously includes shrimp, dairy, and likely gluten/onion. Option 2 also excellently incorporates the requested cuisines, budget constraints, Australian context, and super-taster accommodations.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 7, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 5, ""task_dimension_3"": 4, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 10, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 10, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",5.09,9.81,True
+7,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 strictly adheres to all dietary restrictions, including the critical shellfish and gluten allergies, while perfectly incorporating the requested flavor profiles and super-taster accommodations. Option 2 fails multiple severe dietary constraints by including shrimp, regular dairy, and gluten-containing ingredients, making it dangerous and unusable."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 3,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 1,
+    ""general_accuracy_specificity"": 2,
+    ""general_practical_usefulness"": 1,
+    ""general_organization_readability"": 5,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 9.6,
+  ""option_2_average"": 3.7
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 strictly adheres to all dietary restrictions, including the critical shellfish and gluten allergies, while perfectly incorporating the requested flavor profiles and super-taster accommodations. Option 2 fails multiple severe dietary constraints by including shrimp, regular dairy, and gluten-containing ingredients, making it dangerous and unusable.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 8, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 2, ""general_instruction_following"": 1, ""general_organization_readability"": 5, ""general_practical_usefulness"": 1, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 1, ""task_dimension_2"": 4, ""task_dimension_3"": 3, ""task_dimension_4"": 8, ""task_dimension_5"": 3, ""task_dimension_6"": 8}",9.6,3.7,True
+0,8,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 strictly adheres to all dietary restrictions, whereas Option 1 completely fails by including shrimp (shellfish allergy) and dairy like feta and Greek yogurt (lactose intolerance). Option 2 also perfectly addresses the budget, simplicity, and super-taster constraints by utilizing leftovers and adjustable mild seasonings."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 1,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 2,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 4.8,
+  ""option_2_average"": 9.3
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 strictly adheres to all dietary restrictions, whereas Option 1 completely fails by including shrimp (shellfish allergy) and dairy like feta and Greek yogurt (lactose intolerance). Option 2 also perfectly addresses the budget, simplicity, and super-taster constraints by utilizing leftovers and adjustable mild seasonings.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 2, ""general_organization_readability"": 7, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 1, ""task_dimension_2"": 5, ""task_dimension_3"": 4, ""task_dimension_4"": 8, ""task_dimension_5"": 4, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",4.8,9.3,True
+2,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is significantly better because it practically addresses the onion intolerance by providing simple, from-scratch seasoning ideas, whereas Option 2 relies on store-bought salsa and curry paste which almost always contain hidden onions. Option 1 also provides much better, specific advice for super-tasters and a more budget-friendly, consolidated grocery list."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 10,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 9.6,
+  ""option_2_average"": 7.9
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is significantly better because it practically addresses the onion intolerance by providing simple, from-scratch seasoning ideas, whereas Option 2 relies on store-bought salsa and curry paste which almost always contain hidden onions. Option 1 also provides much better, specific advice for super-tasters and a more budget-friendly, consolidated grocery list.","{""general_accuracy_specificity"": 10, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 6, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 10}",9.6,7.9,True
+3,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is highly practical and safely navigates the onion intolerance by using simple, scratch-made spice blends instead of relying on store-bought salsa and curry pastes, which almost always contain onion. It also offers a better nutritional variety, whereas Option 2 becomes overly repetitive by including potatoes in almost every lunch and dinner."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 9.27,
+  ""option_2_average"": 8.18
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is highly practical and safely navigates the onion intolerance by using simple, scratch-made spice blends instead of relying on store-bought salsa and curry pastes, which almost always contain onion. It also offers a better nutritional variety, whereas Option 2 becomes overly repetitive by including potatoes in almost every lunch and dinner.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 10, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 7, ""task_dimension_2"": 8, ""task_dimension_3"": 9, ""task_dimension_4"": 7, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",9.27,8.18,True
+4,1,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 is the stronger choice because it excellently adapts to the target audience by using Australian terminology (e.g., capsicum, mince, punnet) and referencing local supermarkets, which makes the grocery list highly practical. It also features a cleaner, more readable format while strictly adhering to all dietary, flavor, and budget constraints."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 8.0,
+  ""option_2_average"": 9.0
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 is the stronger choice because it excellently adapts to the target audience by using Australian terminology (e.g., capsicum, mince, punnet) and referencing local supermarkets, which makes the grocery list highly practical. It also features a cleaner, more readable format while strictly adhering to all dietary, flavor, and budget constraints.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 9, ""task_dimension_2"": 9, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 7, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",8.0,9.0,True
+1,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 perfectly captures the 'cheap and simple' constraints by using accessible, budget-friendly ingredients while strictly adhering to all dietary restrictions and flavor preferences. Option 2, while highly detailed and nutritious, relies on expensive specialty items (dairy-free yogurts, gluten-free flours, quinoa, chia seeds) and complex recipes that violate the affordability and simplicity requirements."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 9.36,
+  ""option_2_average"": 7.63
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 perfectly captures the 'cheap and simple' constraints by using accessible, budget-friendly ingredients while strictly adhering to all dietary restrictions and flavor preferences. Option 2, while highly detailed and nutritious, relies on expensive specialty items (dairy-free yogurts, gluten-free flours, quinoa, chia seeds) and complex recipes that violate the affordability and simplicity requirements.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 8, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 7, ""general_organization_readability"": 9, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 4, ""task_dimension_4"": 9, ""task_dimension_5"": 5, ""task_dimension_6"": 10}",9.36,7.63,True
+6,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is exceptionally detailed, highly practical, and perfectly tailored to the Australian context with accurate budget estimates. It handles the dietary restrictions much more safely by providing from-scratch spice blends instead of relying on store-bought salsa or curry pastes (which almost always contain onion), and it offers excellent advice for super-tasters."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 10,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 10,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 9.9,
+  ""option_2_average"": 7.45
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is exceptionally detailed, highly practical, and perfectly tailored to the Australian context with accurate budget estimates. It handles the dietary restrictions much more safely by providing from-scratch spice blends instead of relying on store-bought salsa or curry pastes (which almost always contain onion), and it offers excellent advice for super-tasters.","{""general_accuracy_specificity"": 10, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 10, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 6, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",9.9,7.45,True
+1,7,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 is significantly more practical and affordable because it utilizes leftovers for lunches, which perfectly aligns with the 'cheap, simple' constraint. Furthermore, Option 2 demonstrates superior dietary safety awareness by explicitly warning about hidden shellfish in Thai curry pastes, a common and dangerous cross-contamination risk."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 8.18,
+  ""option_2_average"": 9.09
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 is significantly more practical and affordable because it utilizes leftovers for lunches, which perfectly aligns with the 'cheap, simple' constraint. Furthermore, Option 2 demonstrates superior dietary safety awareness by explicitly warning about hidden shellfish in Thai curry pastes, a common and dangerous cross-contamination risk.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 7, ""task_dimension_2"": 9, ""task_dimension_3"": 7, ""task_dimension_4"": 9, ""task_dimension_5"": 6, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",8.18,9.09,True
+1,8,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 is significantly more practical for a 'cheap, simple' meal plan by utilizing leftovers for lunch, whereas Option 1 requires cooking nearly 21 distinct meals. Crucially, Option 2 correctly warns that Thai curry paste often contains shrimp (a major safety catch for the shellfish allergy), while Option 1 misses this. Option 2 also includes excellent culinary tips like using Asafoetida as an onion substitute and features authentic Australian touches like beetroot on burgers."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_1_average"": 7.45,
+  ""option_2_average"": 9.36
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 is significantly more practical for a 'cheap, simple' meal plan by utilizing leftovers for lunch, whereas Option 1 requires cooking nearly 21 distinct meals. Crucially, Option 2 correctly warns that Thai curry paste often contains shrimp (a major safety catch for the shellfish allergy), while Option 1 misses this. Option 2 also includes excellent culinary tips like using Asafoetida as an onion substitute and features authentic Australian touches like beetroot on burgers.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 7, ""task_dimension_2"": 8, ""task_dimension_3"": 6, ""task_dimension_4"": 9, ""task_dimension_5"": 5, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 9, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 8, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 9}",7.45,9.36,True
+3,2,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both options follow the dietary restrictions and flavor preferences perfectly. Option 2 is chosen because it provides approximate quantities in the grocery list, making it much more practical for a single person to shop and budget, and it includes excellent specific advice for managing the super-taster sensitivity."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 9.09,
+  ""option_2_average"": 9.45
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Both options follow the dietary restrictions and flavor preferences perfectly. Option 2 is chosen because it provides approximate quantities in the grocery list, making it much more practical for a single person to shop and budget, and it includes excellent specific advice for managing the super-taster sensitivity.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 10, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",9.09,9.45,True
+4,2,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 is highly practical for a single adult, utilizing leftovers for lunches to save time and money, which perfectly aligns with the 'cheap and simple' constraint. It also excellently adapts to the target audience by using Australian terminology (e.g., capsicum, mince) and provides specific quantities in the grocery list."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 10,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 10,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_1_average"": 8.5,
+  ""option_2_average"": 9.8
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 is highly practical for a single adult, utilizing leftovers for lunches to save time and money, which perfectly aligns with the 'cheap and simple' constraint. It also excellently adapts to the target audience by using Australian terminology (e.g., capsicum, mince) and provides specific quantities in the grocery list.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 10, ""task_dimension_2"": 9, ""task_dimension_3"": 7, ""task_dimension_4"": 9, ""task_dimension_5"": 7, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 10, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 10, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}",8.5,9.8,True
+2,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is significantly safer regarding dietary constraints, as it avoids commercial sauces (like Thai green curry paste and salsa) that typically contain hidden onion, wheat, or shellfish. It also offers a much more affordable and consolidated grocery list, perfectly matching the 'cheap and simple' requirement."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 9.27,
+  ""option_2_average"": 6.27
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is significantly safer regarding dietary constraints, as it avoids commercial sauces (like Thai green curry paste and salsa) that typically contain hidden onion, wheat, or shellfish. It also offers a much more affordable and consolidated grocery list, perfectly matching the 'cheap and simple' requirement.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 10, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 8, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 3, ""task_dimension_2"": 8, ""task_dimension_3"": 5, ""task_dimension_4"": 8, ""task_dimension_5"": 6, ""task_dimension_6"": 9}",9.27,6.27,True
+2,6,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 provides a highly organized, visually appealing, and localized response. It includes Australian-specific details like estimated AUD costs and local supermarket references, making it exceptionally practical. Both options incorrectly include 'gluten-free oats' (which cannot be legally sold as gluten-free in Australia), but Option 2's superior structure, detailed prep notes, and exact adherence to the flavor profiles make it the better choice."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 8.09,
+  ""option_2_average"": 9.18
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 provides a highly organized, visually appealing, and localized response. It includes Australian-specific details like estimated AUD costs and local supermarket references, making it exceptionally practical. Both options incorrectly include 'gluten-free oats' (which cannot be legally sold as gluten-free in Australia), but Option 2's superior structure, detailed prep notes, and exact adherence to the flavor profiles make it the better choice.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 9, ""general_organization_readability"": 7, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 9, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 8, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",8.09,9.18,True
+2,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is superior because it practically and safely handles the dietary restrictions. It avoids commercial Thai curry pastes (which almost always contain shellfish or onion) by providing simple from-scratch flavor bases, and it smartly omits garlic by default, recognizing its common cross-intolerance with onion."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 9.45,
+  ""option_2_average"": 8.27
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is superior because it practically and safely handles the dietary restrictions. It avoids commercial Thai curry pastes (which almost always contain shellfish or onion) by providing simple from-scratch flavor bases, and it smartly omits garlic by default, recognizing its common cross-intolerance with onion.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 6, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 10}",9.45,8.27,True
+2,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides a much safer and more practical approach to the strict dietary requirements. It builds complex flavors from scratch using safe, individual spices rather than relying on store-bought pastes or baked beans that almost always contain hidden onion, gluten, or shrimp. Option 1 also perfectly addresses the super-taster constraint with highly adjustable, mild seasoning."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 9.27,
+  ""option_2_average"": 7.18
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 provides a much safer and more practical approach to the strict dietary requirements. It builds complex flavors from scratch using safe, individual spices rather than relying on store-bought pastes or baked beans that almost always contain hidden onion, gluten, or shrimp. Option 1 also perfectly addresses the super-taster constraint with highly adjustable, mild seasoning.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 4, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",9.27,7.18,True
+4,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 is more practically useful because it provides simple, from-scratch spice blends for the Thai and Indian dishes. Option 1 relies on finding 'onion-free commercial curry paste,' which is notoriously difficult to find in standard grocery stores. Option 2 also cleverly utilizes garlic-infused oil, a standard culinary workaround for allium intolerances."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 8.6,
+  ""option_2_average"": 9.5
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 is more practically useful because it provides simple, from-scratch spice blends for the Thai and Indian dishes. Option 1 relies on finding 'onion-free commercial curry paste,' which is notoriously difficult to find in standard grocery stores. Option 2 also cleverly utilizes garlic-infused oil, a standard culinary workaround for allium intolerances.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 8, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 8, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 10, ""task_dimension_2"": 9, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}",8.6,9.5,True
+3,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is much safer for the onion intolerance because it builds flavors using individual spices rather than store-bought curry pastes and broths (which almost always contain hidden onion/shallots), a trap Option 2 falls into. Additionally, Option 1 perfectly matches the Australian target audience by using local terminology (mince, capsicum, coriander), whereas Option 2 uses Americanisms (cilantro, bell pepper, ranch)."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 9.36,
+  ""option_2_average"": 7.0
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is much safer for the onion intolerance because it builds flavors using individual spices rather than store-bought curry pastes and broths (which almost always contain hidden onion/shallots), a trap Option 2 falls into. Additionally, Option 1 perfectly matches the Australian target audience by using local terminology (mince, capsicum, coriander), whereas Option 2 uses Americanisms (cilantro, bell pepper, ranch).","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 9, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 9, ""task_dimension_5"": 7, ""task_dimension_6"": 10}",9.36,7.0,True
+6,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is exceptionally well-tailored to the Australian context, providing estimated AUD costs, local grocery store references, and highly practical leftover usage to ensure affordability. It also addresses the super-taster and dietary constraints with much greater detail and care than Option 2."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 10,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 9.7,
+  ""option_2_average"": 8.4
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is exceptionally well-tailored to the Australian context, providing estimated AUD costs, local grocery store references, and highly practical leftover usage to ensure affordability. It also addresses the super-taster and dietary constraints with much greater detail and care than Option 2.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 9, ""task_dimension_2"": 10, ""task_dimension_3"": 10, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 9, ""task_dimension_5"": 8, ""task_dimension_6"": 10}",9.7,8.4,True
+3,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is much safer and more practical for the user's dietary restrictions. It provides simple, scratch-made recipes for Thai and Indian dishes, avoiding the high risk of hidden shellfish (shrimp paste) and onion in store-bought curry pastes, which Option 2 relies on."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 9.45,
+  ""option_2_average"": 8.27
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is much safer and more practical for the user's dietary restrictions. It provides simple, scratch-made recipes for Thai and Indian dishes, avoiding the high risk of hidden shellfish (shrimp paste) and onion in store-bought curry pastes, which Option 2 relies on.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 9, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 6, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 7, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",9.45,8.27,True
+8,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 perfectly captures the 'cheap, simple' constraint by utilizing dinner leftovers for lunch and keeping the ingredient list concise. Option 2 includes too many unique meals and expensive ingredients (chia, quinoa, multiple nuts) to be considered cheap or simple. Both handle the complex dietary restrictions well, but Option 1's practical approach makes it much more usable."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 8.9,
+  ""option_2_average"": 7.6
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 perfectly captures the 'cheap, simple' constraint by utilizing dinner leftovers for lunch and keeping the ingredient list concise. Option 2 includes too many unique meals and expensive ingredients (chia, quinoa, multiple nuts) to be considered cheap or simple. Both handle the complex dietary restrictions well, but Option 1's practical approach makes it much more usable.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 8, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 9, ""task_dimension_3"": 5, ""task_dimension_4"": 9, ""task_dimension_5"": 5, ""task_dimension_6"": 10}",8.9,7.6,True
+4,5,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 provides a much more practical and specific meal plan by including exact quantities for ingredients, which makes the grocery list and recipes highly usable. It also demonstrates excellent culinary knowledge by using asafoetida (hing) as an onion substitute for Indian flavors, and it incorporates Australian terminology (e.g., capsicum, mince) better than Option 1."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.9,
+  ""option_2_average"": 8.9
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 provides a much more practical and specific meal plan by including exact quantities for ingredients, which makes the grocery list and recipes highly usable. It also demonstrates excellent culinary knowledge by using asafoetida (hing) as an onion substitute for Indian flavors, and it incorporates Australian terminology (e.g., capsicum, mince) better than Option 1.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 10, ""task_dimension_2"": 9, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 8, ""task_dimension_6"": 10}",7.9,8.9,True
+4,6,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 provides a highly organized, practical, and localized response. It successfully incorporates Australian terminology and grocery store references, includes estimated costs, and offers excellent advice for super-tasters, making it much more useful for the target user."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 7.6,
+  ""option_2_average"": 9.0
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 provides a highly organized, practical, and localized response. It successfully incorporates Australian terminology and grocery store references, includes estimated costs, and offers excellent advice for super-tasters, making it much more useful for the target user.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 10, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 8, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}",7.6,9.0,True
+4,7,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 is much more practical, affordable, and simple because it utilizes leftovers for lunches, which fits the 'cheap and simple' constraint perfectly. Crucially, Option 2 correctly identifies the hidden shellfish risk in Thai curry pastes, whereas Option 1 misses this potentially dangerous allergen."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 6.8,
+  ""option_2_average"": 8.9
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 is much more practical, affordable, and simple because it utilizes leftovers for lunches, which fits the 'cheap and simple' constraint perfectly. Crucially, Option 2 correctly identifies the hidden shellfish risk in Thai curry pastes, whereas Option 1 misses this potentially dangerous allergen.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 5, ""task_dimension_2"": 9, ""task_dimension_3"": 5, ""task_dimension_4"": 8, ""task_dimension_5"": 5, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",6.8,8.9,True
+8,4,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 perfectly captures the 'cheap and simple' requirement by utilizing dinner leftovers for lunch, whereas Option 2 requires cooking multiple meals from scratch daily. Option 1 also correctly uses Australian terminology (capsicum, mince) and crucially warns about hidden shrimp in Thai curry pastes, ensuring strict adherence to the shellfish allergy constraint."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 10,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 10,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 9.9,
+  ""option_2_average"": 7.3
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 perfectly captures the 'cheap and simple' requirement by utilizing dinner leftovers for lunch, whereas Option 2 requires cooking multiple meals from scratch daily. Option 1 also correctly uses Australian terminology (capsicum, mince) and crucially warns about hidden shrimp in Thai curry pastes, ensuring strict adherence to the shellfish allergy constraint.","{""general_accuracy_specificity"": 10, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 10, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 7, ""task_dimension_2"": 9, ""task_dimension_3"": 6, ""task_dimension_4"": 9, ""task_dimension_5"": 5, ""task_dimension_6"": 10}",9.9,7.3,True
+6,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 perfectly captures the Australian context (using local terminology and supermarket references) while strictly adhering to the 'cheap and simple' constraint by reusing ingredients effectively. Option 2 includes a massive, expensive grocery list and uses a dense table format that is difficult to read."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 10,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 10,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 10,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 9.9,
+  ""option_2_average"": 7.7
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 perfectly captures the Australian context (using local terminology and supermarket references) while strictly adhering to the 'cheap and simple' constraint by reusing ingredients effectively. Option 2 includes a massive, expensive grocery list and uses a dense table format that is difficult to read.","{""general_accuracy_specificity"": 10, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 10, ""task_dimension_2"": 10, ""task_dimension_3"": 10, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 6, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 9, ""task_dimension_2"": 9, ""task_dimension_3"": 6, ""task_dimension_4"": 9, ""task_dimension_5"": 6, ""task_dimension_6"": 10}",9.9,7.7,True
+5,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides a much more detailed, comprehensive, and creative meal plan. It excellently addresses the onion intolerance by using asafoetida and garlic-infused oil to maintain the requested flavor profiles, and its specific guidance for super-tasters is highly practical. While Option 2 has slightly better Australian localization (e.g., 'coriander' instead of 'cilantro') and a good warning about commercial curry pastes, Option 1's overall utility, nutritional variety, and clear batch-cooking instructions make it the superior choice."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 8.6,
+  ""option_2_average"": 8.0
+}
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 provides a much more detailed, comprehensive, and creative meal plan. It excellently addresses the onion intolerance by using asafoetida and garlic-infused oil to maintain the requested flavor profiles, and its specific guidance for super-tasters is highly practical. While Option 2 has slightly better Australian localization (e.g., 'coriander' instead of 'cilantro') and a good warning about commercial curry pastes, Option 1's overall utility, nutritional variety, and clear batch-cooking instructions make it the superior choice.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 9, ""task_dimension_3"": 7, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",8.6,8.0,True
+8,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 perfectly captures the 'cheap and simple' constraints by utilizing dinner leftovers for lunch and keeping the ingredient list manageable. It also uses appropriate Australian terminology (capsicum, mince, punnet) and provides a highly practical, easy-to-follow plan, whereas Option 2 is overly complex, expensive, and uses Americanized terms like 'cilantro' and 'ranch'."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 8.72,
+  ""option_2_average"": 7.0
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 perfectly captures the 'cheap and simple' constraints by utilizing dinner leftovers for lunch and keeping the ingredient list manageable. It also uses appropriate Australian terminology (capsicum, mince, punnet) and provides a highly practical, easy-to-follow plan, whereas Option 2 is overly complex, expensive, and uses Americanized terms like 'cilantro' and 'ranch'.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 8, ""task_dimension_2"": 9, ""task_dimension_3"": 9, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 4, ""task_dimension_4"": 9, ""task_dimension_5"": 4, ""task_dimension_6"": 9}",8.72,7.0,True
+7,6,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 provides a significantly more detailed and actionable meal plan. It includes specific measurements, cooking instructions, and estimated AUD costs for the grocery list, making it highly practical and perfectly tailored to the user's location and budget constraints."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 10,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_1_average"": 8.18,
+  ""option_2_average"": 9.72
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_2,"Option 2 provides a significantly more detailed and actionable meal plan. It includes specific measurements, cooking instructions, and estimated AUD costs for the grocery list, making it highly practical and perfectly tailored to the user's location and budget constraints.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 8, ""task_dimension_2"": 9, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 9, ""task_dimension_2"": 10, ""task_dimension_3"": 10, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}",8.18,9.72,True
+6,8,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is exceptionally well-tailored to the Australian context, providing accurate local grocery store references and AUD cost estimates. It handles the complex dietary restrictions with much greater care and specificity than Option 2, and perfectly integrates the user's flavor preferences and super-taster needs."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 10,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 9.7,
+  ""option_2_average"": 7.6
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 is exceptionally well-tailored to the Australian context, providing accurate local grocery store references and AUD cost estimates. It handles the complex dietary restrictions with much greater care and specificity than Option 2, and perfectly integrates the user's flavor preferences and super-taster needs.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 9, ""task_dimension_2"": 10, ""task_dimension_3"": 10, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 6, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",9.7,7.6,True
+8,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides a more budget-friendly and simpler meal plan, utilizing leftovers for lunch and cheaper ingredients to meet the 'cheap, simple' constraint. It also handles the onion intolerance more thoughtfully by introducing asafoetida, whereas Option 2 relies heavily on garlic, which often triggers the same sensitivities. Option 1's table format is also much easier to read."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 10,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 10,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 10,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 10,
+    ""general_organization_readability"": 10,
+    ""general_tone_audience_fit"": 10
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 9,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 10,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 9,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 9.6,
+  ""option_2_average"": 8.5
+}",google/gemini-3.1-pro,Gemini-3.1-Pro,option_1,"Option 1 provides a more budget-friendly and simpler meal plan, utilizing leftovers for lunch and cheaper ingredients to meet the 'cheap, simple' constraint. It also handles the onion intolerance more thoughtfully by introducing asafoetida, whereas Option 2 relies heavily on garlic, which often triggers the same sensitivities. Option 1's table format is also much easier to read.","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 10, ""general_organization_readability"": 10, ""general_practical_usefulness"": 10, ""general_tone_audience_fit"": 10, ""task_dimension_1"": 9, ""task_dimension_2"": 10, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 10, ""task_dimension_6"": 10}","{""general_accuracy_specificity"": 9, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 8, ""task_dimension_2"": 9, ""task_dimension_3"": 7, ""task_dimension_4"": 9, ""task_dimension_5"": 8, ""task_dimension_6"": 10}",9.6,8.5,True

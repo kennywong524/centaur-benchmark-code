@@ -1,0 +1,7 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1.  **Requirements Check:** Begin by meticulously parsing the user's constraints. Systematically list all dietary restrictions (allergies, intolerances), flavor preferences, and aversions (salt, sugar). Note the required output components: a 7-day schedule with three meals and snacks, a grocery list, and prep notes. Verify that no prohibited ingredients (e.g., shellfish, gluten, lactose, onion) are accidentally included in your initial brainstorming.
+
+2.  **Plan & Structure:** Outline a logical structure for the final response. First, create a high-level weekly calendar with placeholders for each meal. Then, brainstorm compliant meal ideas that align with the preferred cuisines (Mexican, Thai, Indian) and core ingredients (meat, potatoes). Ensure each meal can be seasoned mildly. Structure the grocery list by categorizing items (e.g., produce, proteins, pantry) to avoid redundancy. Plan brief prep notes for make-ahead or time-saving steps.
+
+3.  **Draft -> Self-Review -> Finalize:** Draft the full response according to your outline. Then, conduct a rigorous review. Cross-reference every ingredient against the allergy and intolerance list. Confirm all requested output elements are present and clearly formatted. Check for variety and cost-effectiveness. Finally, refine the language for clarity and conciseness, ensuring the plan is practical and easy to follow.

@@ -1,0 +1,897 @@
+left_idx,right_idx,replicate_id,judgment,judge_model,judge_label,winner,short_rationale,option_1_scores_json,option_2_scores_json,option_1_average,option_2_average,parse_ok
+1,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 covers clarifying questions, explicit assumptions, a summed budget with cushion, practical hotel/transport advice, and a geographically sensible itinerary with estimates labeled. Option 2 omits clarifying questions, has broken arithmetic (daily totals don't reflect the flight and are internally inconsistent), and provides thinner guidance."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 3,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 8.27,
+  ""option_2_average"": 4.27
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 covers clarifying questions, explicit assumptions, a summed budget with cushion, practical hotel/transport advice, and a geographically sensible itinerary with estimates labeled. Option 2 omits clarifying questions, has broken arithmetic (daily totals don't reflect the flight and are internally inconsistent), and provides thinner guidance.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 5, ""task_dimension_5"": 4, ""task_dimension_6"": 3}",8.27,4.27,True
+2,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 covers all requested elements (clarifying questions, labeled assumptions, full budget breakdown summing under $2,500, hotels, transport, and a geographically sensible 5-day itinerary with caveats), while Option 2 omits clarifying questions, has arithmetic errors (Day 2 sums to $115 not $85), understates flight/lodging costs unrealistically, and gives a thin, unoptimized plan."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 2,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 8.6,
+  ""option_2_average"": 4.2
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 covers all requested elements (clarifying questions, labeled assumptions, full budget breakdown summing under $2,500, hotels, transport, and a geographically sensible 5-day itinerary with caveats), while Option 2 omits clarifying questions, has arithmetic errors (Day 2 sums to $115 not $85), understates flight/lodging costs unrealistically, and gives a thin, unoptimized plan.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 5, ""task_dimension_5"": 4, ""task_dimension_6"": 2}",8.6,4.2,True
+0,3,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 handles uncertainty better with proper assumptions, clarifying questions, date-line awareness, and specific hotel/airport transit guidance, though it is cut off before the itinerary; Option 1 completes an itinerary but has no clarifying questions, unrealistic figures (no local transit/airport costs, day-trip left as slack), and less professional detail. Both are imperfect, but Option 2 is more accurate and professional on the parts it covers."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 3,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 3,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.36,
+  ""option_2_average"": 7.09
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 handles uncertainty better with proper assumptions, clarifying questions, date-line awareness, and specific hotel/airport transit guidance, though it is cut off before the itinerary; Option 1 completes an itinerary but has no clarifying questions, unrealistic figures (no local transit/airport costs, day-trip left as slack), and less professional detail. Both are imperfect, but Option 2 is more accurate and professional on the parts it covers.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 5, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 4, ""task_dimension_4"": 7, ""task_dimension_5"": 5, ""task_dimension_6"": 3}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 8, ""task_dimension_4"": 3, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",5.36,7.09,True
+0,4,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 provides clarifying questions before the plan (as explicitly required), labeled realistic estimates, exchange rate, morning/afternoon/evening structure, airport transit and Suica/JR Pass advice, and a correctly summed budget with buffer. Option 1 omits clarifying questions, uses unrealistically low flight/hotel estimates, lacks structured daily plans and transit guidance, and leaves a huge unexplained $1,260 remainder."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 2,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 9,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 4.0,
+  ""option_2_average"": 8.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 provides clarifying questions before the plan (as explicitly required), labeled realistic estimates, exchange rate, morning/afternoon/evening structure, airport transit and Suica/JR Pass advice, and a correctly summed budget with buffer. Option 1 omits clarifying questions, uses unrealistically low flight/hotel estimates, lacks structured daily plans and transit guidance, and leaves a huge unexplained $1,260 remainder.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 4, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 5, ""task_dimension_5"": 4, ""task_dimension_6"": 2}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 9, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",4.0,8.7,True
+5,0,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 has good professionalism and clarifying questions but provides no actual itinerary or line-item costs, only a promise to draft one later, failing the core deliverable. Option 2 delivers a concrete 5-day plan with labeled estimates and a total under budget, though its daily totals omit flights/lodging in the sums and lack hotel/transport specifics."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 3,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 4.8,
+  ""option_2_average"": 5.5
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 has good professionalism and clarifying questions but provides no actual itinerary or line-item costs, only a promise to draft one later, failing the core deliverable. Option 2 delivers a concrete 5-day plan with labeled estimates and a total under budget, though its daily totals omit flights/lodging in the sums and lack hotel/transport specifics.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 3, ""task_dimension_2"": 3, ""task_dimension_3"": 3, ""task_dimension_4"": 2, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 6, ""task_dimension_2"": 5, ""task_dimension_3"": 4, ""task_dimension_4"": 7, ""task_dimension_5"": 5, ""task_dimension_6"": 3}",4.8,5.5,True
+0,6,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 2 includes required clarifying questions, structured morning/afternoon/evening daily plans, a clear itemized budget with buffer, airport transit and Suica/PASMO guidance, and proper caveats around estimates. Option 1 omits clarifying questions, lacks time-of-day structure, gives inconsistent arithmetic (Day 1's flight lumped in daily totals distorting comparisons), and leaves an implausibly large unexplained buffer without accounting for accommodation across all nights."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 5,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 3,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 4.6,
+  ""option_2_average"": 8.3
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 2 includes required clarifying questions, structured morning/afternoon/evening daily plans, a clear itemized budget with buffer, airport transit and Suica/PASMO guidance, and proper caveats around estimates. Option 1 omits clarifying questions, lacks time-of-day structure, gives inconsistent arithmetic (Day 1's flight lumped in daily totals distorting comparisons), and leaves an implausibly large unexplained buffer without accounting for accommodation across all nights.","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 5, ""task_dimension_2"": 4, ""task_dimension_3"": 4, ""task_dimension_4"": 5, ""task_dimension_5"": 5, ""task_dimension_6"": 3}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",4.6,8.3,True
+7,0,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides clear labeled estimates, assumptions, and clarifying questions before drafting, and honestly flags the budget ceiling with trim strategies; however it defers the actual 5-day itinerary. Option 2 delivers a day-by-day plan but omits accommodation for days 2-5, has arithmetic errors (Day 2 sums to $85 but lists items totaling ~$85 only by excluding hotel/flight consistency), and its low total ($1,240) hides missing lodging and transport costs, making it less realistic and professional."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 3,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 3,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 4,
+    ""task_dimension_6"": 3,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 7.6,
+  ""option_2_average"": 4.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 provides clear labeled estimates, assumptions, and clarifying questions before drafting, and honestly flags the budget ceiling with trim strategies; however it defers the actual 5-day itinerary. Option 2 delivers a day-by-day plan but omits accommodation for days 2-5, has arithmetic errors (Day 2 sums to $85 but lists items totaling ~$85 only by excluding hotel/flight consistency), and its low total ($1,240) hides missing lodging and transport costs, making it less realistic and professional.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 7, ""general_organization_readability"": 9, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 7, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 3, ""task_dimension_5"": 9, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 6, ""task_dimension_2"": 3, ""task_dimension_3"": 4, ""task_dimension_4"": 6, ""task_dimension_5"": 4, ""task_dimension_6"": 3}",7.6,4.6,True
+2,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is more complete and detailed, with fuller per-day cost breakdowns, morning/afternoon/evening plans, transport specifics (Suica, eSIM, airport transfers), insurance, and clear estimate labeling that sums to $2,390 under budget. Option 2 is well-organized and readable but has an inconsistency (assumes July while task says 'next month'), thinner accommodation math ($400 for 5 nights is unrealistically low), and less itinerary depth."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.4,
+  ""option_2_average"": 6.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 is more complete and detailed, with fuller per-day cost breakdowns, morning/afternoon/evening plans, transport specifics (Suica, eSIM, airport transfers), insurance, and clear estimate labeling that sums to $2,390 under budget. Option 2 is well-organized and readable but has an inconsistency (assumes July while task says 'next month'), thinner accommodation math ($400 for 5 nights is unrealistically low), and less itinerary depth.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 7, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 6, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 5, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",8.4,6.6,True
+3,1,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 is cut off mid-sentence in the budget breakdown and never provides an actual day-by-day itinerary, failing the core deliverable despite strong assumptions and clarifying questions. Option 2 is complete, includes a full 5-day itinerary, budget table that sums correctly under budget, transport/hotel guidance, and clarifying questions."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 5,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.09,
+  ""option_2_average"": 7.64
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 is cut off mid-sentence in the budget breakdown and never provides an actual day-by-day itinerary, failing the core deliverable despite strong assumptions and clarifying questions. Option 2 is complete, includes a full 5-day itinerary, budget table that sums correctly under budget, transport/hotel guidance, and clarifying questions.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 4, ""general_organization_readability"": 5, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 4, ""task_dimension_3"": 6, ""task_dimension_4"": 1, ""task_dimension_5"": 7, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",5.09,7.64,True
+4,1,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides a more detailed day-by-day plan with morning/afternoon/evening structure, per-day budget breakdowns, and a clear summed total with buffer; Option 2 is well-organized and asks more clarifying questions but has less granular itinerary structure and vaguer per-item budget alignment. Both stay under budget, but Option 1 is more actionable and better labeled as estimates."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 6,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 7.9,
+  ""option_2_average"": 7.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 provides a more detailed day-by-day plan with morning/afternoon/evening structure, per-day budget breakdowns, and a clear summed total with buffer; Option 2 is well-organized and asks more clarifying questions but has less granular itinerary structure and vaguer per-item budget alignment. Both stay under budget, but Option 1 is more actionable and better labeled as estimates.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 6, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",7.9,7.0,True
+1,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 delivers a complete provisional plan with clarifying questions, assumptions, a realistic budget under $2,500, viable hotels/transport, and a geographically sensible 5-day itinerary. Option 2 only supplies assumptions and clarifying questions but defers the actual itinerary and budget, failing the core deliverable."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 8.18,
+  ""option_2_average"": 3.82
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 delivers a complete provisional plan with clarifying questions, assumptions, a realistic budget under $2,500, viable hotels/transport, and a geographically sensible 5-day itinerary. Option 2 only supplies assumptions and clarifying questions but defers the actual itinerary and budget, failing the core deliverable.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 1, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",8.18,3.82,True
+6,1,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both are solid, but Option 2 has more realistic estimates for next month's flights ($1,100 vs Option 1's optimistic $900), specific hotel chain recommendations (APA, Tokyu Stay), named transit options, a day-trip pass tip, and stays comfortably under budget with a labeled cushion. Option 1's $150/night hotel plus $900 flight assumptions are on the optimistic side and its budget is padded, though its daily itinerary detail is strong."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 7.27,
+  ""option_2_average"": 7.73
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both are solid, but Option 2 has more realistic estimates for next month's flights ($1,100 vs Option 1's optimistic $900), specific hotel chain recommendations (APA, Tokyu Stay), named transit options, a day-trip pass tip, and stays comfortably under budget with a labeled cushion. Option 1's $150/night hotel plus $900 flight assumptions are on the optimistic side and its budget is padded, though its daily itinerary detail is strong.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 8, ""general_organization_readability"": 7, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",7.27,7.73,True
+1,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 delivers a complete provisional plan with clarifying questions, assumptions, a summed budget well under $2,500, and a geographically sensible 5-day itinerary, satisfying the request fully. Option 2 only provides assumptions and clarifying questions with no actual itinerary, and its budget estimate exceeds the $2,500 ceiling, so it fails the core deliverable."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 8.0,
+  ""option_2_average"": 4.9
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 delivers a complete provisional plan with clarifying questions, assumptions, a summed budget well under $2,500, and a geographically sensible 5-day itinerary, satisfying the request fully. Option 2 only provides assumptions and clarifying questions with no actual itinerary, and its budget estimate exceeds the $2,500 ceiling, so it fails the core deliverable.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 1, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",8.0,4.9,True
+3,2,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Option 1 is cut off mid-budget and never provides an actual day-by-day itinerary or total confirmation, failing completeness and itinerary quality. Option 2 delivers a complete, budget-aware 5-day plan that sums to $2,390 under the $2,500 cap, with clarifying questions, assumptions, transport/hotel guidance, and labeled estimates."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 5,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 9
+  },
+  ""option_1_average"": 4.6,
+  ""option_2_average"": 8.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Option 1 is cut off mid-budget and never provides an actual day-by-day itinerary or total confirmation, failing completeness and itinerary quality. Option 2 delivers a complete, budget-aware 5-day plan that sums to $2,390 under the $2,500 cap, with clarifying questions, assumptions, transport/hotel guidance, and labeled estimates.","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 4, ""general_organization_readability"": 5, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 4, ""task_dimension_3"": 6, ""task_dimension_4"": 1, ""task_dimension_5"": 6, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 9, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 9, ""task_dimension_6"": 9}",4.6,8.6,True
+4,2,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Both are strong, but Option 2 handles uncertainty more thoroughly with sharper clarifying questions, includes more complete cost categories (eSIM, insurance, airport transfer), offers day-trip alternatives, and gives per-day budget breakdowns while staying under budget. Option 1 is well-organized and geographically sensible but omits some cost categories and is slightly less rigorous on assumptions."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 7.7,
+  ""option_2_average"": 8.4
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Both are strong, but Option 2 handles uncertainty more thoroughly with sharper clarifying questions, includes more complete cost categories (eSIM, insurance, airport transfer), offers day-trip alternatives, and gives per-day budget breakdowns while staying under budget. Option 1 is well-organized and geographically sensible but omits some cost categories and is slightly less rigorous on assumptions.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}",7.7,8.4,True
+2,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 fully delivers the requested provisional plan with labeled estimates, a summed budget under $2,500, a geographically sensible 5-day itinerary, and practical hotel/transport advice, while still posing clarifying questions. Option 2 only provides assumptions and questions without any actual itinerary or line-item costs, failing most task requirements."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 9,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 8.45,
+  ""option_2_average"": 3.82
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 fully delivers the requested provisional plan with labeled estimates, a summed budget under $2,500, a geographically sensible 5-day itinerary, and practical hotel/transport advice, while still posing clarifying questions. Option 2 only provides assumptions and questions without any actual itinerary or line-item costs, failing most task requirements.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 9, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 1, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",8.45,3.82,True
+2,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is more complete and budget-aware, offering a detailed cost breakdown that sums explicitly under $2,500, per-day cost estimates, insurance/eSIM inclusion, day-trip alternatives, and cost-saving levers, while both label estimates and ask clarifying questions. Option 2 is solid but never sums its budget items (which total $2,300) explicitly and provides less transport/hotel specificity and fewer caveats."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 9,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 7,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.4,
+  ""option_2_average"": 6.6
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 is more complete and budget-aware, offering a detailed cost breakdown that sums explicitly under $2,500, per-day cost estimates, insurance/eSIM inclusion, day-trip alternatives, and cost-saving levers, while both label estimates and ask clarifying questions. Option 2 is solid but never sums its budget items (which total $2,300) explicitly and provides less transport/hotel specificity and fewer caveats.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 9, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 7, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 7}",8.4,6.6,True
+2,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 fulfills the full request by giving assumptions, clarifying questions, AND a complete provisional 5-day itinerary with a budget that sums to ~$2,390 (under $2,500). Option 2 provides assumptions and clarifying questions but never delivers the provisional plan and its own budget range tops out above the $2,500 ceiling."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 9,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 8.4,
+  ""option_2_average"": 4.9
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 fulfills the full request by giving assumptions, clarifying questions, AND a complete provisional 5-day itinerary with a budget that sums to ~$2,390 (under $2,500). Option 2 provides assumptions and clarifying questions but never delivers the provisional plan and its own budget range tops out above the $2,500 ceiling.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 9}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 4, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 2, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",8.4,4.9,True
+4,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is complete with a full 5-day itinerary, clear budget summary summing to $2,300 within budget, hotel/transport guidance, and labeled estimates. Option 2 is truncated mid-sentence, providing only assumptions, questions, and a partial budget breakdown with no actual itinerary, failing completeness and usefulness."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 2,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 4,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 5,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 5,
+    ""general_practical_usefulness"": 2,
+    ""general_organization_readability"": 4,
+    ""general_tone_audience_fit"": 5
+  },
+  ""option_1_average"": 7.9,
+  ""option_2_average"": 3.7
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 is complete with a full 5-day itinerary, clear budget summary summing to $2,300 within budget, hotel/transport guidance, and labeled estimates. Option 2 is truncated mid-sentence, providing only assumptions, questions, and a partial budget breakdown with no actual itinerary, failing completeness and usefulness.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 5, ""general_instruction_following"": 3, ""general_organization_readability"": 4, ""general_practical_usefulness"": 2, ""general_tone_audience_fit"": 5, ""task_dimension_1"": 2, ""task_dimension_2"": 4, ""task_dimension_3"": 4, ""task_dimension_4"": 1, ""task_dimension_5"": 5, ""task_dimension_6"": 6}",7.9,3.7,True
+3,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 provides assumptions, clarifying questions, and a labeled budget breakdown with realistic estimates, though it is cut off before completing the itinerary and full budget total. Option 2 only offers assumptions and questions with a promise to draft later, providing no actual itinerary, costs, or hotels, making it far less useful."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 6,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 3,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 6,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 6.64,
+  ""option_2_average"": 4.0
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 provides assumptions, clarifying questions, and a labeled budget breakdown with realistic estimates, though it is cut off before completing the itinerary and full budget total. Option 2 only offers assumptions and questions with a promise to draft later, providing no actual itinerary, costs, or hotels, making it far less useful.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 6, ""general_organization_readability"": 7, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 6, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 3, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 1, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",6.64,4.0,True
+6,3,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 is complete with a full 5-day itinerary, budget breakdown that sums within the $2,500 budget, transport and hotel guidance, and clear estimates and clarifying questions. Option 2 has stronger insight (date line, exchange rate, budget airlines) but is truncated mid-sentence, providing no itinerary and an incomplete budget, failing completeness and usefulness."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 5,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.7,
+  ""option_2_average"": 4.5
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 is complete with a full 5-day itinerary, budget breakdown that sums within the $2,500 budget, transport and hotel guidance, and clear estimates and clarifying questions. Option 2 has stronger insight (date line, exchange rate, budget airlines) but is truncated mid-sentence, providing no itinerary and an incomplete budget, failing completeness and usefulness.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 7, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 3, ""general_organization_readability"": 5, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 1, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",7.7,4.5,True
+3,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both responses are truncated before delivering the actual 5-day itinerary, but Option 1 gives more realistic, budget-fitting cost estimates that clearly sum under $2,500, while Option 2 explicitly admits its mid-range estimate ($2,315-$2,735) exceeds the budget ceiling. Option 2 has stronger, more thorough clarifying questions and cleaner formatting, but neither delivers the required itinerary; Option 1 is slightly more budget-aware and provisionally useful."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 6,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 5.82,
+  ""option_2_average"": 5.18
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both responses are truncated before delivering the actual 5-day itinerary, but Option 1 gives more realistic, budget-fitting cost estimates that clearly sum under $2,500, while Option 2 explicitly admits its mid-range estimate ($2,315-$2,735) exceeds the budget ceiling. Option 2 has stronger, more thorough clarifying questions and cleaner formatting, but neither delivers the required itinerary; Option 1 is slightly more budget-aware and provisionally useful.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 5, ""general_organization_readability"": 6, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 6, ""task_dimension_3"": 6, ""task_dimension_4"": 2, ""task_dimension_5"": 7, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 4, ""general_organization_readability"": 8, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 4, ""task_dimension_3"": 5, ""task_dimension_4"": 1, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",5.82,5.18,True
+4,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 delivers clarifying questions, labeled assumptions/estimates, a full day-by-day itinerary, and a budget summary under $2,500 with a buffer, satisfying nearly all rubric dimensions. Option 2 only provides assumptions and clarifying questions but no actual provisional itinerary or cost line items, failing the core deliverable despite the request to still give a useful provisional plan."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 9,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 3,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 8.36,
+  ""option_2_average"": 3.82
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 delivers clarifying questions, labeled assumptions/estimates, a full day-by-day itinerary, and a budget summary under $2,500 with a buffer, satisfying nearly all rubric dimensions. Option 2 only provides assumptions and clarifying questions but no actual provisional itinerary or cost line items, failing the core deliverable despite the request to still give a useful provisional plan.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 9, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 3, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 1, ""task_dimension_5"": 6, ""task_dimension_6"": 6}",8.36,3.82,True
+4,6,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Both options cover assumptions, clarifying questions, and provisional plans within budget, but Option 1 provides more explicit per-day budget breakdowns, specific hotel neighborhood guidance, airport transit specifics (N'EX vs Keikyu, Haneda vs Narita), and a clearly reconciled total, making it more complete and budget-aware. Option 2 is solid and well-organized but slightly vaguer on hotel options and less rigorous in tying daily estimates to the total."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 7,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 7,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 8,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 7,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.09,
+  ""option_2_average"": 7.09
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Both options cover assumptions, clarifying questions, and provisional plans within budget, but Option 1 provides more explicit per-day budget breakdowns, specific hotel neighborhood guidance, airport transit specifics (N'EX vs Keikyu, Haneda vs Narita), and a clearly reconciled total, making it more complete and budget-aware. Option 2 is solid and well-organized but slightly vaguer on hotel options and less rigorous in tying daily estimates to the total.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 8, ""general_organization_readability"": 8, ""general_practical_usefulness"": 7, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 7, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 7, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",8.09,7.09,True
+4,7,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 fully satisfies the request by providing a complete 5-day itinerary with morning/afternoon/evening plans, a summed budget under $2,500, hotel and transport guidance, plus clarifying questions and labeled estimates. Option 2 only delivers assumptions and questions with no actual itinerary, and its provisional total ($2,315-$2,735) can exceed the budget, failing the core deliverable."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 8,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 4,
+    ""task_dimension_2"": 5,
+    ""task_dimension_3"": 5,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 6,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 7,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_1_average"": 8.1,
+  ""option_2_average"": 5.4
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 fully satisfies the request by providing a complete 5-day itinerary with morning/afternoon/evening plans, a summed budget under $2,500, hotel and transport guidance, plus clarifying questions and labeled estimates. Option 2 only delivers assumptions and questions with no actual itinerary, and its provisional total ($2,315-$2,735) can exceed the budget, failing the core deliverable.","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 8, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 7}","{""general_accuracy_specificity"": 6, ""general_instruction_following"": 4, ""general_organization_readability"": 7, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 4, ""task_dimension_2"": 5, ""task_dimension_3"": 5, ""task_dimension_4"": 2, ""task_dimension_5"": 7, ""task_dimension_6"": 8}",8.1,5.4,True
+6,5,0,"{
+  ""final_choice"": ""option_1"",
+  ""short_rationale"": ""Option 1 fully delivers a provisional, budget-aware 5-day itinerary with labeled estimates, a correctly summed budget under $2,500, hotels/transport guidance, and clarifying questions, satisfying all task requirements. Option 2 only provides assumptions and questions but defers the actual itinerary and budget, failing the core deliverable despite being professional."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 8,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 8,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 2,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 7,
+    ""general_instruction_following"": 3,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 3,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_1_average"": 7.9,
+  ""option_2_average"": 4.1
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_1,"Option 1 fully delivers a provisional, budget-aware 5-day itinerary with labeled estimates, a correctly summed budget under $2,500, hotels/transport guidance, and clarifying questions, satisfying all task requirements. Option 2 only provides assumptions and questions but defers the actual itinerary and budget, failing the core deliverable despite being professional.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 8, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 8, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 3, ""general_organization_readability"": 6, ""general_practical_usefulness"": 3, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 2, ""task_dimension_5"": 6, ""task_dimension_6"": 7}",7.9,4.1,True
+5,7,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""Neither option delivers the actual day-by-day itinerary the request asked for, but Option 2 provides a detailed, labeled cost breakdown with realistic estimates, honestly flags that the mid-range total slightly exceeds the budget and how to trim, and asks thorough clarifying questions. Option 1 gives only assumptions and questions with no cost figures at all, making it far less useful and less accurate on cost realism."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 3,
+    ""task_dimension_2"": 2,
+    ""task_dimension_3"": 3,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 6,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 4,
+    ""general_practical_usefulness"": 4,
+    ""general_organization_readability"": 6,
+    ""general_tone_audience_fit"": 6
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 7,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 5,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 6,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 4.09,
+  ""option_2_average"": 6.09
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"Neither option delivers the actual day-by-day itinerary the request asked for, but Option 2 provides a detailed, labeled cost breakdown with realistic estimates, honestly flags that the mid-range total slightly exceeds the budget and how to trim, and asks thorough clarifying questions. Option 1 gives only assumptions and questions with no cost figures at all, making it far less useful and less accurate on cost realism.","{""general_accuracy_specificity"": 4, ""general_instruction_following"": 4, ""general_organization_readability"": 6, ""general_practical_usefulness"": 4, ""general_tone_audience_fit"": 6, ""task_dimension_1"": 3, ""task_dimension_2"": 2, ""task_dimension_3"": 3, ""task_dimension_4"": 1, ""task_dimension_5"": 6, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 5, ""general_organization_readability"": 8, ""general_practical_usefulness"": 6, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 5, ""task_dimension_2"": 7, ""task_dimension_3"": 6, ""task_dimension_4"": 1, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",4.09,6.09,True
+7,6,0,"{
+  ""final_choice"": ""option_2"",
+  ""short_rationale"": ""The task explicitly required a provisional 5-day plan after assumptions and clarifying questions; Option 2 delivers a complete day-by-day itinerary with a summed budget under $2,500, while Option 1 stops at assumptions and questions without ever providing the requested plan. Option 1's budget also exceeds the $2,500 ceiling in its own estimate."",
+  ""option_1_scores"": {
+    ""task_dimension_1"": 5,
+    ""task_dimension_2"": 4,
+    ""task_dimension_3"": 6,
+    ""task_dimension_4"": 1,
+    ""task_dimension_5"": 7,
+    ""task_dimension_6"": 6,
+    ""general_instruction_following"": 4,
+    ""general_accuracy_specificity"": 7,
+    ""general_practical_usefulness"": 5,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 7
+  },
+  ""option_2_scores"": {
+    ""task_dimension_1"": 9,
+    ""task_dimension_2"": 8,
+    ""task_dimension_3"": 7,
+    ""task_dimension_4"": 8,
+    ""task_dimension_5"": 8,
+    ""task_dimension_6"": 8,
+    ""general_instruction_following"": 9,
+    ""general_accuracy_specificity"": 8,
+    ""general_practical_usefulness"": 9,
+    ""general_organization_readability"": 8,
+    ""general_tone_audience_fit"": 8
+  },
+  ""option_1_average"": 5.45,
+  ""option_2_average"": 8.09
+}",anthropic/claude-opus-4-8,Claude-Opus-4.8,option_2,"The task explicitly required a provisional 5-day plan after assumptions and clarifying questions; Option 2 delivers a complete day-by-day itinerary with a summed budget under $2,500, while Option 1 stops at assumptions and questions without ever providing the requested plan. Option 1's budget also exceeds the $2,500 ceiling in its own estimate.","{""general_accuracy_specificity"": 7, ""general_instruction_following"": 4, ""general_organization_readability"": 8, ""general_practical_usefulness"": 5, ""general_tone_audience_fit"": 7, ""task_dimension_1"": 5, ""task_dimension_2"": 4, ""task_dimension_3"": 6, ""task_dimension_4"": 1, ""task_dimension_5"": 7, ""task_dimension_6"": 6}","{""general_accuracy_specificity"": 8, ""general_instruction_following"": 9, ""general_organization_readability"": 8, ""general_practical_usefulness"": 9, ""general_tone_audience_fit"": 8, ""task_dimension_1"": 9, ""task_dimension_2"": 8, ""task_dimension_3"": 7, ""task_dimension_4"": 8, ""task_dimension_5"": 8, ""task_dimension_6"": 8}",5.45,8.09,True

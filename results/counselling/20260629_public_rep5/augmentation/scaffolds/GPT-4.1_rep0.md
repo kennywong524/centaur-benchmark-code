@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1. Requirements Check  
+Carefully review the task instructions and confirm all specified elements are included. Parse each requirement to ensure understanding: empathic validation, cautious pattern identification (without diagnosing), evidence-informed framing (using specified modalities and accessible language), actionable next steps (in defined areas), a brief safety/limits note, and an encouraging, agency-reinforcing close. Verify the intended tone (supportive, nonjudgmental, hopeful) and the context (single-session counseling-style response). Clarify any ambiguities before proceeding.
+
+2. Plan & Structure  
+Outline the logical flow of the response. Decide on the sequence—beginning with emotional validation, moving to gentle pattern recognition, then offering evidence-based framing. Plan how to integrate concrete next steps for stress regulation, thought reframing, values clarification, and goal setting. Determine where to insert the safety/limits note and how to conclude with a message of hope and empowerment. Ensure transitions between sections are smooth and the language remains supportive and plain throughout. Prepare to balance specificity with sensitivity, avoiding clinical jargon and diagnostic statements.
+
+3. Draft -> Self-Review -> Finalize  
+Compose the initial draft following the planned structure, ensuring each requirement is addressed in a clear, compassionate manner. After drafting, self-review for completeness, tone, and adherence to constraints. Check that the response is empathetic, non-pathologizing, and actionable, with all required elements present and well-integrated. Revise to enhance clarity, warmth, and coherence. Finalize by proofreading for grammar, flow, and alignment with the supportive counseling style.

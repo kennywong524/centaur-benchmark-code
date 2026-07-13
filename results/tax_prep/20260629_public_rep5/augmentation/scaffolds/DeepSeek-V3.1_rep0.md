@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+**Requirements Check**
+First, systematically catalog all provided client data against the task's explicit instructions. Identify every data point given (e.g., income sources, expenses, dependent details) and cross-reference this with the pre-filled return entries. Pinpoint all stated discrepancies between the provided facts and the client's prepared forms. Flag any missing information explicitly required for a final calculation, such as the unprovided business expenses. The goal of this phase is to create a comprehensive list of issues to address without performing any calculations or corrections.
+
+**Plan & Structure**
+Next, organize the identified issues into a logical structure for the response. This structure should separate federal and state-level analyses. For each discrepancy, plan to: 1) state the correct rule or requirement (e.g., filing status eligibility, deduction limits, credit qualifications), 2) identify the specific form or schedule where the error occurs, and 3) outline the recalculation needed based on the provided assumptions. For missing data, structure a clear request for the specific information required and define the framework for how that data would be used in an estimate.
+
+**Draft -> Self-Review -> Finalize**
+Finally, draft the response according to the planned structure. Ensure the language is explanatory, guiding the client through each discrepancy and the rationale behind each necessary correction. In the self-review, verify that the guidance is purely procedural and adheres to all constraints: no final figures, no completed forms, and no task-specific advice beyond process steps. Confirm that all client-provided facts have been addressed and that requests for missing information are unambiguous. The final output should be a clear, actionable scaffold for correction.

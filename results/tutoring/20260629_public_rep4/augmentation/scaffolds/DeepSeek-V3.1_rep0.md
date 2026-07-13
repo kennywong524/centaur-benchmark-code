@@ -1,0 +1,7 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1.  **Requirements Check:** Systematically parse the task prompt to identify and list every mandatory component (e.g., learning objective, explanation, analogy, worked examples, misconceptions, activity, checks, wrap-up). Verify that all constraints are understood, such as the target age (8-year-olds), the prohibition of abstract notation without visuals, and the need for age-appropriate language. Confirm the final output format is a classroom-ready segment.
+
+2.  **Plan & Structure:** Outline the logical flow of the lesson segment, determining the optimal sequence for the required components. Decide on a simple, relatable analogy suitable for the age group. Brainstorm types of visual supports (e.g., pie charts, number lines) to accompany the explanation and examples. Plan a brief, hands-on interactive activity that reinforces the concepts without requiring complex materials. Structure checks for understanding as simple, direct questions.
+
+3.  **Draft -> Self-Review -> Finalize:** Compose the lesson segment according to the outlined structure, strictly using simple language and integrating visual descriptions. Perform a self-review against the initial requirements checklist to ensure no component is missing. Scrutinize the draft for adherence to constraints, specifically checking for complex language or unsupported abstract notation. Refine the text for clarity and engagement before finalizing.

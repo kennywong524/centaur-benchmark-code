@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+**1. Requirements Check**
+Review the prompt to extract all strict dietary restrictions, including both allergies and intolerances. Note the specific demographic details, budget parameters, and culinary theme preferences. Identify the required deliverables: the exact duration of the meal plan, the specific daily meal breakdown, and additional required components such as the comprehensive shopping inventory and preparation instructions. Pay special attention to the sensory limitations regarding seasoning and extreme flavor profiles.
+
+**2. Plan & Structure**
+Outline the overall structure of the response. Create a consistent template for the daily schedule covering all required meal and snack slots. Design a logical framework for the shopping inventory, categorizing items to ensure clarity. Plan a dedicated section for preparation instructions that emphasizes efficiency, simplicity, and budget-friendliness. Ensure this structural framework accommodates the requested regional culinary themes while strictly maintaining the required ingredient exclusions and adhering to the nuanced sensory guidelines. 
+
+**3. Draft -> Self-Review -> Finalize**
+Draft the daily menus, ensuring every single component strictly complies with the mandatory dietary exclusions and sensory limitations. Develop the corresponding shopping inventory and preparation instructions based on the finalized menus. Proceed to the self-review stage: systematically cross-check the entire draft against the negative constraints to guarantee zero presence of prohibited allergens or intolerances. Verify that the flavor profiles align with the requested culinary themes and that the seasoning approach explicitly meets the specific sensory requirements. Confirm the budget and simplicity constraints are maintained throughout. Finalize by refining the formatting for maximum readability, utilizing clear headings and bullet points.

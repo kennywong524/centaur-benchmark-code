@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+**1. Requirements Check**
+First, systematically inventory all provided client data against the task's requirements. Verify that you have received all necessary inputs: income sources, expense figures, dependent details, and the pre-filled tax documents. Crucially, identify any gaps in the information, such as the missing business expense data for the freelance work. Confirm the stated assumptions and constraints, like the tax year and state jurisdiction, are clearly understood before proceeding.
+
+**2. Plan & Structure**
+Next, outline a structured approach to analyze the provided data. This plan should separate the analysis into distinct components: federal return review, state return review, and dependency/filing status evaluation. For each component, identify the specific rules (e.g., federal vs. California itemized deduction limits, qualifying relative tests, Head of Household criteria) that must be applied. Determine the logical sequence for recalculations, ensuring federal AGI is corrected first before adjusting the California return. Note which forms and schedules (e.g., Schedule C, Schedule SE, Schedule A, CA Form 540) require amendment based on the discrepancies found.
+
+**3. Draft -> Self-Review -> Finalize**
+Finally, prepare to draft a response that clearly separates findings from recommendations. The draft should first list all identified discrepancies between the client's pre-filled forms and the correct application of tax rules. Then, it should explain the rationale behind each required correction without performing the actual calculations. A self-review must ensure the guidance is purely procedural, avoids final answers, and clearly states what information is missing to prevent an exact liability calculation. The final output should be a clear, structured explanation for the worker to follow.

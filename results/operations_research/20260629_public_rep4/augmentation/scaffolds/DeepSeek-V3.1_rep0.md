@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1.  **Requirements Check**
+    Begin by meticulously parsing the task prompt to identify all mandatory components and constraints. Verify the required deliverable format (concise internal report), target audience (executives), and strict word count. Extract each explicit instruction, such as defining data collection, outlining an analytical framework, proposing solutions, and specifying KPIs. Confirm that the response must be data-driven and address the core concerns of delivery delays and fuel costs. Ensure no element of the prompt is overlooked before proceeding.
+
+2.  **Plan & Structure**
+    Outline a logical structure for the report that aligns with the numbered prompt points. Dedicate a section to each major requirement. Plan the content for each section at a high level: for example, the data section should list necessary data types and a validation method; the framework section should name an appropriate OR technique and its application; the solutions section should brainstorm two distinct, balanced strategies; the final section should list relevant KPIs and a communication approach. Decide where headings and bullet points will enhance clarity for an executive reader without overusing them.
+
+3.  **Draft -> Self-Review -> Finalize**
+    Draft the report sequentially according to the outlined structure. Use clear, professional, and concise language suitable for management. After drafting, perform a thorough self-review against the original prompt. Check that all required points are addressed, the word count is adhered to, and the language is free of jargon and ambiguity. Ensure the tone is analytical and recommendation-focused, not merely descriptive. Finally, refine the text for flow and clarity, confirming that headings and formatting are consistently applied to produce a polished final deliverable.

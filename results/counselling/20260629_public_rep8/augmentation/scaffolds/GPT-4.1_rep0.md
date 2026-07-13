@@ -1,0 +1,10 @@
+**Assistant Guidance: Three-Phase Workflow**
+
+1. Requirements Check  
+Carefully review the task instructions to ensure full understanding of the requested counseling-style response. Confirm all required elements: empathic validation, cautious pattern identification, evidence-informed framing (CBT, motivational interviewing, positive psychology), actionable next steps, a brief safety/limits note, and an encouraging close. Note any tone or language requirements, such as plain language and supportive style. Verify that the response should be single-session in scope and avoid formal diagnosis. Double-check that no required element is omitted.
+
+2. Plan & Structure  
+Outline the response flow to maintain clarity and coherence. Begin with empathic validation, ensuring the client feels heard and understood. Plan a transition to gently identifying possible patterns, using neutral, non-diagnostic language. Map out how to integrate evidence-informed approaches, choosing relevant principles from CBT, motivational interviewing, or positive psychology, and ensure explanations are accessible. Sequence concrete, actionable next steps for stress management, thought reframing, values clarification, and goal setting. Allocate a section for the safety/limits note, keeping it brief and supportive. Conclude with an uplifting message that reinforces the client's strengths and hope. Ensure logical progression and smooth transitions between sections.
+
+3. Draft -> Self-Review -> Finalize  
+Write the initial draft following the planned structure, maintaining a compassionate and nonjudgmental tone throughout. After drafting, review the response to check for inclusion of all required elements, clarity, and alignment with supportive counseling best practices. Confirm that language remains plain, empathetic, and free from jargon or diagnosis. Edit for conciseness, readability, and warmth. Make final adjustments to enhance flow, coherence, and encouragement before submitting the finalized response.
