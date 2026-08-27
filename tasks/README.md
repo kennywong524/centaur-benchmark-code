@@ -2,7 +2,7 @@
 
 Each file defines one benchmark task.
 
-## Stable frontier model set (`20260609_stable_frontier_v2`)
+## Benchmark model set
 
 All seven tasks share the same assistant, automation, and evaluator lists (see any `tasks/*.yaml`). Key IDs:
 
@@ -18,7 +18,7 @@ Token limits:
 
 | Role | `max_tokens` |
 |------|----------------|
-| Scaffold generation | `700` on all tasks (process-only; keep short) |
+| Assistance-text generation | `700` on all tasks (process-only; keep short) |
 | Augmentation worker (`gpt-3.5-turbo`) | **omitted** — use model default |
 | Automation | **per-model cap in `runner.py`** (see table below); YAML `automation_model_max_tokens` is only an upper bound |
 
@@ -28,7 +28,7 @@ Automation per-model output caps — **Expected Parrot verified** (`runner.py` a
 |----------|-----|-------|
 | `gpt-3.5-turbo` | 4,096 | EP hard limit |
 | `gpt-4.1` | 32,768 | EP hard limit (128k → HTTP 500) |
-| `gpt-5-mini-2025-08-07` | task-specific | Omit where stable; use task-specific caps from `20260612_fresh_rep1` repairs: `12,000` counselling, `6,000` meal planning, `12,000` tax prep, `8,000` travel planning, `8,000` tutoring |
+| `gpt-5-mini-2025-08-07` | task-specific | Use task-specific caps from the released configuration: `12,000` counselling, `6,000` meal planning, `12,000` tax prep, `8,000` travel planning, `8,000` tutoring |
 | `deepseek-ai/DeepSeek-V3.1` | 128,000 | EP verified |
 | `o4-mini-2025-04-16` | 128,000 | EP verified |
 | `o3-mini-2025-01-31` | 128,000 | EP verified (reasoning + output budget) |
@@ -42,7 +42,7 @@ Probe / verify: `python scripts/probe_automation_max_tokens.py` · `... --verify
 
 Optional overrides: `scaffold_model_max_tokens`, `worker_model_max_tokens`, `automation_model_max_tokens` in YAML only if you need an explicit cap.
 
-Working automation token policy from `20260612_fresh_rep1`:
+Automation token policy used in the released runs:
 
 | Scope | Working `max_tokens` policy |
 |-------|-----------------------------|
@@ -66,15 +66,15 @@ Task-level request caps in `runner.py`: 16,384 for `counselling`, `market_trends
 |-------|---------|
 | `slug` | Directory name under `results/` / `artifacts/` |
 | `task_prompt` | Worker-facing task text |
-| `scaffold_prompt_template` | Assistant instruction (process-only scaffold) |
+| `scaffold_prompt_template` | Assistant instruction for process-only assistance text |
 | `worker_instruction` | System instruction for the worker under augmentation |
 | `automation_worker_instruction` | Shorter instruction when a model solves the task alone |
-| `scaffold_model_max_tokens` | Optional cap for scaffold generation (default: omitted except YAML `700`) |
+| `scaffold_model_max_tokens` | Optional cap for assistance-text generation (default: omitted except YAML `700`) |
 | `worker_model_max_tokens` | Optional cap for augmentation worker (default: omitted) |
 | `automation_model_max_tokens` | Optional cap for automation runs (default: omitted) |
 | `pairwise_task_context` | Text shown to the judge as “the request” |
 | `pairwise_eval_prompt` | Judge agent instruction for JSON pairwise choice, rubric scores, averages, and rationale |
-| `models.assistants` | Map of `model_id: display_label` for scaffold generators |
+| `models.assistants` | Map of `model_id: display_label` for assistant models |
 | `models.automation` | Map of models that run the task end-to-end (`null` to skip) |
 | `models.evaluators` | Map of evaluator models used for multi-judge panel evaluation |
 | `pairwise.n_evals_per_pair` | Repeated blind judgments per pair (default 1; use for judge noise; generation variability comes from `replicates`) |
@@ -88,4 +88,6 @@ Task-level request caps in `runner.py`: 16,384 for `counselling`, `market_trends
 python3 scripts/build_task_yamls.py
 ```
 
-See also [Adding a new task](../docs/ADDING_A_TASK.md) and the [main pipeline README](../README.md#reproducing-the-stable-frontier-run-20260609_stable_frontier_v2).
+The code and stored CSV schema retain some `scaffold_*` field names for backward compatibility; these fields contain the assistance text described in the paper and dashboard.
+
+See also [Adding a new task](../docs/ADDING_A_TASK.md) and the [main README](../README.md).

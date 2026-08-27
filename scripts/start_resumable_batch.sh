@@ -8,7 +8,7 @@
 #
 # Usage (run from your Mac terminal, not inside Cursor agent):
 #   ./scripts/start_resumable_batch.sh --phase generation   # auto --continue-on-error
-#   RUN_ID=20260611_replicates3_v1 ./scripts/start_resumable_batch.sh --status
+#   RUN_ID=local-run ./scripts/start_resumable_batch.sh --status
 #   ./scripts/start_resumable_batch.sh --phase judge   # only after audit + variability clean
 #
 # Overnight: start generation and go to sleep. Flaky rows (DeepSeek/GPT-OSS) fail fast
@@ -24,9 +24,9 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-RUN_ID="${RUN_ID:-20260612_rep1}"
+RUN_ID="${RUN_ID:-local-run}"
 REPLICATES="${REPLICATES:-1}"
-# v4 (20260610_scaffold_strict_v4) used local Expected Parrot API proxy, not remote Jobs.
+# The first released replication used the local Expected Parrot API proxy, not remote Jobs.
 CENTAUR_EDSL_REMOTE="${CENTAUR_EDSL_REMOTE:-0}"
 export CENTAUR_EDSL_REMOTE
 export CENTAUR_RUN_ID="$RUN_ID"

@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PY = ROOT / ".venv" / "bin" / "python"
-RUN_ID = "20260609_stable_frontier_v2"
+RUN_ID = "local-run"
 POLL_SEC = 60
 
 

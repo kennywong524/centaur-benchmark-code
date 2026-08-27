@@ -9,57 +9,57 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-DEFAULT_RUN_ID = "20260629_public_rep10"
+DEFAULT_RUN_ID = "run-10"
 RUNS = [
     {
-        "id": "20260610_scaffold_strict_v4",
+        "id": "run-01",
         "label": "Run 1",
-        "description": "Independent run of the full pipeline.",
+        "description": "Independent benchmark replication.",
     },
     {
-        "id": "20260612_fresh_rep1",
+        "id": "run-02",
         "label": "Run 2",
-        "description": "Independent run of the full pipeline.",
+        "description": "Independent benchmark replication.",
     },
     {
-        "id": "20260612_fresh_rep2",
+        "id": "run-03",
         "label": "Run 3",
-        "description": "Independent run of the full pipeline.",
+        "description": "Independent benchmark replication.",
     },
     {
-        "id": "20260629_public_rep4",
+        "id": "run-04",
         "label": "Run 4",
-        "description": "Public-release replication run.",
+        "description": "Independent benchmark replication.",
     },
     {
-        "id": "20260629_public_rep5",
+        "id": "run-05",
         "label": "Run 5",
-        "description": "Public-release replication run.",
+        "description": "Independent benchmark replication.",
     },
     {
-        "id": "20260629_public_rep6",
+        "id": "run-06",
         "label": "Run 6",
-        "description": "Public-release replication run.",
+        "description": "Independent benchmark replication.",
     },
     {
-        "id": "20260629_public_rep7",
+        "id": "run-07",
         "label": "Run 7",
-        "description": "Public-release replication run.",
+        "description": "Independent benchmark replication.",
     },
     {
-        "id": "20260629_public_rep8",
+        "id": "run-08",
         "label": "Run 8",
-        "description": "Public-release replication run.",
+        "description": "Independent benchmark replication.",
     },
     {
-        "id": "20260629_public_rep9",
+        "id": "run-09",
         "label": "Run 9",
-        "description": "Public-release replication run.",
+        "description": "Independent benchmark replication.",
     },
     {
-        "id": "20260629_public_rep10",
+        "id": "run-10",
         "label": "Run 10",
-        "description": "Public-release replication run.",
+        "description": "Independent benchmark replication.",
     },
 ]
 TASKS = [

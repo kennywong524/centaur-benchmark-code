@@ -1079,7 +1079,7 @@ def write_best_model_table(data: dict) -> Path:
     lines = [
         r"\begin{table}[t]",
         r"    \centering",
-        r"    \caption{Best-performing model by task and regime, based on lowest mean rank across three independent runs.}",
+        r"    \caption{Best-performing model by task and regime, based on lowest mean rank across ten independent runs.}",
         r"    \label{tab:best-model-by-task}",
         r"    \small",
         r"    \begin{tabular}{lcc}",

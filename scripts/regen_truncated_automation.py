@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate truncated automation outputs for 20260610_scaffold_strict_v4."""
+"""Regenerate truncated automation outputs for run-01."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from centaur_benchmark.config import default_tasks_dir, load_task
 from centaur_benchmark.io import ensure_run_dir
 from centaur_benchmark.runner import patch_automation_models
 
-RUN_ID = "20260610_scaffold_strict_v4"
+RUN_ID = "run-01"
 
 RETRY_BATCHES: dict[str, list[str]] = {
     "counselling": [

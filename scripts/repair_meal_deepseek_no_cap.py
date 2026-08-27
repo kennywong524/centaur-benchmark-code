@@ -15,7 +15,7 @@ from output_quality import audit_output_row
 from audit_all_outputs import audit_all_outputs
 
 
-RUN_ID = "20260612_fresh_rep1"
+RUN_ID = "run-02"
 TASK = "meal_plan"
 MODEL_ID = "deepseek-ai/DeepSeek-V3.1"
 

@@ -54,7 +54,7 @@ from check_replicate_variability import check_variability  # noqa: E402
 from output_quality import audit_csv_row, audit_output_row  # noqa: E402
 from validate_judging import validate_run, write_notes  # noqa: E402
 
-DEFAULT_RUN_ID = "20260611_replicates3_v2"
+DEFAULT_RUN_ID = "local-run"
 
 AUG_COLUMNS = [
     "replicate_id",

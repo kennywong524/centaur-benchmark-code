@@ -5,11 +5,11 @@
 
 2. **Edit prompts**  
    - `task_prompt`: what the worker (or automation model) must produce.  
-   - `scaffold_prompt_template`: assistant-only process guidance (no direct solutions).  
+   - `scaffold_prompt_template`: assistant-only assistance-text prompt (no direct solutions; legacy schema name).
    - `pairwise_task_context` + `pairwise_eval_prompt`: what the judge sees; the judge must answer with **only** `option_1` or `option_2` (see existing tasks).
 
 3. **Model lists**  
-   - `models.assistants`: scaffold models to compare.  
+   - `models.assistants`: assistant models to compare.
    - `models.automation`: set to `null` if you only care about augmentation; otherwise list end-to-end solvers.
 
 4. **Run**  

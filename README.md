@@ -6,7 +6,7 @@
   <a href="https://www.expectedparrot.com/products/edsl"><img src="dashboard/assets/edsl-logo.png" alt="Expected Parrot EDSL" width="150"></a>
 </p>
 
-Code and run data for **CentaurBench: Benchmarking LLM Augmentation on Real-world Work** (Data Innovation and AI Lab, Haas School of Business, UC Berkeley).
+Code and run data for **[CentaurBench: Benchmarking LLM Capabilities on Augmenting vs. Automating Real-World Work Tasks](https://arxiv.org/abs/2608.18554)** (Data Innovation and AI Lab, Haas School of Business, UC Berkeley).
 
 This repository is for reproducibility. It contains the benchmark harness, task configurations, pipeline scripts, the static results dashboard front-end, and the **raw outputs of all ten reported runs** under [`results/`](results/) and [`artifacts/`](artifacts/). The large precomputed dashboard data bundles are not tracked; rebuild them locally from `results/` (see below).
 
@@ -18,6 +18,7 @@ The benchmark evaluates LLMs in two regimes:
 Outputs are scored by a panel of LLM judges via **blind pairwise comparisons** with task-specific and general rubrics, under **leave-one-family-out** masking, replicated across **ten independent runs**. Built on [Expected Parrot / EDSL](https://www.expectedparrot.com/getting-started) ([docs](https://docs.expectedparrot.com/en/latest)).
 
 - **Interactive results dashboard:** https://kennywong524.github.io/centaur-benchmark/
+- **Paper:** [arXiv:2608.18554](https://arxiv.org/abs/2608.18554)
 - **Lab:** [Data Innovation and AI Lab](https://thedatainnovationlab.com/), Haas School of Business, UC Berkeley
 
 ## Repository layout
@@ -106,16 +107,18 @@ All ten reported runs are included so the figures and dashboard can be rebuilt w
 
 | Run | `run_id` |
 |-----|----------|
-| Run 1 | `20260610_scaffold_strict_v4` |
-| Run 2 | `20260612_fresh_rep1` |
-| Run 3 | `20260612_fresh_rep2` |
-| Run 4 | `20260629_public_rep4` |
-| Run 5 | `20260629_public_rep5` |
-| Run 6 | `20260629_public_rep6` |
-| Run 7 | `20260629_public_rep7` |
-| Run 8 | `20260629_public_rep8` |
-| Run 9 | `20260629_public_rep9` |
-| Run 10 | `20260629_public_rep10` |
+| Run 1 | `run-01` |
+| Run 2 | `run-02` |
+| Run 3 | `run-03` |
+| Run 4 | `run-04` |
+| Run 5 | `run-05` |
+| Run 6 | `run-06` |
+| Run 7 | `run-07` |
+| Run 8 | `run-08` |
+| Run 9 | `run-09` |
+| Run 10 | `run-10` |
+
+Public run identifiers are deliberately stable and sequential. Every task uses the same `run-01` through `run-10` names; internal development labels have been removed from the release layout.
 
 Output locations:
 
@@ -126,7 +129,19 @@ New runs you generate locally land in the same directories; the generated dashbo
 
 ## Citation
 
-If you use this benchmark, please cite the working paper *CentaurBench: Benchmarking LLM Augmentation on Real-world Work* (Data Innovation and AI Lab, UC Berkeley Haas) and [Expected Parrot / EDSL](https://www.expectedparrot.com/getting-started).
+If you use this benchmark, please cite [the CentaurBench paper](https://arxiv.org/abs/2608.18554) and [Expected Parrot / EDSL](https://www.expectedparrot.com/getting-started):
+
+```bibtex
+@misc{wongchamcharoen2026centaurbench,
+  title         = {CentaurBench: Benchmarking LLM Capabilities on Augmenting vs. Automating Real-World Work Tasks},
+  author        = {Wongchamcharoen, Pattaraphon Kenny and Gulati, Kris and Fong, Min Min and Nagaraj, Abhishek},
+  year          = {2026},
+  eprint        = {2608.18554},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CY},
+  url           = {https://arxiv.org/abs/2608.18554}
+}
+```
 
 ## License
 

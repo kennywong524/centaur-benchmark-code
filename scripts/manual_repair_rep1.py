@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Targeted repair for remaining failed 20260612_fresh_rep1 automation rows."""
+"""Targeted repair for remaining failed run-02 automation rows."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from centaur_benchmark.runner import generate_automation_replicate
 from output_quality import audit_output_row
 
 
-RUN_ID = "20260612_fresh_rep1"
+RUN_ID = "run-02"
 REPLICATE_ID = 0
 
 

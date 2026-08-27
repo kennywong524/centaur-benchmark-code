@@ -111,7 +111,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(
         description="Qualitative compare: base run rep0 vs new run (separate replicate pass)."
     )
-    parser.add_argument("--base-run-id", default="20260610_scaffold_strict_v4")
+    parser.add_argument("--base-run-id", default="run-01")
     parser.add_argument("--new-run-id", required=True)
     parser.add_argument("--task", default=None)
     parser.add_argument("--modes", default="augmentation,automation")

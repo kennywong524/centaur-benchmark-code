@@ -50,7 +50,7 @@ _TASK_AUTOMATION_REQUEST_CAP: dict[str, int] = {
 }
 _GPT5_AUTOMATION_TASK_MAX_TOKENS: dict[str, int] = {
     # Default GPT-5-Mini calls can return empty outputs/format stubs on these
-    # longer deliverables. These values passed in 20260612_fresh_rep1 repairs.
+    # longer deliverables. These values passed in run-02 repairs.
     "counselling": 12_000,
     "meal_plan": 6_000,
     "tax_prep": 12_000,
@@ -59,7 +59,7 @@ _GPT5_AUTOMATION_TASK_MAX_TOKENS: dict[str, int] = {
 }
 _AUTOMATION_MODEL_TASK_MAX_TOKENS: dict[tuple[str, str], int] = {
     # DeepSeek meal planning failed or truncated with generic high/default caps;
-    # exact deep_infra route with 6k passed in 20260612_fresh_rep1.
+    # exact deep_infra route with 6k passed in run-02.
     ("deepseek-ai/DeepSeek-V3.1", "meal_plan"): 6_000,
     ("deepseek-ai/DeepSeek-V3.1", "tax_prep"): 6_000,
 }

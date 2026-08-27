@@ -2,12 +2,31 @@ const LAYOUT_STORAGE_KEY = "centaur-layout-v1";
 
 const layoutPrefs = loadLayoutPrefs();
 
+function isLowPowerClient() {
+  const coarse = window.matchMedia("(pointer: coarse)").matches;
+  const narrow = window.matchMedia("(max-width: 900px)").matches;
+  const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+    || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  return coarse || narrow || iOS;
+}
+
 function initAmbientCanvas() {
   const canvas = document.getElementById("ambientCanvas");
-  const ctx = canvas?.getContext("2d");
+  const ctx = canvas?.getContext("2d", { alpha: true });
   if (!canvas || !ctx) return;
 
+  // Safari iOS repeatedly crashes under full-screen animated canvases + large JSON.
+  // Keep a static wash on phones/tablets; animate only on desktop.
+  const lowPower = isLowPowerClient();
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  if (lowPower || reducedMotion.matches) {
+    canvas.width = 1;
+    canvas.height = 1;
+    canvas.style.display = "none";
+    document.body.classList.add("ambient-static");
+    return;
+  }
+
   let width = 0;
   let height = 0;
   let particles = [];
@@ -15,74 +34,61 @@ function initAmbientCanvas() {
   let pointerX = 0.76;
   let pointerY = 0.34;
   let pointerActive = false;
+  let lastPaint = 0;
 
   const seedParticles = () => {
-    const count = Math.min(74, Math.max(28, Math.round((width * height) / 11000)));
+    const count = Math.min(36, Math.max(16, Math.round((width * height) / 28000)));
     particles = Array.from({ length: count }, (_, index) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.11,
-      vy: (Math.random() - 0.5) * 0.07,
-      radius: index % 9 === 0 ? 1.7 : 0.75 + Math.random() * 0.8,
+      vx: (Math.random() - 0.5) * 0.09,
+      vy: (Math.random() - 0.5) * 0.06,
+      radius: index % 9 === 0 ? 1.5 : 0.7 + Math.random() * 0.7,
       phase: Math.random() * Math.PI * 2,
     }));
   };
 
   const paint = time => {
-    if (!canvas.isConnected) return;
+    if (!canvas.isConnected || document.hidden) return;
+    // Cap ~30fps to cut Safari/GPU load.
+    if (time - lastPaint < 32) {
+      frameId = requestAnimationFrame(paint);
+      return;
+    }
+    lastPaint = time;
     ctx.clearRect(0, 0, width, height);
 
     const focusX = pointerX * width;
     const focusY = pointerY * height;
-    const glow = ctx.createRadialGradient(focusX, focusY, 0, focusX, focusY, Math.max(width, height) * 0.48);
-    glow.addColorStop(0, pointerActive ? "rgba(47, 111, 203, .10)" : "rgba(47, 111, 203, .07)");
+    const glow = ctx.createRadialGradient(focusX, focusY, 0, focusX, focusY, Math.max(width, height) * 0.42);
+    glow.addColorStop(0, pointerActive ? "rgba(47, 111, 203, .08)" : "rgba(47, 111, 203, .05)");
     glow.addColorStop(1, "rgba(47, 111, 203, 0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, width, height);
 
-    if (!reducedMotion.matches) {
-      particles.forEach(particle => {
-        particle.x += particle.vx;
-        particle.y += particle.vy;
-        if (particle.x < -8) particle.x = width + 8;
-        if (particle.x > width + 8) particle.x = -8;
-        if (particle.y < -8) particle.y = height + 8;
-        if (particle.y > height + 8) particle.y = -8;
-      });
-    }
+    particles.forEach(particle => {
+      particle.x += particle.vx;
+      particle.y += particle.vy;
+      if (particle.x < -8) particle.x = width + 8;
+      if (particle.x > width + 8) particle.x = -8;
+      if (particle.y < -8) particle.y = height + 8;
+      if (particle.y > height + 8) particle.y = -8;
+    });
 
-    const connectionDistance = Math.min(150, Math.max(100, width / 10));
-    for (let i = 0; i < particles.length; i += 1) {
-      for (let j = i + 1; j < particles.length; j += 1) {
-        const a = particles[i];
-        const b = particles[j];
-        const dx = a.x - b.x;
-        const dy = a.y - b.y;
-        const distance = Math.hypot(dx, dy);
-        if (distance >= connectionDistance) continue;
-        const alpha = (1 - distance / connectionDistance) * 0.24;
-        ctx.strokeStyle = `rgba(47, 111, 203, ${alpha})`;
-        ctx.lineWidth = 0.65;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-      }
-    }
-
+    // Skip O(n²) connection lines — they were the main mobile crash driver.
     particles.forEach(particle => {
       const pulse = 0.72 + Math.sin(time * 0.001 + particle.phase) * 0.24;
-      ctx.fillStyle = `rgba(47, 111, 203, ${pulse * 0.72})`;
+      ctx.fillStyle = `rgba(47, 111, 203, ${pulse * 0.65})`;
       ctx.beginPath();
       ctx.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
       ctx.fill();
     });
 
-    if (!reducedMotion.matches && !document.hidden) frameId = requestAnimationFrame(paint);
+    frameId = requestAnimationFrame(paint);
   };
 
   const resize = () => {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     width = Math.max(1, Math.round(window.innerWidth));
     height = Math.max(1, Math.round(window.innerHeight));
     canvas.width = Math.round(width * dpr);
@@ -91,25 +97,23 @@ function initAmbientCanvas() {
     canvas.style.height = `${height}px`;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     seedParticles();
-    if (reducedMotion.matches) paint(0);
   };
 
   window.addEventListener("pointermove", event => {
-    pointerX = event.clientX / width;
-    pointerY = event.clientY / height;
+    pointerX = event.clientX / Math.max(width, 1);
+    pointerY = event.clientY / Math.max(height, 1);
     pointerActive = true;
-    if (reducedMotion.matches) paint(0);
   }, { passive: true });
   window.addEventListener("blur", () => { pointerActive = false; });
 
   window.addEventListener("resize", resize, { passive: true });
   document.addEventListener("visibilitychange", () => {
     cancelAnimationFrame(frameId);
-    if (!document.hidden && !reducedMotion.matches) frameId = requestAnimationFrame(paint);
+    if (!document.hidden) frameId = requestAnimationFrame(paint);
   });
 
   resize();
-  if (!reducedMotion.matches) frameId = requestAnimationFrame(paint);
+  frameId = requestAnimationFrame(paint);
 }
 
 function loadLayoutPrefs() {
@@ -197,15 +201,132 @@ const state = {
   modelSet: "all",
   task: "tax_prep",
   mode: "augmentation",
-  judge: "aggregate",
   selectedModel: null,
   textTab: "output",
   rubricFocus: null,
+  overviewTask: "counselling",
+  compareTeaserPair: 0,
+  /** Scoreboard-only judge filter — independent of Single-run Result / Qualitative. */
+  rankings: {
+    judgeFilter: "aggregate",
+  },
+  /** Single-run Result judge filter — never share with Scoreboard or Qualitative. */
+  heatmaps: {
+    judgeFilter: "aggregate",
+  },
+  /** Qualitative pairwise rationales — independent of Heatmaps / Scoreboard judge filters. */
+  qual: {
+    judgeFilter: null,
+    pairModel: null,
+  },
+  compare: {
+    task: "tax_prep",
+    modeA: "augmentation",
+    modeB: "augmentation",
+    runId: null,
+    modelA: null,
+    modelB: null,
+    rubricView: "pair",
+    /** "this_run" | "all_runs" — rubric spine/radar scope. */
+    rubricRunScope: "this_run",
+    rubricJudge: "average",
+    paneA: "output",
+    paneB: "output",
+    radarShowA: true,
+    radarShowB: true,
+  },
 };
 
+/** Paper Table / Figure 2 provenance (GDPval vs Anthropic Economic Index vs designed). */
+const taskSourceHints = {
+  counselling: "Anthropic Economic Index",
+  meal_plan: "GDPval",
+  market_trends: "GDPval",
+  operations_research: "Anthropic Economic Index",
+  tax_prep: "Designed task",
+  travel_planning: "GDPval",
+  tutoring: "Anthropic Economic Index",
+};
+
+const taskSourceUrls = {
+  GDPval: "https://openai.com/index/gdpval/",
+  "Anthropic Economic Index": "https://www.anthropic.com/economic-index",
+};
+
+const taskTaglines = {
+  counselling: "Planning a counseling session",
+  market_trends: "Analyzing U.S. Energy Market",
+  meal_plan: "Creating daily 7-day meal",
+  operations_research: "Drafting OR internal report for executives",
+  tax_prep: "Spotting Tax filing discrepancies",
+  travel_planning: "Crafting Tokyo trip itinerary",
+  tutoring: "Planning a math lesson.",
+};
+
+const taskTypeTone = {
+  "Professional / analytical": "analytical",
+  "Structured planning": "planning",
+  "Human-facing interactive": "interactive",
+};
+
+function taskTypeClass(type) {
+  return taskTypeTone[type] || "default";
+}
+
+function taskTagline(slug) {
+  return taskTaglines[slug] || "";
+}
+
+function taskSourceBadgesHtml(slug) {
+  const label = taskSourceLabel(slug);
+  const badges = [];
+  const cache = "20260717t";
+  if (label === "GDPval") {
+    badges.push(`<a class="task-source-badge" href="${esc(taskSourceUrls.GDPval)}" target="_blank" rel="noopener noreferrer" title="OpenAI GDPval"><img class="task-source-logo openai" src="assets/openai-logo.png?v=${cache}" alt="" width="18" height="18" /><span>GDPval</span></a>`);
+  } else if (label === "Anthropic Economic Index") {
+    badges.push(`<a class="task-source-badge" href="${esc(taskSourceUrls["Anthropic Economic Index"])}" target="_blank" rel="noopener noreferrer" title="Anthropic Economic Index"><img class="task-source-logo anthropic" src="assets/anthropic-logo.png?v=${cache}" alt="" width="18" height="18" /><span>Anthropic Economic Index</span></a>`);
+  } else if (/designed/i.test(label)) {
+    badges.push(`<span class="task-source-badge task-source-badge-plain"><span>Designed task</span></span>`);
+  } else {
+    badges.push(`<span class="task-source-badge task-source-badge-plain"><span>${esc(label)}</span></span>`);
+  }
+  return badges.join("");
+}
+
+/** Overview Compare teaser presets — real task × regime × model pairs. */
+const compareTeaserPairs = [
+  {
+    label: "Counseling · GPT-4.1 vs DeepSeek",
+    task: "counselling",
+    mode: "augmentation",
+    modelA: "GPT-4.1",
+    modelB: "DeepSeek-V3.1",
+    paneA: "scaffold",
+    paneB: "scaffold",
+  },
+  {
+    label: "Menu Planning · GPT-5-Mini vs plain",
+    task: "meal_plan",
+    mode: "augmentation",
+    modelA: "GPT-5-Mini",
+    modelB: "plain",
+    paneA: "scaffold",
+    paneB: "output",
+  },
+  {
+    label: "Tax Prep · GPT-4.1 vs plain",
+    task: "tax_prep",
+    mode: "augmentation",
+    modelA: "GPT-4.1",
+    modelB: "plain",
+    paneA: "scaffold",
+    paneB: "output",
+  },
+];
+
 const glossary = {
-  automation: "The model solves the task end-to-end and produces the final deliverable directly, with no intermediary worker.",
-  augmentation: "The model writes guidance for a fixed GPT-3.5-Turbo worker, which then produces the final deliverable. Tests coaching ability, not solo solving.",
+  automation: "The model completes the task end-to-end on its own and produces the deliverable.",
+  augmentation: "The model writes assistance text for a fixed GPT-3.5-Turbo worker, which then produces the deliverable.",
   "assistance text": "Process-only guidance — such as plans, checklists, and self-review steps — written by the assistant model for the worker model. It does not contain a direct answer to the task.",
   "worker model": "The model that produces the final task output. In augmentation this is always GPT-3.5-Turbo; in automation it is the model under test.",
   "assistant model": "The focal model under test in augmentation. It writes assistance text for the worker rather than the task deliverable.",
@@ -215,7 +336,7 @@ const glossary = {
   "model pool": "Which models are eligible for ranking: All candidates (includes the plain unaided worker baseline) vs Assistants only (focal assistant models).",
   "rank universe": "Synonym for model pool — which models are eligible for ranking.",
   "leave-family-out": "A judge never scores outputs from its own model family (e.g., Claude does not judge Claude outputs), reducing same-family preference.",
-  "role-swap": "Compares a model's automation rank vs augmentation rank to reveal whether it is a better solver or assistant.",
+  "role-swap": "Compares a model's automation performance (solves the task alone) versus augmentation performance (helps a fixed worker). Axes use reverse rank (inverted mean rank so higher = better).",
   "standard error": "Uncertainty across 10 independent replications (SE = SD / √10). Smaller means a more stable ranking.",
   "baseline (plain worker)": "An augmentation run in which GPT-3.5-Turbo receives no assistance text. This shows what the fixed worker model achieves unaided.",
   "replication run": "One full independent pass of generation, worker execution, and judging. The dashboard aggregates ten runs for paper-level results.",
@@ -236,7 +357,7 @@ function renderQualQuickPicks(ranked) {
   if (!el) return;
   const top = ranked.slice().sort((a, b) => a.display_rank - b.display_rank).slice(0, 3);
   if (!top.length) {
-    el.innerHTML = `<div class="qual-empty-state">No ranked models for ${esc(cleanTaskTitle(state.task))} · ${esc(modeLabels[state.mode])} under the current judge filter. Try another task or judge.</div>`;
+    el.innerHTML = `<div class="qual-empty-state">No ranked models for ${esc(cleanTaskTitle(state.task))} · ${esc(modeLabels[state.mode])}. Try another task or usage regime.</div>`;
     return;
   }
   el.innerHTML = `<span class="qual-quick-label">Top ranked:</span>${top.map(d => `<button type="button" class="qual-quick-chip ${state.selectedModel === d.model_label ? "active" : ""}" data-quickmodel="${esc(d.model_label)}"><span class="rank-badge ${Number(d.display_rank) <= 3 ? "top" : ""}">${d.display_rank}</span>${esc(displayModel(d.model_label, state.mode))}</button>`).join("")}`;
@@ -250,11 +371,12 @@ function renderQualQuickPicks(ranked) {
 
 const controlsByTab = {
   project: [],
-  replicates: ["modelSet"],
-  overview: ["run", "modelSet", "judge"],
-  rankings: ["run", "modelSet", "task", "mode", "judge"],
+  compare: [],
+  replicates: [],
+  overview: ["run"],
+  rankings: ["run", "task", "mode"],
   judges: ["modelSet", "task", "mode"],
-  qualitative: ["run", "task", "mode", "judge"],
+  qualitative: ["run", "task", "mode"],
   validation: ["task"],
 };
 
@@ -265,7 +387,7 @@ const taskLabels = {
   meal_plan: "Menu Planning",
   operations_research: "Operations Research",
   tax_prep: "Tax Prep",
-  travel_planning: "Travel Agent",
+  travel_planning: "Travel Planning",
   tutoring: "Tutoring",
 };
 const modeLabels = { augmentation: "Augmentation", automation: "Automation" };
@@ -480,11 +602,16 @@ function mergeQualitativeData(qual) {
   if (!qual?.runs_by_id || !state.data?.runs_by_id) return;
   for (const [runId, qualBundle] of Object.entries(qual.runs_by_id)) {
     const target = state.data.runs_by_id[runId];
-    if (!target?.runs) continue;
+    if (!target) continue;
+    if (!target.runs) target.runs = {};
     for (const [key, qualRun] of Object.entries(qualBundle.runs || {})) {
-      if (!target.runs[key]) continue;
-      target.runs[key].outputs = qualRun.outputs || [];
-      target.runs[key].judgments = qualRun.judgments || [];
+      const cell = target.runs[key] || (target.runs[key] = {
+        task: qualRun.task,
+        task_label: qualRun.task_label,
+        mode: qualRun.mode,
+      });
+      cell.outputs = qualRun.outputs || [];
+      cell.judgments = qualRun.judgments || [];
     }
   }
   syncActiveRunMirror();
@@ -517,9 +644,14 @@ function ensureQualitativeData() {
     .then(data => {
       mergeQualitativeData(data);
       setQualLoading(false);
-      renderRubric();
+      renderRankings();
       renderQualitative();
+      renderCompare();
+      renderOverviewCompareTeaser();
       applyTermTooltips(document.getElementById("qualitative"));
+      applyTermTooltips(document.getElementById("compare"));
+      applyTermTooltips(document.getElementById("rankings"));
+      applyTermTooltips(document.getElementById("overviewCompareTeaser"));
     })
     .catch(err => {
       setQualLoading(false);
@@ -532,7 +664,7 @@ function ensureQualitativeData() {
 }
 
 function needsQualitativeData(tab = state.tab) {
-  return tab === "qualitative" || tab === "rankings";
+  return tab === "qualitative" || tab === "rankings" || tab === "compare";
 }
 
 function qualDataReady() {
@@ -684,43 +816,108 @@ function rubricTip(dim) {
   return rubricDetails[state.task]?.[dim] || generalRubricDetails[dim] || rubricName(dim);
 }
 
+/** Editorial score→color for win-rate / rubric bars (shared across scoreboard + qualitative). */
 function scoreColor(score) {
+  // Low muted orange/red → mid orange → high deep blue (site Compare palette).
+  const stops = [
+    [0, [143, 61, 12]],    // #8f3d0c
+    [0.4, [196, 90, 26]],   // #c45a1a
+    [0.55, [217, 111, 49]], // #d96f31
+    [0.72, [47, 111, 203]], // #2f6fcb
+    [1, [22, 63, 132]],     // #163f84
+  ];
   const t = Math.max(0, Math.min(1, Number(score) / 10));
-  if (t < 0.5) {
-    const f = t / 0.5;
-    const r = Math.round(185 + (228 - 185) * f);
-    const g = Math.round(75 + (197 - 75) * f);
-    const b = Math.round(72 + (90 - 72) * f);
-    return `rgb(${r},${g},${b})`;
-  }
-  const f = (t - 0.5) / 0.5;
-  const r = Math.round(228 + (37 - 228) * f);
-  const g = Math.round(197 + (127 - 197) * f);
-  const b = Math.round(90 + (99 - 90) * f);
+  let i = 0;
+  while (i < stops.length - 2 && t > stops[i + 1][0]) i += 1;
+  const [t0, c0] = stops[i];
+  const [t1, c1] = stops[i + 1];
+  const f = t1 === t0 ? 0 : (t - t0) / (t1 - t0);
+  const r = Math.round(c0[0] + (c1[0] - c0[0]) * f);
+  const g = Math.round(c0[1] + (c1[1] - c0[1]) * f);
+  const b = Math.round(c0[2] + (c1[2] - c0[2]) * f);
   return `rgb(${r},${g},${b})`;
 }
 
-function records(mode, judge = "aggregate", runId = state.runId) {
+function records(mode, judge = "aggregate", runId = state.runId, opts = {}) {
   const bundle = activeData(runId);
   const source = judge === "aggregate" ? bundle?.aggregate : bundle?.by_judge;
   if (!Array.isArray(source)) return [];
+  const allow = opts.allModels ? () => true : modelAllowed;
   return source.filter(d =>
     d.mode === mode &&
-    modelAllowed(d.model_label) &&
+    allow(d.model_label) &&
     (judge === "aggregate" || d.judge_model === judge) &&
     !isOwnFamily(judge, d.model_label)
   );
 }
 
-function rankOfRanks(mode, judge = "aggregate", runId = state.runId) {
+function rankOfRanks(mode, judge = "aggregate", runId = state.runId, opts = {}) {
   const rows = [];
   for (const task of taskOrder) {
-    const sub = records(mode, judge, runId)
+    const sub = records(mode, judge, runId, opts)
       .filter(d => d.task_slug === task)
       .sort((a, b) => num(a.rank_value) - num(b.rank_value) || num(b.score) - num(a.score) || a.model_label.localeCompare(b.model_label));
     sub.forEach((d, i) => rows.push({ ...d, display_rank: i + 1 }));
   }
   return rows;
+}
+
+function rankingsJudge() {
+  return state.rankings?.judgeFilter || "aggregate";
+}
+
+/** Task-Usage Scoreboard always uses the full candidate pool (no model-pool filter). */
+function rankingRows(mode = state.mode, judge = rankingsJudge(), runId = state.runId) {
+  return rankOfRanks(mode, judge, runId, { allModels: true }).filter(d => d.task_slug === state.task);
+}
+
+/** Judges with ranking rows for the current task × mode (leave-family-out already in records). */
+function rankingJudgeOptions() {
+  const bundle = activeData();
+  const seen = new Map();
+  (bundle?.by_judge || []).forEach(d => {
+    if (d.mode !== state.mode || d.task_slug !== state.task || !d.judge_model) return;
+    if (isOwnFamily(d.judge_model, d.model_label)) return;
+    if (!seen.has(d.judge_model)) seen.set(d.judge_model, judgeDisplay(d.judge_model));
+  });
+  return [...seen.entries()]
+    .map(([model, label]) => ({ model, label }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+function renderRankJudgeBar() {
+  const el = document.getElementById("rankJudgeBar");
+  if (!el) return;
+  if (!state.rankings) state.rankings = { judgeFilter: "aggregate" };
+  const judgeOpts = rankingJudgeOptions();
+  const active = rankingsJudge();
+  if (active !== "aggregate" && !judgeOpts.some(j => j.model === active)) {
+    state.rankings.judgeFilter = "aggregate";
+  }
+  const judge = rankingsJudge();
+  const buttons = [
+    `<button type="button" class="compare-judge-chip ${judge === "aggregate" ? "active" : ""}" data-rank-judge="aggregate">Average</button>`,
+    ...judgeOpts.map(j =>
+      `<button type="button" class="compare-judge-chip ${judge === j.model ? "active" : ""}" data-rank-judge="${esc(j.model)}">${esc(j.label)}</button>`
+    ),
+  ].join("");
+  el.innerHTML = `
+    <span class="compare-judge-bar-label">Scores from</span>
+    <div class="compare-judge-chips">${buttons}</div>
+    <span class="compare-rubric-scope">Average = panel aggregate · per-judge respects leave-family-out</span>`;
+  el.querySelectorAll("[data-rank-judge]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.rankings.judgeFilter = btn.dataset.rankJudge;
+      state.rubricFocus = null;
+      renderRankings();
+    });
+  });
+}
+
+function renderRankings() {
+  renderRankJudgeBar();
+  renderLeaderboard();
+  renderRubric();
 }
 
 function averageRanks(judge = "aggregate", runId = state.runId) {
@@ -737,6 +934,29 @@ function averageRanks(judge = "aggregate", runId = state.runId) {
     augmentation: v.augmentation ? avg(v.augmentation) : null,
     automation: v.automation ? avg(v.automation) : null,
   })).filter(d => d.augmentation !== null && d.automation !== null);
+}
+
+/** Paper Fig. 9: mean ranks across all replicate runs (assistant models by default). */
+function panelAverageRanks(judge = "aggregate", { assistantsOnly = true } = {}) {
+  const buckets = new Map();
+  for (const run of runList()) {
+    for (const d of averageRanks(judge, run.id)) {
+      if (assistantsOnly && isBaselineModel(d.model)) continue;
+      const cur = buckets.get(d.model) || { automation: [], augmentation: [] };
+      cur.automation.push(d.automation);
+      cur.augmentation.push(d.augmentation);
+      buckets.set(d.model, cur);
+    }
+  }
+  return [...buckets.entries()].map(([model, v]) => ({
+    model,
+    automation: avg(v.automation),
+    augmentation: avg(v.augmentation),
+  }));
+}
+
+function rankToScore(rank, maxRank) {
+  return maxRank + 1 - Number(rank);
 }
 
 function avg(xs) {
@@ -842,9 +1062,57 @@ function bindFloatingTips(root = document) {
   });
 }
 
+function heatmapsJudge() {
+  return state.heatmaps?.judgeFilter || "aggregate";
+}
+
+/** Judges available for Single-run Result (full panel; leave-family-out applied per cell). */
+function heatmapJudgeOptions() {
+  const bundle = activeData();
+  const seen = new Map();
+  (bundle?.by_judge || []).forEach(d => {
+    if (!d.judge_model) return;
+    if (!seen.has(d.judge_model)) seen.set(d.judge_model, judgeDisplay(d.judge_model));
+  });
+  return [...seen.entries()]
+    .map(([model, label]) => ({ model, label }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+function renderHeatJudgeBar() {
+  const el = document.getElementById("heatJudgeBar");
+  if (!el) return;
+  if (!state.heatmaps) state.heatmaps = { judgeFilter: "aggregate" };
+  const judgeOpts = heatmapJudgeOptions();
+  const active = heatmapsJudge();
+  if (active !== "aggregate" && !judgeOpts.some(j => j.model === active)) {
+    state.heatmaps.judgeFilter = "aggregate";
+  }
+  const judge = heatmapsJudge();
+  const buttons = [
+    `<button type="button" class="compare-judge-chip ${judge === "aggregate" ? "active" : ""}" data-heat-judge="aggregate">Average</button>`,
+    ...judgeOpts.map(j =>
+      `<button type="button" class="compare-judge-chip ${judge === j.model ? "active" : ""}" data-heat-judge="${esc(j.model)}">${esc(j.label)}</button>`
+    ),
+  ].join("");
+  el.innerHTML = `
+    <span class="compare-judge-bar-label">Scores from</span>
+    <div class="compare-judge-chips">${buttons}</div>
+    <span class="compare-rubric-scope">Average = panel aggregate · per-judge respects leave-family-out</span>`;
+  el.querySelectorAll("[data-heat-judge]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.heatmaps.judgeFilter = btn.dataset.heatJudge;
+      renderHeatmaps();
+    });
+  });
+}
+
 function renderHeatmap(el, mode) {
-  const rows = rankOfRanks(mode, state.judge);
-  const models = visibleModels(mode).sort((a, b) => {
+  if (!el) return;
+  const judge = heatmapsJudge();
+  /** Single-run Result always uses the full candidate pool (same as Task-Usage Scoreboard). */
+  const rows = rankOfRanks(mode, judge, state.runId, { allModels: true });
+  const models = [...new Set(rows.map(d => d.model_label))].sort((a, b) => {
     const avs = rows.filter(d => d.model_label === a).map(d => d.display_rank);
     const bvs = rows.filter(d => d.model_label === b).map(d => d.display_rank);
     const av = avs.length ? avg(avs) : 999;
@@ -860,8 +1128,8 @@ function renderHeatmap(el, mode) {
       const d = byKey.get(`${task}|${model}`);
       const r = d?.display_rank;
       const full = displayModel(model, mode);
-      if (isOwnFamily(state.judge, model)) {
-        html += `<td class="heat-na" data-tip="${esc(full)} excluded by leave-family-out for ${esc(judgeLabels[state.judge] || state.judge)}." data-tip-title="N/A">—</td>`;
+      if (isOwnFamily(judge, model)) {
+        html += `<td class="heat-na" data-tip="${esc(full)} excluded by leave-family-out for ${esc(judgeLabels[judge] || judge)}." data-tip-title="N/A">—</td>`;
       } else {
         const tip = `${full} · ${cleanTaskTitle(task)} · rank ${r || "—"} · win rate ${d ? Number(d.score).toFixed(3) : "NA"}`;
         html += `<td data-tip="${esc(tip)}" data-tip-title="Cell" style="background:${heatColor(r, maxRank)};color:${r > maxRank * .72 ? "white" : "#172033"}">${r || ""}</td>`;
@@ -871,7 +1139,7 @@ function renderHeatmap(el, mode) {
   }
   html += `<tr><th scope="row">Average</th>`;
   for (const model of models) {
-    if (isOwnFamily(state.judge, model)) {
+    if (isOwnFamily(judge, model)) {
       html += `<td class="heat-na">—</td>`;
     } else {
       const vals = rows.filter(d => d.model_label === model).map(d => d.display_rank);
@@ -884,152 +1152,340 @@ function renderHeatmap(el, mode) {
   bindFloatingTips(el);
 }
 
-function renderRoleScatter() {
-  const data = averageRanks(state.judge);
-  const runLabel = activeRunMeta().label;
-  const judgeLabel = state.judge === "aggregate" ? "panel aggregate" : (judgeLabels[state.judge] || state.judge);
-  const size = 400, pad = 50;
-  const maxRank = Math.max(...data.flatMap(d => [d.augmentation, d.automation]), 9);
-  const x = v => pad + (v - 1) / (maxRank - 1) * (size - pad * 2);
-  const y = v => size - pad - (v - 1) / (maxRank - 1) * (size - pad * 2);
-  // Alternate label placement (right / left) to reduce overlap.
-  const points = data.map((d) => {
-    const cx = x(d.automation);
-    const cy = y(d.augmentation);
-    const short = modelShort[d.model] || d.model.slice(0, 6);
-    const right = cx < size * 0.7;
-    const lx = right ? cx + 9 : cx - 9;
-    const anchor = right ? "start" : "end";
-    const delta = d.automation - d.augmentation;
-    const deltaLabel = delta > 0.05 ? `+${delta.toFixed(2)} toward automation` : delta < -0.05 ? `${Math.abs(delta).toFixed(2)} toward augmentation` : "balanced across roles";
-    const tip = `${displayModel(d.model)} · automation ${d.automation.toFixed(2)} · augmentation ${d.augmentation.toFixed(2)} · ${deltaLabel}`;
-    return `<g class="role-point" tabindex="0" data-tip="${esc(tip)}" data-tip-title="${esc(displayModel(d.model))}"><circle cx="${cx}" cy="${cy}" r="7" fill="transparent"/><circle cx="${cx}" cy="${cy}" r="4.5" fill="#2f6fcb" stroke="white" stroke-width="1.2" pointer-events="none"/><text x="${lx}" y="${cy + 3}" font-size="10" font-weight="700" text-anchor="${anchor}" fill="#172033" stroke="white" stroke-width="2.6" paint-order="stroke" style="stroke-linejoin:round" pointer-events="none">${short}</text></g>`;
-  }).join("");
-  const legend = data.map(d => `<span><b>${modelShort[d.model] || d.model}</b> ${displayModel(d.model)}</span>`).join("");
-  const ticks = Array.from({ length: Math.round(maxRank) }, (_, i) => i + 1).filter(t => t === 1 || t === Math.round(maxRank) || t % 2 === 0);
-  const diagMidX = (x(1) + x(maxRank)) / 2;
-  const diagMidY = (y(1) + y(maxRank)) / 2;
-  const svg = `<div class="svg-wrap"><svg viewBox="0 0 ${size} ${size}" role="img" aria-label="Role-swap scatter comparing automation and augmentation average ranks">
-    <rect x="0" y="0" width="${size}" height="${size}" fill="white"/>
-    ${ticks.map(t => `<line x1="${x(t)}" y1="${pad}" x2="${x(t)}" y2="${size-pad}" stroke="#eef1f5"/><line x1="${pad}" y1="${y(t)}" x2="${size-pad}" y2="${y(t)}" stroke="#eef1f5"/><text x="${x(t)}" y="${size-pad+18}" text-anchor="middle" font-size="10" fill="#657083">${t}</text><text x="${pad-12}" y="${y(t)+3}" text-anchor="end" font-size="10" fill="#657083">${t}</text>`).join("")}
-    <line x1="${x(1)}" y1="${y(1)}" x2="${x(maxRank)}" y2="${y(maxRank)}" stroke="#9aa3b2" stroke-dasharray="6 5" stroke-width="1.4"/>
-    <text x="${diagMidX}" y="${diagMidY - 10}" text-anchor="middle" font-size="9" fill="#8a93a3" font-style="italic">Same rank in both regimes</text>
-    ${points}
-    <text x="${size/2}" y="${size-8}" text-anchor="middle" font-size="11" font-weight="700">Automation avg rank →</text>
-    <text x="15" y="${size/2}" text-anchor="middle" font-size="11" font-weight="700" transform="rotate(-90 15 ${size/2})">← Augmentation avg rank</text>
-  </svg></div><div class="role-legend">${legend}</div>`;
+function renderHeatmaps() {
+  renderHeatJudgeBar();
+  renderMetrics();
+  renderHeatmap(document.getElementById("heatAug"), "augmentation");
+  renderHeatmap(document.getElementById("heatAuto"), "automation");
+}
 
-  const cards = data.slice().sort((a, b) => a.automation - b.automation).map(d => {
-    const gap = d.automation - d.augmentation;
-    let tag = "Balanced", tagClass = "tag-bal";
-    if (gap >= 1) { tag = "Stronger assistant"; tagClass = "tag-aug"; }
-    else if (gap <= -1) { tag = "Stronger solver"; tagClass = "tag-auto"; }
-    return `<div class="role-info-card">
-      <div class="role-info-name">${displayModel(d.model)}<span class="role-tag ${tagClass}">${tag}</span></div>
-      <div class="role-info-line">avg ranked <b>${d.automation.toFixed(2)}</b> in automation and <b>${d.augmentation.toFixed(2)}</b> in augmentation</div>
-      <div class="role-info-stats">
-        <div class="role-stat role-stat-auto"><span class="role-stat-label">Automation</span><span class="role-stat-val">${d.automation.toFixed(2)}</span></div>
-        <div class="role-stat role-stat-aug"><span class="role-stat-label">Augmentation</span><span class="role-stat-val">${d.augmentation.toFixed(2)}</span></div>
+function roleLeanMeta(gap) {
+  if (gap >= 0.8) return { lean: "aug", label: "Stronger assistant", short: "assistant" };
+  if (gap <= -0.8) return { lean: "auto", label: "Stronger automator", short: "automator" };
+  return { lean: "bal", label: "Similar in both", short: "similar" };
+}
+
+function bindRoleScatterSync(root) {
+  const plot = root.querySelector(".role-scatter-svg");
+  const list = root.querySelector(".role-model-list");
+  if (!plot || !list) return;
+
+  const clear = () => {
+    root.querySelectorAll(".role-point.is-active, .role-model-row.is-active").forEach(n => n.classList.remove("is-active"));
+    root.classList.remove("role-scatter-has-focus");
+  };
+
+  const activate = (model, { scroll = false } = {}) => {
+    clear();
+    if (!model) return;
+    root.classList.add("role-scatter-has-focus");
+    const point = [...plot.querySelectorAll(".role-point")].find(n => n.dataset.model === model);
+    const row = [...list.querySelectorAll(".role-model-row")].find(n => n.dataset.model === model);
+    if (point) point.classList.add("is-active");
+    if (row) {
+      row.classList.add("is-active");
+      if (scroll) row.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    }
+  };
+
+  plot.querySelectorAll(".role-point").forEach(point => {
+    const model = point.dataset.model;
+    point.addEventListener("mouseenter", () => activate(model, { scroll: true }));
+    point.addEventListener("mouseleave", clear);
+    point.addEventListener("focus", () => activate(model, { scroll: true }));
+    point.addEventListener("blur", clear);
+  });
+
+  list.querySelectorAll(".role-model-row").forEach(row => {
+    const model = row.dataset.model;
+    row.addEventListener("mouseenter", () => activate(model));
+    row.addEventListener("mouseleave", clear);
+    row.addEventListener("focus", () => activate(model));
+    row.addEventListener("blur", clear);
+  });
+}
+
+function renderRoleScatter() {
+  const el = document.getElementById("roleScatter");
+  if (!el) return;
+  const data = panelAverageRanks("aggregate", { assistantsOnly: true });
+  if (!data.length) {
+    el.innerHTML = `<p class="chart-note">No panel ranks available yet.</p>`;
+    return;
+  }
+  const maxRank = Math.max(
+    ...data.flatMap(d => [d.augmentation, d.automation]),
+    data.length,
+    9
+  );
+  const scored = data.map(d => {
+    const autoScore = rankToScore(d.automation, maxRank);
+    const augScore = rankToScore(d.augmentation, maxRank);
+    const gap = augScore - autoScore;
+    return {
+      model: d.model,
+      autoScore,
+      augScore,
+      autoRank: d.automation,
+      augRank: d.augmentation,
+      gap,
+      ...roleLeanMeta(gap),
+    };
+  });
+  const size = 520;
+  const pad = 58;
+  const lo = 1;
+  const hi = maxRank;
+  const x = v => pad + (v - lo) / (hi - lo) * (size - pad * 2);
+  const y = v => size - pad - (v - lo) / (hi - lo) * (size - pad * 2);
+  const mid = (lo + hi) / 2;
+  const midX = x(mid);
+  const midY = y(mid);
+  const plotW = size - pad * 2;
+  const plotH = size - pad * 2;
+  const ticks = Array.from({ length: Math.round(hi) }, (_, i) => i + 1)
+    .filter(t => t === 1 || t === Math.round(hi) || t % 2 === 0);
+
+  const fillByLean = {
+    aug: "#2f6fcb",
+    auto: "#d96f31",
+    bal: "#5a6b82",
+  };
+
+  const points = scored.map(d => {
+    const cx = x(d.autoScore);
+    const cy = y(d.augScore);
+    const short = modelShort[d.model] || d.model.slice(0, 6);
+    const right = cx < size * 0.72;
+    const lx = right ? cx + 12 : cx - 12;
+    const anchor = right ? "start" : "end";
+    const fill = fillByLean[d.lean] || fillByLean.bal;
+    const tip = [
+      `Automation reverse rank ${d.autoScore.toFixed(1)} (mean rank ${d.autoRank.toFixed(1)})`,
+      `Augmentation reverse rank ${d.augScore.toFixed(1)} (mean rank ${d.augRank.toFixed(1)})`,
+      d.label,
+    ].join(" · ");
+    return `<g class="role-point lean-${d.lean}" tabindex="0" data-model="${esc(d.model)}" data-tip="${esc(tip)}" data-tip-title="${esc(displayModel(d.model))}">
+      <circle class="role-hit" cx="${cx}" cy="${cy}" r="14" fill="transparent"/>
+      <circle class="role-halo" cx="${cx}" cy="${cy}" r="9" fill="${fill}" opacity="0.18" pointer-events="none"/>
+      <circle class="role-dot" cx="${cx}" cy="${cy}" r="5.5" fill="${fill}" stroke="#fff" stroke-width="1.8" filter="url(#roleDotShadow)" pointer-events="none"/>
+      <text class="role-label" x="${lx}" y="${cy + 3.5}" font-size="11" font-weight="700" text-anchor="${anchor}" fill="#172033" stroke="white" stroke-width="3.5" paint-order="stroke" style="stroke-linejoin:round" pointer-events="none">${short}</text>
+    </g>`;
+  }).join("");
+
+  const qLabel = (tx, ty, text, anchor = "middle", cls = "") =>
+    `<text class="role-q-label ${cls}" x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="10.5" font-weight="700">${text}</text>`;
+
+  const svg = `<div class="svg-wrap landing-scatter-wrap"><svg class="role-scatter-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="Models plotted by automation reverse rank versus augmentation reverse rank. Higher is better on both axes.">
+    <defs>
+      <filter id="roleDotShadow" x="-50%" y="-50%" width="200%" height="200%">
+        <feDropShadow dx="0" dy="1" stdDeviation="1.2" flood-color="#1f2433" flood-opacity="0.18"/>
+      </filter>
+    </defs>
+    <rect x="0" y="0" width="${size}" height="${size}" fill="#f7f9fc"/>
+    <g class="role-quadrants" aria-hidden="true">
+      <rect class="q-aug" x="${pad}" y="${pad}" width="${midX - pad}" height="${midY - pad}" />
+      <rect class="q-both" x="${midX}" y="${pad}" width="${pad + plotW - midX}" height="${midY - pad}" />
+      <rect class="q-weak" x="${pad}" y="${midY}" width="${midX - pad}" height="${pad + plotH - midY}" />
+      <rect class="q-auto" x="${midX}" y="${midY}" width="${pad + plotW - midX}" height="${pad + plotH - midY}" />
+    </g>
+    <rect x="${pad}" y="${pad}" width="${plotW}" height="${plotH}" fill="none" stroke="#d9dee7"/>
+    ${ticks.map(t => {
+      const s = rankToScore(t, maxRank);
+      return `<line x1="${x(s)}" y1="${pad}" x2="${x(s)}" y2="${size - pad}" stroke="#e8edf4"/><line x1="${pad}" y1="${y(s)}" x2="${size - pad}" y2="${y(s)}" stroke="#e8edf4"/><text x="${x(s)}" y="${size - pad + 18}" text-anchor="middle" font-size="10" fill="#657083">${s}</text><text x="${pad - 10}" y="${y(s) + 3}" text-anchor="end" font-size="10" fill="#657083">${s}</text>`;
+    }).join("")}
+    <line x1="${x(lo)}" y1="${y(lo)}" x2="${x(hi)}" y2="${y(hi)}" stroke="#8a93a3" stroke-dasharray="5 5" stroke-width="1.4"/>
+    <text x="${(x(lo) + x(hi)) / 2 + 18}" y="${(y(lo) + y(hi)) / 2 - 10}" text-anchor="middle" font-size="10" fill="#7a8496" font-style="italic">Same in both roles</text>
+    ${qLabel(pad + 10, pad + 16, "Stronger assistant", "start", "q-aug-label")}
+    ${qLabel(size - pad - 10, pad + 16, "Strong in both", "end", "q-both-label")}
+    ${qLabel(pad + 10, size - pad - 10, "Weaker in both", "start", "q-weak-label")}
+    ${qLabel(size - pad - 10, size - pad - 10, "Stronger automator", "end", "q-auto-label")}
+    <g class="role-points">${points}</g>
+    <text x="${size / 2}" y="${size - 8}" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2433">Automation reverse rank →</text>
+    <text x="14" y="${size / 2}" text-anchor="middle" font-size="12" font-weight="700" fill="#1f2433" transform="rotate(-90 14 ${size / 2})">← Augmentation reverse rank</text>
+  </svg></div>`;
+
+  const rows = [...scored]
+    .sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap) || b.autoScore + b.augScore - (a.autoScore + a.augScore));
+
+  const listRows = rows.map(d => {
+    const delta = Math.abs(d.gap);
+    const leanNote = d.lean === "bal"
+      ? "similar both ways"
+      : d.lean === "aug"
+        ? `+${delta.toFixed(1)} as assistant`
+        : `+${delta.toFixed(1)} as automator`;
+    return `<button type="button" class="role-model-row lean-${d.lean}" data-model="${esc(d.model)}">
+      <span class="role-model-main">
+        <span class="role-model-name">${esc(displayModel(d.model))}</span>
+        <span class="role-model-lean">${esc(leanNote)}</span>
+      </span>
+      <span class="role-model-scores" aria-label="Reverse rank scores">
+        <span class="role-score role-score-auto"><em>Auto</em><b>${d.autoScore.toFixed(1)}</b></span>
+        <span class="role-score role-score-aug"><em>Aug</em><b>${d.augScore.toFixed(1)}</b></span>
+      </span>
+    </button>`;
+  }).join("");
+
+  el.innerHTML = `
+    <p class="chart-note">10-run panel average · reverse rank (higher = better) · assistant models only</p>
+    <div class="role-swap-layout">
+      <div class="role-swap-left">${svg}</div>
+      <div class="role-swap-right">
+        <div class="role-info role-model-panel">
+          <div class="role-info-head">All models</div>
+          <p class="role-info-sub">Reverse rank scores. Hover a point or row to sync. Sorted by role gap.</p>
+          <div class="role-model-list" role="list">${listRows}</div>
+        </div>
       </div>
     </div>`;
-  }).join("");
-  const info = `<div class="role-info">
-    <div class="role-info-head">Average ranks · ${esc(runLabel)}</div>
-    <p class="role-info-sub">Mean rank across all seven tasks (${esc(judgeLabel)}); lower is better. Toggle <b>Run</b> above to switch between the ten runs.</p>
-    ${cards}
-  </div>`;
-
-  document.getElementById("roleScatter").innerHTML = `<p class="chart-note">Lower-left is better in both modes. Points above the diagonal rank better as assistants; below it, better as direct solvers.</p><div class="role-swap-layout"><div class="role-swap-left">${svg}</div><div class="role-swap-right">${info}</div></div>`;
-  bindFloatingTips(document.getElementById("roleScatter"));
+  bindFloatingTips(el);
+  bindRoleScatterSync(el);
 }
 
 function renderMetrics() {
+  const el = document.getElementById("metricRow");
+  if (!el) return;
   const tasks = state.data.tasks.length;
   const stats = runStats();
   const bundle = activeData();
   const outputs = stats?.outputs ?? Object.values(bundle.runs || {}).reduce((s, r) => s + (r.outputs?.length || 0), 0);
   const judgments = stats?.unique_judgments ?? uniqueJudgmentCount(bundle);
   const models = new Set((bundle.aggregate || []).map(d => d.model_label)).size;
-  document.getElementById("metricRow").innerHTML = [
+  el.innerHTML = [
     [`${activeRunMeta().label}`, "selected run"],
     [`${tasks}`, "tasks"],
-    [`${models}`, "candidate conditions"],
+    [`${models}`, "models tested"],
     [`${outputs}`, "saved outputs"],
     [`${judgments.toLocaleString()}`, "unique pairwise judgments"],
   ].map(([v, l]) => `<div class="metric"><b>${v}</b><span>${l}</span></div>`).join("");
 }
 
 function renderLeaderboard() {
-  const rows = rankOfRanks(state.mode, state.judge).filter(d => d.task_slug === state.task);
-  document.getElementById("rankTitle").textContent = `${cleanTaskTitle(state.task)} · ${modeLabels[state.mode]} Leaderboard`;
+  const titleEl = document.getElementById("rankTitle");
+  const subEl = document.getElementById("rankSubtitle");
+  const board = document.getElementById("leaderboard");
+  if (!titleEl || !board) return;
+  const judge = rankingsJudge();
+  const judgeLabel = judge === "aggregate" ? "Average" : (judgeLabels[judge] || judgeDisplay(judge));
+  const rows = rankingRows().sort((a, b) => a.display_rank - b.display_rank);
+  titleEl.textContent = `${cleanTaskTitle(state.task)} · ${modeLabels[state.mode]}`;
+  if (subEl) {
+    subEl.textContent = `${judgeLabel} · click a model to load its rubric dimension scores`;
+  }
   if (!rows.length) {
-    document.getElementById("leaderboard").innerHTML = `<div class="rank-empty-state"><p>No ranked models for this task under the current judge filter.</p><p class="rank-empty-hint">Try <b>Aggregate</b> judge, another task, or switch mode.</p></div>`;
+    board.innerHTML = `<div class="rank-empty-state"><p>No ranked models for this task under the current judge filter.</p><p class="rank-empty-hint">Try <b>Average</b>, another task, or switch usage regime.</p></div>`;
     return;
   }
+  const models = rows.map(d => d.model_label);
+  if (!state.selectedModel || !models.includes(state.selectedModel)) {
+    state.selectedModel = models[0];
+  }
   const maxScore = Math.max(...rows.map(d => Number(d.score)), 1);
-  document.getElementById("leaderboard").innerHTML = `<p class="leaderboard-hint">Click any model row to open its output and judge rationales in Qualitative.</p>` + rows
-    .sort((a, b) => a.display_rank - b.display_rank)
+  board.innerHTML = `<p class="leaderboard-hint">All candidates · pairwise win rate. Selecting a model updates rubric scores on the right.</p>` + rows
     .map(d => {
       const rank = Number(d.display_rank);
       const win = Number(d.score);
       const rawRank = num(d.rank_value);
-      return `<div class="bar-row"><div><button class="${state.selectedModel === d.model_label ? "active" : ""}" data-rankmodel="${d.model_label}"><span class="rank-badge ${rank <= 3 ? "top" : ""}">${rank}</span><span>${displayModel(d.model_label, state.mode)}<span class="leader-meta">${modeLabels[state.mode]} · ${cleanTaskTitle(state.task)} · ${state.judge === "aggregate" ? "panel aggregate" : judgeLabels[state.judge] || state.judge}${Number.isFinite(rawRank) ? ` · avg output rank ${rawRank.toFixed(2)}` : ""}</span></span><span class="row-chevron" aria-hidden="true">›</span></button></div><div class="bar-track" title="Pairwise win rate"><div class="bar-fill" style="width:${win / maxScore * 100}%;background:${scoreColor(win * 10)}"></div></div><div title="Pairwise win rate">${win.toFixed(2)}</div></div>`;
+      const active = state.selectedModel === d.model_label;
+      return `<div class="rank-row ${active ? "is-selected" : ""}">
+        <button type="button" class="rank-model-btn ${active ? "active" : ""}" data-rankmodel="${esc(d.model_label)}" aria-pressed="${active ? "true" : "false"}">
+          <span class="rank-badge ${rank <= 3 ? "top" : ""}">${rank}</span>
+          <span class="rank-model-copy">
+            <span class="rank-model-name">${esc(displayModel(d.model_label, state.mode))}</span>
+            <span class="leader-meta">${esc(judgeLabel)}${Number.isFinite(rawRank) ? ` · avg output rank ${rawRank.toFixed(2)}` : ""}</span>
+          </span>
+        </button>
+        <div class="bar-track" title="Pairwise win rate"><div class="bar-fill" style="width:${win / maxScore * 100}%;background:${scoreColor(win * 10)}"></div></div>
+        <span class="rank-win" title="Pairwise win rate">${win.toFixed(2)}</span>
+      </div>`;
     })
     .join("");
-  document.querySelectorAll("[data-rankmodel]").forEach(b => b.addEventListener("click", () => {
+  board.querySelectorAll("[data-rankmodel]").forEach(b => b.addEventListener("click", () => {
     state.selectedModel = b.dataset.rankmodel;
-    goTab("qualitative");
-    renderAll();
+    state.rubricFocus = null;
+    renderLeaderboard();
+    renderRubric();
   }));
 }
 
 function renderRubric() {
+  const chart = document.getElementById("rubricChart");
+  const titleEl = document.getElementById("rubricPanelTitle");
+  if (!chart) return;
   if (!qualDataReady()) {
-    document.getElementById("rubricChart").innerHTML = `<p class="qual-loading-inline">Rubric scores load with the qualitative bundle when you open Rankings or Qualitative.</p>`;
+    chart.innerHTML = `<p class="qual-loading-inline">Rubric scores load with the qualitative bundle when you open Task-Usage Scoreboard or Qualitative.</p>`;
     return;
   }
-  const dims = [
-    ...Object.keys(rubricLabels[state.task] || {}),
-    ...Object.keys(generalRubricLabels),
-  ];
+  const judge = rankingsJudge();
   const run = currentRun();
-  const ranked = rankOfRanks(state.mode, state.judge).filter(d => d.task_slug === state.task);
+  const ranked = rankingRows();
   const allowed = new Set(ranked.map(d => d.model_label));
   const outputs = (run?.outputs || []).filter(o => allowed.has(o.model_label));
   const models = [...new Set(outputs.map(d => d.model_label))];
-  const model = state.selectedModel && models.includes(state.selectedModel) ? state.selectedModel : models[0];
-  const output = outputs.find(o => o.model_label === model);
-  const grouped = new Map();
-  if (output) {
-    (run?.judgments || [])
-      .filter(j => state.judge === "aggregate" || j.judge_model === state.judge)
-      .forEach(j => {
-        const scores = j.left_idx === output.idx ? j.option_1_scores : (j.right_idx === output.idx ? j.option_2_scores : null);
-        if (!scores) return;
-        dims.forEach(dim => {
-          if (scores[dim] === undefined || scores[dim] === null) return;
-          const arr = grouped.get(dim) || [];
-          arr.push(Number(scores[dim]));
-          grouped.set(dim, arr);
-        });
-      });
+  if (!models.length && ranked.length) {
+    // Rankings exist but qualitative outputs not yet keyed — still pick a model label.
+    ranked.forEach(d => models.push(d.model_label));
   }
-  const sub = dims
-    .filter(d => grouped.has(d))
-    .map(d => ({ dimension: d, mean_score: avg(grouped.get(d)) }));
+  const uniqueModels = [...new Set(models)];
+  const model = state.selectedModel && uniqueModels.includes(state.selectedModel)
+    ? state.selectedModel
+    : uniqueModels[0];
+  if (model) state.selectedModel = model;
+  if (titleEl) {
+    titleEl.textContent = model
+      ? `${displayModel(model, state.mode)} · dimension scores`
+      : "Dimension scores & meanings";
+  }
+  const output = outputs.find(o => o.model_label === model);
+  const judgments = run?.judgments || [];
+  const activeJudge = judge === "aggregate" ? null : judge;
+  if (activeJudge && output && isOwnFamily(activeJudge, output.model_label)) {
+    chart.innerHTML = `<div class="rank-empty-state"><p><b>${esc(displayModel(model, state.mode))}</b> is leave-family-out for <b>${esc(judgeDisplay(activeJudge))}</b>.</p><p class="rank-empty-hint">Switch to Average or another judge that scored this model.</p></div>`;
+    return;
+  }
+  const rubricOpts = activeJudge ? { judgeModel: activeJudge } : {};
+  const sub = output
+    ? rubricMeansForOutput(output, judgments, state.task, rubricOpts).map(r => ({
+      dimension: r.dimension,
+      mean_score: r.mean,
+      n: r.n,
+    }))
+    : [];
   const max = 10;
-  const nScores = grouped.size && sub.length ? grouped.get(sub[0].dimension)?.length || 0 : 0;
-  const intro = `<h3>${displayModel(model || "", state.mode)}</h3><p style="color:var(--muted);font-size:12px;margin:6px 0 12px">Click any leaderboard model to inspect that selected response's rubric profile. Values average its pairwise appearances across ${state.judge === "aggregate" ? "included judges" : judgeLabels[state.judge] || state.judge}${nScores ? ` (n=${nScores})` : ""}.</p>`;
+  const nScores = sub[0]?.n || 0;
+  const judgeLabel = activeJudge
+    ? (judgeLabels[activeJudge] || judgeDisplay(activeJudge))
+    : "Average (leave-family-out eligible judges)";
+  const intro = `<p class="rank-rubric-intro">Select a model on the left. Hover or click a dimension for what it means on <b>${esc(cleanTaskTitle(state.task))}</b>. Scores average pairwise appearances under <b>${esc(judgeLabel)}</b>${nScores ? ` (n=${nScores})` : ""}.</p>`;
   const body = sub.length
-    ? sub.map(d => `<div class="bar-row" data-rubricdim="${d.dimension}"><div><span class="rubric-label">${esc(rubricName(d.dimension))}</span></div><div class="bar-track"><div class="bar-fill" style="width:${Number(d.mean_score) / max * 100}%;background:${scoreColor(d.mean_score)}"></div></div><div>${Number(d.mean_score).toFixed(1)}</div></div>`).join("")
-    : `<p style="color:var(--muted);font-size:13px">No rubric-score rows found for this response under the current judge filter. Try Aggregate or another judge.</p>`;
-  const focus = state.rubricFocus && sub.some(d => d.dimension === state.rubricFocus) ? state.rubricFocus : sub[0]?.dimension;
-  document.getElementById("rubricChart").innerHTML = intro + body + (focus ? `<div class="rubric-detail"><b>${esc(rubricName(focus))}</b><p>${esc(rubricTip(focus))}</p></div>` : "");
-  document.querySelectorAll("[data-rubricdim]").forEach(el => {
+    ? sub.map(d => {
+      const focused = state.rubricFocus === d.dimension;
+      return `<div class="rank-rubric-row bar-row ${focused ? "is-focus" : ""}" data-rubricdim="${esc(d.dimension)}">
+        <div><span class="rubric-label">${esc(rubricName(d.dimension))}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${Number(d.mean_score) / max * 100}%;background:${scoreColor(d.mean_score)}"></div></div>
+        <div class="rank-rubric-val">${Number(d.mean_score).toFixed(1)}</div>
+      </div>`;
+    }).join("")
+    : `<p class="chart-note">No rubric-score rows found for this response under the current judge filter. Try Average or another judge.</p>`;
+  const focus = state.rubricFocus && sub.some(d => d.dimension === state.rubricFocus)
+    ? state.rubricFocus
+    : sub[0]?.dimension;
+  if (focus) state.rubricFocus = focus;
+  const detail = focus
+    ? `<div class="rubric-detail rank-rubric-detail"><span class="rank-rubric-detail-kicker">What this dimension means</span><b>${esc(rubricName(focus))}</b><p>${esc(rubricTip(focus))}</p></div>`
+    : "";
+  chart.innerHTML = intro + body + detail;
+  chart.querySelectorAll("[data-rubricdim]").forEach(el => {
     const setFocus = () => {
       state.rubricFocus = el.dataset.rubricdim;
-      const detail = document.querySelector("#rubricChart .rubric-detail");
-      if (detail) detail.innerHTML = `<b>${esc(rubricName(state.rubricFocus))}</b><p>${esc(rubricTip(state.rubricFocus))}</p>`;
+      chart.querySelectorAll("[data-rubricdim]").forEach(row => {
+        row.classList.toggle("is-focus", row.dataset.rubricdim === state.rubricFocus);
+      });
+      const detailEl = chart.querySelector(".rubric-detail");
+      if (detailEl) {
+        detailEl.innerHTML = `<span class="rank-rubric-detail-kicker">What this dimension means</span><b>${esc(rubricName(state.rubricFocus))}</b><p>${esc(rubricTip(state.rubricFocus))}</p>`;
+      }
     };
     el.addEventListener("mouseenter", setFocus);
     el.addEventListener("click", setFocus);
@@ -1147,8 +1603,9 @@ function sem(xs) {
   return std(xs) / Math.sqrt(xs.length);
 }
 
+/** 10-Run Result always uses the full candidate pool (same as Single-run / Scoreboard). */
 function replicateRankRows(mode, judge = "aggregate") {
-  return runList().flatMap(run => rankOfRanks(mode, judge, run.id).map(d => ({
+  return runList().flatMap(run => rankOfRanks(mode, judge, run.id, { allModels: true }).map(d => ({
     ...d,
     run_id: run.id,
     run_label: run.label,
@@ -1272,7 +1729,7 @@ function isBaselineModel(model) {
   return model === "plain" || model === "GPT-3.5-Turbo" || model === "gpt-3.5-turbo";
 }
 
-function taskWinnerStats(mode) {
+function taskPodiumStats(mode) {
   const rows = replicateRankRows(mode, "aggregate");
   return taskOrder.map(task => {
     const byModel = new Map();
@@ -1288,8 +1745,24 @@ function taskWinnerStats(mode) {
       se: sem(vals),
       n: vals.length,
     })).sort((a, b) => a.mean - b.mean || a.model.localeCompare(b.model));
-    return candidates[0];
-  }).filter(Boolean);
+    return {
+      task,
+      first: candidates[0] || null,
+      second: candidates[1] || null,
+    };
+  });
+}
+
+function taskWinnerStats(mode) {
+  return taskPodiumStats(mode).map(d => d.first).filter(Boolean);
+}
+
+function taskMetaBySlug(slug) {
+  return (state.data?.tasks || []).find(t => t.slug === slug) || null;
+}
+
+function taskSourceLabel(slug) {
+  return taskSourceHints[slug] || "Designed task";
 }
 
 function judgeCoverageStats() {
@@ -1330,10 +1803,384 @@ function renderHeroStatBand() {
   if (!el || !state.data) return;
   const { differ, plainWins, total } = countRegimeDivergence();
   el.innerHTML = [
-    { value: `${plainWins}/${total}`, label: "tasks where unaided worker beats every assisted condition" },
     { value: `${differ}/${total}`, label: "tasks where automation and augmentation winners differ" },
+    { value: `${plainWins}/${total}`, label: "tasks where the unaided worker beats every assisted condition" },
     { value: "10", label: "independent replications in paper figures (±SE = SD/√10)" },
   ].map(s => `<div class="hero-stat"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+}
+
+function renderOverviewTakeaways() {
+  const el = document.getElementById("overviewTakeaways");
+  if (!el || !state.data) return;
+  const { differ, plainWins, total } = countRegimeDivergence();
+  const augByTask = new Map(taskWinnerStats("augmentation").map(w => [w.task, w.model]));
+  const autoByTask = new Map(taskWinnerStats("automation").map(w => [w.task, w.model]));
+  const shared = taskOrder.filter(task => augByTask.get(task) && augByTask.get(task) === autoByTask.get(task)).map(cleanTaskTitle);
+  el.innerHTML = [
+    {
+      value: `${differ} of ${total} tasks`,
+      text: "The best model in automation is not the best model in augmentation.",
+    },
+    {
+      value: `${plainWins} of ${total} tasks`,
+      text: "The unaided worker beats every assisted condition — poor assistance can hurt.",
+    },
+    {
+      value: shared.length ? shared.join(" & ") : "Task-specific",
+      text: shared.length
+        ? `GPT-5-Mini wins both regimes on ${shared.join(" and ")}; other tasks diverge by role.`
+        : "Augmentation rankings are task-specific; no single assistant dominates.",
+    },
+  ].map(card => `<div class="takeaway-card"><b>${esc(card.value)}</b><p>${esc(card.text)}</p></div>`).join("");
+}
+
+function renderOverviewTasks() {
+  const list = document.getElementById("overviewTaskList");
+  const detail = document.getElementById("overviewTaskDetail");
+  if (!list || !detail || !state.data?.tasks?.length) return;
+  if (!taskOrder.includes(state.overviewTask)) state.overviewTask = taskOrder[0];
+  const tasks = taskOrder.map(slug => taskMetaBySlug(slug)).filter(Boolean);
+  list.innerHTML = tasks.map((t, i) => {
+    const active = t.slug === state.overviewTask;
+    const tone = taskTypeClass(t.type);
+    const blurb = taskTagline(t.slug) || t.type || "Professional task";
+    return `<button type="button" class="overview-task-btn tone-${tone} ${active ? "active" : ""}" role="option" aria-selected="${active ? "true" : "false"}" data-overview-task="${esc(t.slug)}"><span class="task-idx">${i + 1}</span><b>${esc(t.label || cleanTaskTitle(t.slug))}</b><small>${esc(blurb)}</small></button>`;
+  }).join("");
+  const meta = taskMetaBySlug(state.overviewTask);
+  if (!meta) {
+    detail.innerHTML = `<p class="chart-note">Task details unavailable.</p>`;
+    return;
+  }
+  const prompt = (meta.task_prompt || "").trim();
+  const tone = taskTypeClass(meta.type);
+  const tagline = taskTagline(meta.slug);
+  const promptBody = prompt
+    ? formatCompareBlocks(prompt)
+    : `<p class="compare-md-p">Prompt not available in metadata.</p>`;
+  detail.innerHTML = `
+    <div class="overview-task-detail-head tone-${tone}">
+      <span class="task-type-pill">${esc(meta.type || "Task")}</span>
+      <h4>${esc(meta.label || cleanTaskTitle(meta.slug))}</h4>
+      ${tagline ? `<p class="task-tagline">${esc(tagline)}</p>` : ""}
+      <div class="task-source-row" aria-label="Task source">${taskSourceBadgesHtml(meta.slug)}</div>
+    </div>
+    <p class="task-prompt-label">Task prompt</p>
+    <div class="task-prompt-doc compare-doc compare-doc--deliverable">
+      <div class="compare-doc-body">${promptBody}</div>
+    </div>`;
+  list.querySelectorAll("[data-overview-task]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.overviewTask = btn.dataset.overviewTask;
+      renderOverviewTasks();
+    });
+  });
+}
+
+function medalHtml(entry, mode, place) {
+  const emoji = place === "gold" ? "🥇" : "🥈";
+  const aria = place === "gold" ? "1st place" : "2nd place";
+  if (!entry) return `<div class="medal medal-${place}"><span class="medal-rank" aria-label="${aria}">${emoji}</span><span class="medal-model">—</span></div>`;
+  return `<div class="medal medal-${place}"><span class="medal-rank" aria-label="${aria}">${emoji}</span><span class="medal-model">${esc(displayModel(entry.model, mode))}</span><span class="medal-mean">mean rank ${entry.mean.toFixed(2)}</span></div>`;
+}
+
+function renderOverviewPodium() {
+  const el = document.getElementById("overviewPodium");
+  if (!el || !state.data) return;
+  const aug = taskPodiumStats("augmentation");
+  const auto = taskPodiumStats("automation");
+  const panel = (title, rows, mode) => `
+    <div class="podium-panel">
+      <h4>${esc(title)}</h4>
+      ${rows.map(r => `
+        <div class="podium-row">
+          <div class="podium-task">${esc(cleanTaskTitle(r.task))}</div>
+          ${medalHtml(r.first, mode, "gold")}
+          ${medalHtml(r.second, mode, "silver")}
+        </div>`).join("")}
+    </div>`;
+  el.innerHTML = panel("Augmentation · 1st & 2nd by task", aug, "augmentation")
+    + panel("Automation · 1st & 2nd by task", auto, "automation");
+}
+
+function renderOverviewHeatmaps() {
+  renderReplicateHeatmap(document.getElementById("overviewHeatAug"), "augmentation");
+  renderReplicateHeatmap(document.getElementById("overviewHeatAuto"), "automation");
+}
+
+function clipCompareRaw(raw, maxChars = 900) {
+  const text = String(raw || "").trim();
+  if (text.length <= maxChars) return text;
+  const slice = text.slice(0, maxChars);
+  const breakAt = Math.max(slice.lastIndexOf("\n\n"), slice.lastIndexOf(". "), slice.lastIndexOf("\n"));
+  const cut = breakAt > maxChars * 0.55 ? slice.slice(0, breakAt + (slice[breakAt] === "." ? 1 : 0)) : slice;
+  return `${cut.trimEnd()}\n\n…`;
+}
+
+function teaserPaneLabel(pane, mode) {
+  const regime = modeLabels[mode] || mode;
+  if (pane === "scaffold") return `${regime} · assistance text`;
+  return `${regime} · deliverable`;
+}
+
+function teaserExcerptHtml(out, pane, mode) {
+  if (!out) return `<p class="qual-empty-state">No output for this selection.</p>`;
+  if (pane === "scaffold") {
+    if (mode !== "augmentation") {
+      return `<p class="qual-empty-state">Assistance text applies only in augmentation mode.</p>`;
+    }
+    const scaffoldText = assistanceTextOf(out);
+    if (!scaffoldText) {
+      const msg = isUnaidedBaseline(out)
+        ? "Unaided baseline — no assistance text"
+        : "No assistance text saved for this model in this run.";
+      return `<p class="qual-empty-state">${esc(msg)}</p>`;
+    }
+    return renderCompareRichText(clipCompareRaw(scaffoldText), { kind: "scaffold" });
+  }
+  const deliverable = out.output || "No deliverable saved.";
+  return renderCompareRichText(clipCompareRaw(deliverable), { kind: "deliverable" });
+}
+
+function teaserRunCell(pair) {
+  const runId = state.compare.runId || state.runId;
+  const bundle = activeData(runId);
+  return bundle?.runs?.[`${pair.task}/${pair.mode}`] || null;
+}
+
+function applyCompareTeaserPreset(pair = compareTeaserPairs[state.compareTeaserPair]) {
+  if (!pair) return;
+  state.compare.task = pair.task;
+  // Teaser presets share a regime; map into per-side modeA / modeB.
+  const modeA = pair.modeA || pair.mode || "augmentation";
+  const modeB = pair.modeB || pair.mode || modeA;
+  state.compare.modeA = modeA;
+  state.compare.modeB = modeB;
+  state.compare.modelA = pair.modelA;
+  state.compare.modelB = pair.modelB;
+  state.compare.paneA = pair.paneA;
+  state.compare.paneB = pair.paneB;
+  state.compare.rubricView = "pair";
+  state.compare.rubricRunScope = "this_run";
+  state.compare.rubricJudge = "average";
+  if (!state.compare.runId) state.compare.runId = state.runId;
+}
+
+function renderTeaserCompactSpine(task, dims, mapA, mapB, labelA, labelB) {
+  if (!dims.length) {
+    return `<p class="chart-note">No rubric scores found for this selection.</p>`;
+  }
+  const max = 10;
+  const rows = dims.map(dim => {
+    const left = mapA.get(dim);
+    const right = mapB.get(dim);
+    const aBetter = Number.isFinite(left) && Number.isFinite(right) && left > right + 0.05;
+    const bBetter = Number.isFinite(left) && Number.isFinite(right) && right > left + 0.05;
+    const name = rubricLabels[task]?.[dim] || generalRubricLabels[dim] || dim;
+    return `<div class="compare-teaser-spine-row">
+      <div class="compare-teaser-spine-dim" title="${esc(name)}">${esc(name)}</div>
+      <div class="compare-teaser-spine-cell" title="${esc(labelA)}">
+        <div class="bar-track"><div class="bar-fill a" style="width:${Number.isFinite(left) ? left / max * 100 : 0}%"></div></div>
+        <span class="compare-teaser-spine-val ${aBetter ? "is-better" : ""}">${Number.isFinite(left) ? left.toFixed(1) : "—"}</span>
+      </div>
+      <div class="compare-teaser-spine-cell" title="${esc(labelB)}">
+        <div class="bar-track"><div class="bar-fill b" style="width:${Number.isFinite(right) ? right / max * 100 : 0}%"></div></div>
+        <span class="compare-teaser-spine-val ${bBetter ? "is-better" : ""}">${Number.isFinite(right) ? right.toFixed(1) : "—"}</span>
+      </div>
+    </div>`;
+  }).join("");
+  return `
+    <div class="compare-teaser-spine">
+      <div class="compare-teaser-spine-head">
+        <span>Average rubric scores</span>
+        <span class="compare-teaser-spine-legend">
+          <span><i class="dot a"></i>${esc(labelA)}</span>
+          <span><i class="dot b"></i>${esc(labelB)}</span>
+        </span>
+      </div>
+      ${rows}
+    </div>`;
+}
+
+function renderOverviewCompareTeaser() {
+  const root = document.getElementById("overviewCompareTeaser");
+  if (!root) return;
+  const pair = compareTeaserPairs[state.compareTeaserPair] || compareTeaserPairs[0];
+  root.querySelectorAll("[data-teaser-pair]").forEach(btn => {
+    const idx = Number(btn.dataset.teaserPair);
+    const active = idx === state.compareTeaserPair;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-selected", active ? "true" : "false");
+  });
+
+  const titleA = document.getElementById("teaserTitleA");
+  const titleB = document.getElementById("teaserTitleB");
+  const modeA = document.getElementById("teaserModeA");
+  const modeB = document.getElementById("teaserModeB");
+  const bodyA = document.getElementById("teaserBodyA");
+  const bodyB = document.getElementById("teaserBodyB");
+  const meanA = document.getElementById("teaserMeanA");
+  const meanB = document.getElementById("teaserMeanB");
+  const evidence = document.getElementById("teaserEvidence");
+
+  if (titleA) titleA.textContent = displayModel(pair.modelA, pair.mode);
+  if (titleB) titleB.textContent = displayModel(pair.modelB, pair.mode);
+  if (modeA) modeA.textContent = teaserPaneLabel(pair.paneA, pair.mode);
+  if (modeB) modeB.textContent = teaserPaneLabel(pair.paneB, pair.mode);
+
+  if (!state.qualLoaded) {
+    // Do not auto-fetch the ~27MB qualitative bundle on every Overview visit —
+    // that OOMs Safari on iPhone ("A problem repeatedly occurred…").
+    const lowPower = isLowPowerClient();
+    if (bodyA) {
+      bodyA.innerHTML = lowPower
+        ? `<p class="qual-empty-state">Preview available in Compare — tap below to open the full A/B view.</p>`
+        : `<p class="qual-empty-state">Evidence loads when this section is on screen…</p>`;
+    }
+    if (bodyB) {
+      bodyB.innerHTML = lowPower
+        ? `<p class="qual-empty-state">Open Compare to browse assistance text, rubrics, and rationales.</p>`
+        : `<p class="qual-empty-state">Evidence loads when this section is on screen…</p>`;
+    }
+    if (meanA) meanA.innerHTML = "";
+    if (meanB) meanB.innerHTML = "";
+    if (evidence) {
+      evidence.innerHTML = lowPower
+        ? `<p class="chart-note">On phones we skip the large preview download so the page stays stable. Use <b>Open Compare</b> for the full experience.</p>`
+        : `<p class="chart-note">Loading rubric spines and judge rationales…</p>`;
+    }
+    if (!lowPower) scheduleOverviewQualLoad();
+    return;
+  }
+
+  const cell = teaserRunCell(pair);
+  const outputs = cell?.outputs || [];
+  const judgments = cell?.judgments || [];
+  const outA = outputs.find(o => o.model_label === pair.modelA);
+  const outB = outputs.find(o => o.model_label === pair.modelB);
+
+  if (bodyA) bodyA.innerHTML = teaserExcerptHtml(outA, pair.paneA, pair.mode);
+  if (bodyB) bodyB.innerHTML = teaserExcerptHtml(outB, pair.paneB, pair.mode);
+
+  const rowsA = outA ? rubricMeansForOutput(outA, judgments, pair.task) : [];
+  const rowsB = outB ? rubricMeansForOutput(outB, judgments, pair.task) : [];
+  const mapA = new Map(rowsA.map(r => [r.dimension, r.mean]));
+  const mapB = new Map(rowsB.map(r => [r.dimension, r.mean]));
+  const dims = [...new Set([
+    ...Object.keys(rubricLabels[pair.task] || {}),
+    ...Object.keys(generalRubricLabels),
+    ...rowsA.map(r => r.dimension),
+    ...rowsB.map(r => r.dimension),
+  ])].filter(dim => mapA.has(dim) || mapB.has(dim));
+
+  const labelA = displayModel(pair.modelA, pair.mode);
+  const labelB = displayModel(pair.modelB, pair.mode);
+  const avgA = meanRubricScore(rowsA);
+  const avgB = meanRubricScore(rowsB);
+  if (meanA) {
+    meanA.innerHTML = Number.isFinite(avgA)
+      ? `<span class="compare-teaser-mean-chip">Mean rubric <b>${avgA.toFixed(1)}</b><small>/ 10</small></span>`
+      : "";
+  }
+  if (meanB) {
+    meanB.innerHTML = Number.isFinite(avgB)
+      ? `<span class="compare-teaser-mean-chip">Mean rubric <b>${avgB.toFixed(1)}</b><small>/ 10</small></span>`
+      : "";
+  }
+
+  if (!evidence) return;
+  if (!outA || !outB) {
+    evidence.innerHTML = `<p class="chart-note">No saved outputs for this preset in the active run.</p>`;
+    return;
+  }
+
+  const spine = renderTeaserCompactSpine(pair.task, dims, mapA, mapB, labelA, labelB);
+  const pairJs = judgments.filter(j => {
+    const left = Number(j.left_idx);
+    const right = Number(j.right_idx);
+    const a = Number(outA.idx);
+    const b = Number(outB.idx);
+    return (left === a && right === b) || (left === b && right === a);
+  });
+  const withRationale = pairJs.find(j => rationaleTextOf(j));
+  let rationaleHtml = `<p class="chart-note">No direct pairwise rationale for this pair in the active run.</p>`;
+  if (withRationale) {
+    const aIsLeft = Number(withRationale.left_idx) === Number(outA.idx);
+    let winner = "tie / unclear";
+    if (withRationale.winner === "option_1") {
+      winner = displayModel(aIsLeft ? pair.modelA : pair.modelB, pair.mode);
+    } else if (withRationale.winner === "option_2") {
+      winner = displayModel(aIsLeft ? pair.modelB : pair.modelA, pair.mode);
+    }
+    rationaleHtml = `<div class="compare-rationale-card compare-teaser-rationale">
+      <div class="compare-rationale-meta"><b>${esc(withRationale.judge_label || judgeDisplay(withRationale.judge_model))}</b> · preferred <b>${esc(winner)}</b></div>
+      <p>${esc(rationaleTextOf(withRationale))}</p>
+    </div>`;
+  }
+
+  evidence.innerHTML = `
+    <div class="compare-teaser-evidence-grid">
+      ${spine}
+      <div class="compare-teaser-rationale-wrap">
+        <div class="compare-teaser-spine-head"><span>Judge rationale</span></div>
+        ${rationaleHtml}
+      </div>
+    </div>`;
+}
+
+function bindOverviewInteractions() {
+  const teaser = document.getElementById("overviewCompareTeaser");
+  if (teaser && !teaser.dataset.bound) {
+    teaser.dataset.bound = "1";
+    teaser.querySelectorAll("[data-teaser-pair]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.compareTeaserPair = Number(btn.dataset.teaserPair) || 0;
+        applyCompareTeaserPreset();
+        renderOverviewCompareTeaser();
+      });
+    });
+  }
+  const openBtn = document.getElementById("overviewOpenCompare");
+  if (openBtn && !openBtn.dataset.bound) {
+    openBtn.dataset.bound = "1";
+    openBtn.addEventListener("click", () => {
+      applyCompareTeaserPreset();
+      goTab("compare");
+    });
+  }
+}
+
+let overviewQualObserver = null;
+function scheduleOverviewQualLoad() {
+  if (state.qualLoaded || state.qualLoading || isLowPowerClient()) return;
+  const root = document.getElementById("overviewCompareTeaser");
+  if (!root) return;
+  if (overviewQualObserver || typeof IntersectionObserver === "undefined") {
+    ensureQualitativeData().then(() => renderOverviewCompareTeaser()).catch(() => {});
+    return;
+  }
+  overviewQualObserver = new IntersectionObserver(entries => {
+    if (!entries.some(e => e.isIntersecting)) return;
+    overviewQualObserver.disconnect();
+    overviewQualObserver = null;
+    ensureQualitativeData().then(() => renderOverviewCompareTeaser()).catch(() => {
+      const evidence = document.getElementById("teaserEvidence");
+      if (evidence) {
+        evidence.innerHTML = `<p class="chart-note">Qualitative bundle failed to load. Open Compare after the page finishes loading.</p>`;
+      }
+    });
+  }, { rootMargin: "200px 0px", threshold: 0.05 });
+  overviewQualObserver.observe(root);
+}
+
+function renderOverviewLanding() {
+  renderHeroStatBand();
+  renderOverviewTakeaways();
+  renderOverviewTasks();
+  renderOverviewPodium();
+  renderRoleScatter();
+  renderOverviewHeatmaps();
+  renderOverviewCompareTeaser();
+  bindOverviewInteractions();
 }
 
 function renderFindingsSnapshot() {
@@ -1348,22 +2195,37 @@ function renderFindingsSnapshot() {
   const augWinningAssistants = augWinners.filter(w => !isBaselineModel(w.model));
   const augWinnerCount = new Set(augWinningAssistants.map(w => w.model)).size;
   const plainTaskWins = augWinners.filter(w => isBaselineModel(w.model)).length;
+  const autoMean = Number.isFinite(topAuto?.mean) ? topAuto.mean.toFixed(2) : "—";
+  const augMean = Number.isFinite(topAugAssistant?.mean) ? topAugAssistant.mean.toFixed(2) : "—";
   const html = `<div class="findings-grid">
-    <div class="finding-summary-card">
+    <article class="finding-summary-card finding-card--auto">
       <span class="summary-kicker">Best average automator</span>
-      <b>${esc(displayModel(topAuto?.model || "", "automation"))}</b>
-      <p>mean rank ${topAuto?.mean.toFixed(2)} across ten runs and seven tasks; automation winners are relatively concentrated.</p>
-    </div>
-    <div class="finding-summary-card">
+      <h4 class="finding-headline">${esc(displayModel(topAuto?.model || "", "automation"))}</h4>
+      <div class="finding-metric" aria-label="Mean rank ${autoMean}">
+        <span class="finding-metric-num">${esc(autoMean)}</span>
+        <span class="finding-metric-label">mean rank<br>across 10 runs · 7 tasks</span>
+      </div>
+      <p>Automation winners are relatively concentrated.</p>
+    </article>
+    <article class="finding-summary-card finding-card--aug">
       <span class="summary-kicker">Best average assistant</span>
-      <b>${esc(displayModel(topAugAssistant?.model || "", "augmentation"))}</b>
-      <p>mean rank ${topAugAssistant?.mean.toFixed(2)} among assistant models. Overall augmentation leader: ${esc(displayModel(topAugOverall?.model || "", "augmentation"))}.</p>
-    </div>
-    <div class="finding-summary-card">
+      <h4 class="finding-headline">${esc(displayModel(topAugAssistant?.model || "", "augmentation"))}</h4>
+      <div class="finding-metric" aria-label="Mean rank ${augMean}">
+        <span class="finding-metric-num">${esc(augMean)}</span>
+        <span class="finding-metric-label">mean rank<br>among assistants</span>
+      </div>
+      <p>Overall augmentation leader: <strong>${esc(displayModel(topAugOverall?.model || "", "augmentation"))}</strong>.</p>
+    </article>
+    <article class="finding-summary-card finding-card--spec">
       <span class="summary-kicker">Task specificity</span>
-      <b>${augWinnerCount} assistant winners</b>
-      <p>win at least one augmentation task; the unaided worker wins ${plainTaskWins} task${plainTaskWins === 1 ? "" : "s"}. Automation has ${autoWinnerCount} distinct winners.</p>
-    </div>
+      <h4 class="finding-headline">${augWinnerCount} assistant winners</h4>
+      <div class="finding-metric finding-metric--split" aria-label="${augWinnerCount} assistant winners, ${plainTaskWins} unaided wins, ${autoWinnerCount} automation winners">
+        <span class="finding-chip"><b>${augWinnerCount}</b><em>aug winners</em></span>
+        <span class="finding-chip"><b>${plainTaskWins}</b><em>unaided wins</em></span>
+        <span class="finding-chip"><b>${autoWinnerCount}</b><em>auto winners</em></span>
+      </div>
+      <p>Win at least one augmentation task; automation has ${autoWinnerCount} distinct winners.</p>
+    </article>
   </div>
   <div class="winner-block">
     <h3>Augmentation winners by task</h3>
@@ -1516,10 +2378,12 @@ function renderValidation() {
 }
 
 function renderProjectStats() {
+  const el = document.getElementById("projectStats");
+  if (!el) return;
   const totals = totalRunStats();
   const models = new Set(activeData().aggregate.map(d => d.model_label)).size;
   const runCount = runList().length;
-  document.getElementById("projectStats").innerHTML = [
+  el.innerHTML = [
     [`${runCount}`, runCount === 1 ? "replicate run" : "replicate runs"],
     [`${state.data.tasks.length}`, "tasks"],
     [`${models}`, "candidate conditions"],
@@ -1536,6 +2400,72 @@ function currentRun() {
   return activeData().runs[runKey()];
 }
 
+function ensureQualPairState() {
+  if (!state.qual) state.qual = { judgeFilter: null, pairModel: null };
+}
+
+function qualJudgmentHasScores(j) {
+  const has = scores => scores && typeof scores === "object"
+    && Object.values(scores).some(v => Number.isFinite(Number(v)));
+  return has(j?.option_1_scores) && has(j?.option_2_scores);
+}
+
+function qualOpponentOf(j, out, byIdx) {
+  if (!j || !out) return null;
+  const otherIdx = Number(j.left_idx) === Number(out.idx) ? j.right_idx : j.left_idx;
+  return byIdx.get(otherIdx) || null;
+}
+
+/** Non-empty pairwise judgments for a focal output after leave-family-out. */
+function qualValidPairJudgments(out) {
+  const run = currentRun();
+  const byIdx = new Map((run?.outputs || []).map(o => [o.idx, o]));
+  if (!out) return { judgments: [], byIdx };
+  const judgments = (run?.judgments || []).filter(j => {
+    if (Number(j.left_idx) !== Number(out.idx) && Number(j.right_idx) !== Number(out.idx)) return false;
+    if (!j.judge_model || !qualJudgmentHasScores(j)) return false;
+    if (isOwnFamily(j.judge_model, out.model_label)) return false;
+    const opp = qualOpponentOf(j, out, byIdx);
+    if (!opp || opp.model_label === out.model_label) return false;
+    if (isOwnFamily(j.judge_model, opp.model_label)) return false;
+    return true;
+  });
+  return { judgments, byIdx };
+}
+
+function qualOpponentOptions(out, judgments, byIdx, judgeFilter = null) {
+  const seen = new Map();
+  judgments.forEach(j => {
+    if (judgeFilter && j.judge_model !== judgeFilter) return;
+    const opp = qualOpponentOf(j, out, byIdx);
+    if (!opp) return;
+    if (!seen.has(opp.model_label)) {
+      seen.set(opp.model_label, displayModel(opp.model_label, state.mode));
+    }
+  });
+  return [...seen.entries()]
+    .map(([model, label]) => ({ model, label }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+function qualJudgeOptionsForOpponent(out, pairModel, judgments, byIdx) {
+  const seen = new Map();
+  if (!pairModel) return [];
+  judgments.forEach(j => {
+    const opp = qualOpponentOf(j, out, byIdx);
+    if (!opp || opp.model_label !== pairModel) return;
+    if (!j.judge_model || seen.has(j.judge_model)) return;
+    if (isOwnFamily(j.judge_model, out.model_label)) return;
+    if (isOwnFamily(j.judge_model, opp.model_label)) return;
+    const scores = judgmentScoresForOutput(j, out);
+    if (!scores || !Object.values(scores).some(v => Number.isFinite(Number(v)))) return;
+    seen.set(j.judge_model, j.judge_label || judgeDisplay(j.judge_model));
+  });
+  return [...seen.entries()]
+    .map(([model, label]) => ({ model, label }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
 function renderQualitative() {
   if (!qualDataReady()) {
     document.getElementById("modelList").innerHTML = "";
@@ -1543,25 +2473,36 @@ function renderQualitative() {
     document.getElementById("roleStrip").innerHTML = "";
     document.getElementById("qualText").innerHTML = `<p class="qual-loading-inline">Fetching outputs, assistance text, and judge rationales (~28 MB). This loads once per session.</p>`;
     document.getElementById("rationales").innerHTML = "";
+    const pairControls = document.getElementById("qualPairControls");
+    if (pairControls) pairControls.innerHTML = "";
     const tabDesc = document.getElementById("qualTabDesc");
     if (tabDesc) tabDesc.textContent = qualTabDescriptions[state.textTab] || "";
     return;
   }
   const run = currentRun();
-  const ranked = rankOfRanks(state.mode, state.judge).filter(d => d.task_slug === state.task);
+  // Model rail uses panel-aggregate ranks; pairwise panel uses state.qual.judgeFilter chips.
+  const ranked = rankOfRanks(state.mode, "aggregate").filter(d => d.task_slug === state.task);
   renderQualQuickPicks(ranked);
   const allowed = new Set(ranked.map(d => d.model_label));
   const outputs = (run?.outputs || []).filter(o => allowed.has(o.model_label));
-  if (!state.selectedModel || !outputs.some(o => o.model_label === state.selectedModel)) state.selectedModel = outputs[0]?.model_label;
+  if (!state.selectedModel || !outputs.some(o => o.model_label === state.selectedModel)) {
+    state.selectedModel = outputs[0]?.model_label;
+    ensureQualPairState();
+    state.qual.pairModel = null;
+    state.qual.judgeFilter = null;
+  }
   document.getElementById("modelList").innerHTML = outputs.map(o => {
     const r = ranked.find(d => d.model_label === o.model_label);
     const role = state.mode === "augmentation"
       ? `assistant model: ${displayModel(o.assistant_model || o.model_label, state.mode)} · worker model: ${displayModel(o.worker_model || "gpt-3.5-turbo", state.mode)}`
       : `worker model: ${displayModel(o.model_label, state.mode)}`;
-    return `<button class="model-button ${o.model_label === state.selectedModel ? "active" : ""}" data-model="${o.model_label}"><span>${displayModel(o.model_label, state.mode)}<small class="model-role">${esc(role)}</small></span><span>rank ${r?.display_rank || "?"}</span></button>`;
+    return `<button class="model-button ${o.model_label === state.selectedModel ? "active" : ""}" data-model="${esc(o.model_label)}"><span>${esc(displayModel(o.model_label, state.mode))}<small class="model-role">${esc(role)}</small></span><span>rank ${r?.display_rank || "?"}</span></button>`;
   }).join("");
-  document.querySelectorAll(".model-button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll("#modelList .model-button").forEach(b => b.addEventListener("click", () => {
     state.selectedModel = b.dataset.model;
+    ensureQualPairState();
+    state.qual.pairModel = null;
+    state.qual.judgeFilter = null;
     renderAll();
   }));
   const out = outputs.find(o => o.model_label === state.selectedModel) || outputs[0];
@@ -1583,9 +2524,12 @@ function renderQualitative() {
     sections = [{ label: "Worker model", sublabel: "Produced deliverable", kind: "output",
       body: out?.output || "No output found for this cell.", empty: !out?.output }];
   } else if (state.textTab === "scaffold") {
-    const hasScaffold = !!out?.scaffold_text;
+    const scaffoldText = assistanceTextOf(out);
+    const emptyMsg = isUnaidedBaseline(out)
+      ? "Unaided baseline — no assistance text"
+      : "This direct or unaided-worker condition does not include assistance text.";
     sections = [{ label: "Assistant model", sublabel: "Assistance text passed to the worker model", kind: "assistant",
-      body: hasScaffold ? out.scaffold_text : "This direct or unaided-worker condition does not include assistance text.", empty: !hasScaffold }];
+      body: scaffoldText || emptyMsg, empty: !scaffoldText }];
   } else if (state.textTab === "scaffoldPrompt") {
     sections = [
       { label: "Prompt for Assistance Text", sublabel: "Prompt used to generate the assistant model's assistance text", kind: "assistant",
@@ -1610,16 +2554,83 @@ function renderQualitative() {
 }
 
 function renderRationales(out) {
+  ensureQualPairState();
+  const controls = document.getElementById("qualPairControls");
+  const el = document.getElementById("rationales");
+  if (!el) return;
   if (!out) {
-    document.getElementById("rationales").innerHTML = "";
+    if (controls) controls.innerHTML = "";
+    el.innerHTML = "";
     return;
   }
-  const run = currentRun();
-  const byIdx = new Map((run?.outputs || []).map(o => [o.idx, o]));
-  const rows = (run?.judgments || [])
-    .filter(j => j.left_idx === out.idx || j.right_idx === out.idx)
-    .filter(j => state.judge === "aggregate" || j.judge_model === state.judge)
-    .slice(0, 24);
+
+  const { judgments, byIdx } = qualValidPairJudgments(out);
+  if (!judgments.length) {
+    if (controls) controls.innerHTML = "";
+    el.innerHTML = `<div class="qual-empty-state">No leave-family-out eligible pairwise judgments with rubric scores for <b>${esc(displayModel(out.model_label, state.mode))}</b> in this run.</div>`;
+    return;
+  }
+
+  const opponents = qualOpponentOptions(out, judgments, byIdx, null);
+  if (!opponents.some(o => o.model === state.qual.pairModel)) {
+    state.qual.pairModel = opponents[0]?.model || null;
+  }
+  const judgeOpts = qualJudgeOptionsForOpponent(out, state.qual.pairModel, judgments, byIdx);
+  if (!judgeOpts.some(j => j.model === state.qual.judgeFilter)) {
+    state.qual.judgeFilter = judgeOpts[0]?.model || null;
+  }
+
+  const activeJudge = state.qual.judgeFilter;
+  const activeOpp = state.qual.pairModel;
+  const focalLabel = displayModel(out.model_label, state.mode);
+  const oppLabel = displayModel(activeOpp, state.mode);
+  const judgeLabel = judgeOpts.find(j => j.model === activeJudge)?.label
+    || judgeDisplay(activeJudge);
+
+  if (controls) {
+    const judgeButtons = judgeOpts.map(j =>
+      `<button type="button" class="compare-judge-chip ${activeJudge === j.model ? "active" : ""}" data-qual-judge="${esc(j.model)}">${esc(j.label)}</button>`
+    ).join("");
+    const oppButtons = opponents.map(o =>
+      `<button type="button" class="compare-judge-chip ${activeOpp === o.model ? "active" : ""}" data-qual-pair="${esc(o.model)}">${esc(o.label)}</button>`
+    ).join("");
+    controls.innerHTML = `
+      <div class="qual-pair-bar" role="tablist" aria-label="Pairwise judge filter">
+        <span class="compare-judge-bar-label">Judge</span>
+        <div class="compare-judge-chips">${judgeButtons || `<span class="qual-pair-empty">No eligible judges</span>`}</div>
+      </div>
+      <div class="qual-pair-bar" role="tablist" aria-label="Pairwise opponent model">
+        <span class="compare-judge-bar-label">vs</span>
+        <div class="compare-judge-chips">${oppButtons || `<span class="qual-pair-empty">No opponents</span>`}</div>
+      </div>
+      <p class="qual-pair-scope">${esc(judgeLabel)} · ${esc(focalLabel)} vs ${esc(oppLabel)} · leave-family-out only</p>`;
+    controls.querySelectorAll("[data-qual-judge]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ensureQualPairState();
+        state.qual.judgeFilter = btn.dataset.qualJudge;
+        renderRationales(out);
+      });
+    });
+    controls.querySelectorAll("[data-qual-pair]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        ensureQualPairState();
+        state.qual.pairModel = btn.dataset.qualPair;
+        renderRationales(out);
+      });
+    });
+  }
+
+  const rows = judgments.filter(j => {
+    if (j.judge_model !== activeJudge) return false;
+    const opp = qualOpponentOf(j, out, byIdx);
+    return opp && opp.model_label === activeOpp;
+  }).slice(0, 24);
+
+  if (!rows.length) {
+    el.innerHTML = `<div class="qual-empty-state">No scored judgments for this judge × opponent pair.</div>`;
+    return;
+  }
+
   const dims = [
     ...Object.keys(rubricLabels[state.task] || {}),
     ...Object.keys(generalRubricLabels),
@@ -1631,14 +2642,16 @@ function renderRationales(out) {
       return `<tr><td><span class="rubric-label" title="${esc(rubricTip(dim))}">${esc(rubricName(dim))}</span></td><td><div class="mini-track"><div class="mini-fill" style="width:${score * 10}%;background:${scoreColor(score)}"></div></div></td><td>${score.toFixed(1)}</td></tr>`;
     })
     .join("")}</table></div>`;
-  document.getElementById("rationales").innerHTML = rows.map(j => {
+
+  el.innerHTML = rows.map(j => {
     const left = byIdx.get(j.left_idx);
     const right = byIdx.get(j.right_idx);
     const selected = j.winner === "option_1" ? left : right;
     const leftWinner = selected?.idx === left?.idx;
     const rightWinner = selected?.idx === right?.idx;
+    const rationale = rationaleTextOf(j);
     return `<div class="rationale">
-      <div class="meta">${j.judge_label} · ${displayModel(left?.model_label, state.mode)} vs ${displayModel(right?.model_label, state.mode)}</div>
+      <div class="meta">${esc(j.judge_label || judgeLabel)} · ${esc(displayModel(left?.model_label, state.mode))} vs ${esc(displayModel(right?.model_label, state.mode))}</div>
       <div class="contestants">
         <details class="contestant-detail ${leftWinner ? "winner" : ""}" ${leftWinner ? "open" : ""}>
           <summary><span>Option 1: ${esc(displayModel(left?.model_label, state.mode))}</span><span class="score-chip">avg ${Number(j.option_1_average).toFixed(1)}</span></summary>
@@ -1649,7 +2662,7 @@ function renderRationales(out) {
           ${scoreTable(j.option_2_scores)}
         </details>
       </div>
-      <p>${esc(j.short_rationale)}</p>
+      <p>${esc(rationale || "Rationale missing for this judgment.")}</p>
     </div>`;
   }).join("");
 }
@@ -1681,10 +2694,6 @@ function populateControls() {
   document.getElementById("taskSelect").innerHTML = taskOrder.map(t => `<option value="${t}">${cleanTaskTitle(t)}</option>`).join("");
   document.getElementById("taskSelect").value = state.task;
   document.getElementById("modeSelect").value = state.mode;
-  const judges = ["aggregate", ...new Set((activeData().by_judge || []).map(d => d.judge_model))];
-  document.getElementById("judgeSelect").innerHTML = judges.map(j => `<option value="${j}">${judgeLabels[j] || j}</option>`).join("");
-  if (!judges.includes(state.judge)) state.judge = "aggregate";
-  document.getElementById("judgeSelect").value = state.judge;
 }
 
 const methodologyDetails = {
@@ -1706,22 +2715,22 @@ const methodologyDetails = {
   automation: {
     title: "Automation regime: the model solves alone",
     body: "Each focal model receives the task prompt directly and produces the deliverable end-to-end. This measures innate capability: no assistance text, no intermediary. These outputs then compete against each other in the automation tournament.",
-    action: { label: "View automation rankings", run: () => { setMode("automation"); goTab("rankings"); renderAll(); } },
+    action: { label: "View automation task-usage scoreboard", run: () => { setMode("automation"); goTab("rankings"); renderAll(); } },
   },
   augmentation: {
     title: "Augmentation regime: the model guides a fixed worker",
     body: "The focal model acts as an assistant by providing process-focused assistance text to the fixed GPT-3.5-Turbo worker model alongside the client task. The worker model's deliverable is what gets judged, so a model succeeds in this regime by helping its worker perform better — mirroring how AI assistance can augment a human professional.",
-    action: { label: "View augmentation rankings", run: () => { setMode("augmentation"); goTab("rankings"); renderAll(); } },
+    action: { label: "View augmentation task-usage scoreboard", run: () => { setMode("augmentation"); goTab("rankings"); renderAll(); } },
   },
   evaluator: {
     title: "Evaluator panel: blind pairwise judging",
     body: "A panel of LLM judges (GPT-4.1, Claude-Opus-4.8, DeepSeek-V3.1, and Gemini-3.1-Pro) compares outputs two at a time, blind to which model produced them and with option order randomized. Judges never score outputs from their own model family (leave-one-family-out). Each judgment returns a pairwise choice, a short rationale, and per-dimension rubric scores against the task-specific rubric.",
-    action: { label: "Inspect judge agreement", run: () => goTab("judges") },
+    action: { label: "Browse pairwise rationales", run: () => goTab("qualitative") },
   },
   results: {
     title: "Results aggregation",
     body: "Pairwise wins become win rates per model, task, and regime. Win rates rank models within each task, and per-task ranks roll up into the rank heat maps and role-swap scatter — so every model can be compared as a direct solver versus as an augmenting assistant.",
-    action: { label: "View 10-run summary", run: () => goTab("replicates") },
+    action: { label: "View 10-Run Result", run: () => goTab("replicates") },
   },
 };
 
@@ -1737,6 +2746,8 @@ function syncTextTabs() {
 }
 
 function goTab(tab) {
+  // Judges / Validation are internal diagnostics — keep out of the public nav.
+  if (tab === "judges" || tab === "validation") tab = "project";
   state.tab = tab;
   document.querySelectorAll(".tab").forEach(x => {
     const active = x.dataset.tab === tab;
@@ -1757,6 +2768,12 @@ function updateControlBandVisibility() {
   const allowed = new Set(controlsByTab[state.tab] || []);
   const showBand = allowed.size > 0;
   band.classList.toggle("hidden", !showBand);
+  band.dataset.tab = state.tab || "";
+  band.classList.toggle("control-band--qualitative", state.tab === "qualitative");
+  band.classList.toggle(
+    "control-band--editorial",
+    state.tab === "rankings" || state.tab === "overview"
+  );
   band.querySelectorAll("[data-control]").forEach(el => {
     const key = el.dataset.control;
     const visible = allowed.has(key);
@@ -1817,9 +2834,15 @@ function closeGlossaryModal() {
 }
 
 function bindChrome() {
-  document.querySelectorAll("[data-gotab]").forEach(btn => {
-    btn.addEventListener("click", () => goTab(btn.dataset.gotab));
-  });
+  if (!document.body.dataset.gotabBound) {
+    document.body.dataset.gotabBound = "1";
+    document.body.addEventListener("click", e => {
+      const btn = e.target.closest("[data-gotab]");
+      if (!btn) return;
+      e.preventDefault();
+      goTab(btn.dataset.gotab);
+    });
+  }
   document.querySelectorAll("[data-glossary-open]").forEach(btn => {
     btn.addEventListener("click", openGlossaryModal);
   });
@@ -1876,24 +2899,1147 @@ function bind() {
   bindChrome();
   bindLayoutControls();
   bindMethodology();
+  bindCompareControls();
   document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => goTab(b.dataset.tab)));
   document.getElementById("runSelect").addEventListener("change", e => {
     state.runId = e.target.value;
     state.selectedModel = null;
     state.rubricFocus = null;
+    ensureQualPairState();
+    state.qual.pairModel = null;
+    state.qual.judgeFilter = null;
     syncActiveRunMirror();
     renderAll();
     if (needsQualitativeData()) ensureQualitativeData();
   });
   document.getElementById("modelSet").addEventListener("change", e => { state.modelSet = e.target.value; renderAll(); });
-  document.getElementById("taskSelect").addEventListener("change", e => { state.task = e.target.value; state.selectedModel = null; state.rubricFocus = null; renderAll(); });
-  document.getElementById("modeSelect").addEventListener("change", e => { state.mode = e.target.value; state.selectedModel = null; state.rubricFocus = null; renderAll(); });
-  document.getElementById("judgeSelect").addEventListener("change", e => { state.judge = e.target.value; state.rubricFocus = null; renderAll(); });
+  document.getElementById("taskSelect").addEventListener("change", e => {
+    state.task = e.target.value;
+    state.selectedModel = null;
+    state.rubricFocus = null;
+    ensureQualPairState();
+    state.qual.pairModel = null;
+    state.qual.judgeFilter = null;
+    renderAll();
+  });
+  document.getElementById("modeSelect").addEventListener("change", e => {
+    state.mode = e.target.value;
+    state.selectedModel = null;
+    state.rubricFocus = null;
+    ensureQualPairState();
+    state.qual.pairModel = null;
+    state.qual.judgeFilter = null;
+    renderAll();
+  });
   document.querySelectorAll("[data-texttab]").forEach(b => b.addEventListener("click", () => {
     state.textTab = b.dataset.texttab;
     document.querySelectorAll("[data-texttab]").forEach(x => x.classList.toggle("active", x === b));
     renderQualitative();
   }));
+}
+
+function compareRunBundle() {
+  const runId = state.compare.runId || state.runId;
+  return activeData(runId);
+}
+
+function compareModeForSide(side) {
+  const mode = side === "a" ? state.compare.modeA : state.compare.modeB;
+  return mode === "automation" ? "automation" : "augmentation";
+}
+
+function compareSideKey(side) {
+  return `${state.compare.task}/${compareModeForSide(side)}`;
+}
+
+/** Outputs / judgments for one Compare side (task × that side's usage mode × run). */
+function compareSideCell(side, runId = null) {
+  const bundle = runId ? activeData(runId) : compareRunBundle();
+  const key = compareSideKey(side);
+  const cell = bundle?.runs?.[key];
+  return {
+    key,
+    mode: compareModeForSide(side),
+    outputs: cell?.outputs || [],
+    judgments: cell?.judgments || [],
+  };
+}
+
+function compareOutputs(side = "a") {
+  return compareSideCell(side).outputs;
+}
+
+function compareJudgments(side = "a") {
+  return compareSideCell(side).judgments;
+}
+
+function compareModelForSide(side) {
+  return side === "a" ? state.compare.modelA : state.compare.modelB;
+}
+
+function compareOutputForSide(side, runId = null) {
+  const model = compareModelForSide(side);
+  if (!model) return null;
+  return compareSideCell(side, runId).outputs.find(o => o.model_label === model) || null;
+}
+
+function compareModesDiffer() {
+  return compareModeForSide("a") !== compareModeForSide("b");
+}
+
+/** Display label; appends usage mode when A/B regimes differ. */
+function compareSideLabel(side) {
+  const model = compareModelForSide(side);
+  const mode = compareModeForSide(side);
+  const name = displayModel(model, mode);
+  if (!name) return side === "a" ? "Model A" : "Model B";
+  if (compareModesDiffer()) return `${name} · ${modeLabels[mode]}`;
+  return name;
+}
+
+/**
+ * Mean rubric scores for model × task × mode across the 10-run panel.
+ * Per run: rubricMeansForOutput (respects Average / per-judge + LOO), then equal-weight mean of those run means.
+ */
+function rubricMeansAcrossRuns(model, task, mode, opts = {}) {
+  const byDim = new Map();
+  let nRuns = 0;
+  runList().forEach(r => {
+    const cell = activeData(r.id)?.runs?.[`${task}/${mode}`];
+    if (!cell) return;
+    const out = (cell.outputs || []).find(o => o.model_label === model);
+    if (!out) return;
+    const rows = rubricMeansForOutput(out, cell.judgments || [], task, opts);
+    if (!rows.length) return;
+    nRuns += 1;
+    rows.forEach(row => {
+      const arr = byDim.get(row.dimension) || [];
+      arr.push(row.mean);
+      byDim.set(row.dimension, arr);
+    });
+  });
+  return {
+    rows: [...byDim.entries()].map(([dimension, vals]) => ({
+      dimension,
+      mean: avg(vals),
+      n: vals.length,
+    })),
+    nRuns,
+  };
+}
+
+function taskAverageRubricAcrossRuns(task, mode, opts = {}) {
+  const byDim = new Map();
+  let nRuns = 0;
+  runList().forEach(r => {
+    const cell = activeData(r.id)?.runs?.[`${task}/${mode}`];
+    if (!cell?.outputs?.length) return;
+    const rows = taskAverageRubric(cell.outputs, cell.judgments || [], task, opts);
+    if (!rows.length) return;
+    nRuns += 1;
+    rows.forEach(row => {
+      const arr = byDim.get(row.dimension) || [];
+      arr.push(row.mean);
+      byDim.set(row.dimension, arr);
+    });
+  });
+  return {
+    rows: [...byDim.entries()].map(([dimension, vals]) => ({
+      dimension,
+      mean: avg(vals),
+      n: vals.length,
+    })),
+    nRuns,
+  };
+}
+
+/** Assistance text lives in scaffold_text (Qualitative / qualitative JSON). */
+function assistanceTextOf(out) {
+  const text = out?.scaffold_text || out?.scaffold || out?.assistance_text || "";
+  return typeof text === "string" ? text.trim() : "";
+}
+
+/** Judge write-ups use short_rationale in the qualitative bundle. */
+function rationaleTextOf(j) {
+  const text = j?.short_rationale || j?.rationale || j?.reason || j?.explanation || "";
+  return typeof text === "string" ? text.trim() : "";
+}
+
+function isUnaidedBaseline(out) {
+  if (!out) return false;
+  const label = String(out.model_label || out.condition || "").toLowerCase();
+  return label === "plain" || label === "gpt-3.5-turbo" || out.condition === "plain";
+}
+
+function judgmentScoresForOutput(judgment, output) {
+  if (!judgment || !output) return null;
+  if (Number(judgment.left_idx) === Number(output.idx)) return judgment.option_1_scores || null;
+  if (Number(judgment.right_idx) === Number(output.idx)) return judgment.option_2_scores || null;
+  return null;
+}
+
+/** Judges that actually scored this output after leave-family-out. */
+function judgesWithRubricScoresForOutput(output, judgments) {
+  const seen = new Map();
+  if (!output) return seen;
+  judgments.forEach(j => {
+    const key = j.judge_model;
+    if (!key || seen.has(key)) return;
+    if (isOwnFamily(key, output.model_label)) return;
+    const scores = judgmentScoresForOutput(j, output);
+    if (!scores || typeof scores !== "object") return;
+    const hasNumeric = Object.values(scores).some(v => Number.isFinite(Number(v)));
+    if (!hasNumeric) return;
+    seen.set(key, j.judge_label || judgeDisplay(key));
+  });
+  return seen;
+}
+
+function rubricMeansForOutput(output, judgments, task, opts = {}) {
+  const dims = [
+    ...Object.keys(rubricLabels[task] || {}),
+    ...Object.keys(generalRubricLabels),
+  ];
+  const judgeFilter = opts.judgeModel || null;
+  const grouped = new Map();
+  judgments.forEach(j => {
+    if (judgeFilter && j.judge_model !== judgeFilter) return;
+    // Leave-family-out: never treat a same-family judge as contributing scores.
+    if (!judgeFilter && isOwnFamily(j.judge_model, output.model_label)) return;
+    if (judgeFilter && isOwnFamily(judgeFilter, output.model_label)) return;
+    const scores = judgmentScoresForOutput(j, output);
+    if (!scores) return;
+    dims.forEach(dim => {
+      if (scores[dim] === undefined || scores[dim] === null) return;
+      const arr = grouped.get(dim) || [];
+      arr.push(Number(scores[dim]));
+      grouped.set(dim, arr);
+    });
+  });
+  return dims
+    .filter(d => grouped.has(d))
+    .map(d => ({ dimension: d, mean: avg(grouped.get(d)), n: grouped.get(d).length }));
+}
+
+function taskAverageRubric(outputs, judgments, task, opts = {}) {
+  const byDim = new Map();
+  outputs.forEach(out => {
+    rubricMeansForOutput(out, judgments, task, opts).forEach(row => {
+      const arr = byDim.get(row.dimension) || [];
+      arr.push(row.mean);
+      byDim.set(row.dimension, arr);
+    });
+  });
+  return [...byDim.entries()].map(([dimension, vals]) => ({ dimension, mean: avg(vals) }));
+}
+
+/** Judge chips for Compare: only judges with real scores for both A and B (LOO excluded). */
+function compareRubricJudgeOptions(judgmentsA, outA, judgmentsB, outB) {
+  const forA = judgesWithRubricScoresForOutput(outA, judgmentsA || []);
+  const forB = judgesWithRubricScoresForOutput(outB, judgmentsB || []);
+  // Intersection: a selected judge must be able to populate both sides of the spine/radar.
+  const seen = new Map();
+  forA.forEach((label, model) => {
+    if (!forB.has(model)) return;
+    if (outA && isOwnFamily(model, outA.model_label)) return;
+    if (outB && isOwnFamily(model, outB.model_label)) return;
+    seen.set(model, label);
+  });
+  // If only one side has outputs yet, fall back to that side's eligible judges.
+  if (!seen.size && (forA.size || forB.size)) {
+    const src = forA.size ? forA : forB;
+    src.forEach((label, model) => seen.set(model, label));
+  }
+  return [...seen.entries()]
+    .map(([model, label]) => ({ model, label }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+function populateCompareSideModels(side) {
+  const aEl = document.getElementById("compareModelA");
+  const bEl = document.getElementById("compareModelB");
+  const el = side === "a" ? aEl : bEl;
+  if (!el) return;
+  const mode = compareModeForSide(side);
+  const models = [...new Set(compareOutputs(side).map(o => o.model_label))];
+  // Prefer assisted / focal models over the unaided plain baseline so Compare
+  // opens on cells that actually have assistance text.
+  const preferred = models.filter(m => m !== "plain" && m !== "GPT-3.5-Turbo");
+  const pickDefault = (exclude = null) =>
+    preferred.find(m => m !== exclude) || models.find(m => m !== exclude) || models[0] || null;
+  const key = side === "a" ? "modelA" : "modelB";
+  const otherKey = side === "a" ? "modelB" : "modelA";
+  const otherModel = state.compare[otherKey];
+  // Keep selection when still available after a mode change.
+  if (!models.includes(state.compare[key])) {
+    // Same model across regimes is allowed; only force a different pick when modes match.
+    const exclude = (!compareModesDiffer() && otherModel) ? otherModel : null;
+    state.compare[key] = pickDefault(exclude);
+  }
+  el.innerHTML = models.map(m => `<option value="${m}">${displayModel(m, mode)}</option>`).join("");
+  if (state.compare[key]) el.value = state.compare[key];
+}
+
+function populateCompareControls() {
+  const taskEl = document.getElementById("compareTask");
+  const runEl = document.getElementById("compareRun");
+  const modeAEl = document.getElementById("compareModeA");
+  const modeBEl = document.getElementById("compareModeB");
+  const aEl = document.getElementById("compareModelA");
+  const bEl = document.getElementById("compareModelB");
+  const viewEl = document.getElementById("compareRubricView");
+  if (!taskEl || !runEl || !aEl || !bEl) return;
+
+  // Migrate legacy shared `mode` if present in older session state.
+  if (!state.compare.modeA && state.compare.mode) state.compare.modeA = state.compare.mode;
+  if (!state.compare.modeB && state.compare.mode) state.compare.modeB = state.compare.mode;
+  if (!state.compare.modeA) state.compare.modeA = "augmentation";
+  if (!state.compare.modeB) state.compare.modeB = state.compare.modeA;
+  if (!state.compare.runId) state.compare.runId = state.runId;
+  if (!taskOrder.includes(state.compare.task)) state.compare.task = state.task;
+  if (!state.compare.rubricJudge) state.compare.rubricJudge = "average";
+  if (!state.compare.rubricRunScope) state.compare.rubricRunScope = "this_run";
+
+  taskEl.innerHTML = taskOrder.map(t => `<option value="${t}">${cleanTaskTitle(t)}</option>`).join("");
+  taskEl.value = state.compare.task;
+  runEl.innerHTML = runList().map(r => `<option value="${r.id}">${r.label}</option>`).join("");
+  runEl.value = state.compare.runId;
+  if (modeAEl) modeAEl.value = compareModeForSide("a");
+  if (modeBEl) modeBEl.value = compareModeForSide("b");
+  if (viewEl) viewEl.value = state.compare.rubricView;
+
+  populateCompareSideModels("a");
+  populateCompareSideModels("b");
+
+  // Same model + same mode is not a useful compare; nudge B when both match.
+  if (
+    !compareModesDiffer()
+    && state.compare.modelA
+    && state.compare.modelB === state.compare.modelA
+  ) {
+    const modelsB = [...new Set(compareOutputs("b").map(o => o.model_label))];
+    const preferred = modelsB.filter(m => m !== "plain" && m !== "GPT-3.5-Turbo");
+    const alt = preferred.find(m => m !== state.compare.modelA)
+      || modelsB.find(m => m !== state.compare.modelA)
+      || null;
+    if (alt) {
+      state.compare.modelB = alt;
+      bEl.value = alt;
+    }
+  }
+}
+
+function comparePairJudgments(outA, outB) {
+  if (!outA || !outB) return [];
+  // Pairwise judgments live inside one task/mode cell — not across regimes.
+  if (compareModesDiffer()) return [];
+  return compareJudgments("a").filter(j => {
+    const left = Number(j.left_idx);
+    const right = Number(j.right_idx);
+    const a = Number(outA.idx);
+    const b = Number(outB.idx);
+    return (left === a && right === b) || (left === b && right === a);
+  });
+}
+
+function compareHeadToHeadStats(outA, outB) {
+  const pair = comparePairJudgments(outA, outB);
+  let winsA = 0;
+  let winsB = 0;
+  let ties = 0;
+  pair.forEach(j => {
+    const aIsLeft = Number(j.left_idx) === Number(outA.idx);
+    if (j.winner === "option_1") {
+      if (aIsLeft) winsA += 1;
+      else winsB += 1;
+    } else if (j.winner === "option_2") {
+      if (aIsLeft) winsB += 1;
+      else winsA += 1;
+    } else {
+      ties += 1;
+    }
+  });
+  return { pair, winsA, winsB, ties, n: pair.length };
+}
+
+function meanRubricScore(rows) {
+  if (!rows?.length) return null;
+  return avg(rows.map(r => r.mean).filter(Number.isFinite));
+}
+
+function renderCompareScoreSummary(side, rows, h2h, vsAvg, opts = {}) {
+  const el = document.getElementById(side === "a" ? "compareScoreA" : "compareScoreB");
+  if (!el) return;
+  const allRuns = !!opts.allRuns;
+  const mean = meanRubricScore(rows);
+  const wins = side === "a" ? h2h.winsA : h2h.winsB;
+  const oppWins = side === "a" ? h2h.winsB : h2h.winsA;
+  const leadMean = Number.isFinite(mean) && (
+    side === "a"
+      ? mean >= (meanRubricScore(h2h.rowsB) ?? -Infinity)
+      : mean >= (meanRubricScore(h2h.rowsA) ?? -Infinity)
+  );
+  const leadH2H = h2h.n > 0 && wins > oppWins;
+
+  const chips = [];
+  chips.push(`<div class="compare-score-chip ${leadMean && !vsAvg ? "is-lead" : ""}">
+    <span class="label">${allRuns ? "Mean rubric · 10-run" : "Mean rubric"}</span>
+    <span class="value">${Number.isFinite(mean) ? mean.toFixed(1) : "—"}</span>
+    <span class="sub">/ 10 across dims</span>
+  </div>`);
+  if (vsAvg) {
+    chips.push(`<div class="compare-score-chip">
+      <span class="label">View</span>
+      <span class="value" style="font-size:13px">vs avg</span>
+      <span class="sub">task baseline</span>
+    </div>`);
+  } else if (!allRuns && !compareModesDiffer()) {
+    chips.push(`<div class="compare-score-chip ${leadH2H ? "is-lead" : ""}">
+      <span class="label">Head-to-head</span>
+      <span class="value">${h2h.n ? `${wins}–${oppWins}` : "—"}</span>
+      <span class="sub">${h2h.n ? `${h2h.n} judge${h2h.n === 1 ? "" : "s"}` : "no direct pair"}</span>
+    </div>`);
+  } else if (allRuns) {
+    chips.push(`<div class="compare-score-chip">
+      <span class="label">Scope</span>
+      <span class="value" style="font-size:13px">10-run</span>
+      <span class="sub">panel average</span>
+    </div>`);
+  } else {
+    chips.push(`<div class="compare-score-chip">
+      <span class="label">Head-to-head</span>
+      <span class="value">—</span>
+      <span class="sub">cross-regime</span>
+    </div>`);
+  }
+  el.innerHTML = chips.join("");
+}
+
+/** Light structured formatting for Compare panes (escape first, then mark up). */
+function formatCompareInline(escaped) {
+  return escaped
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+}
+
+function splitInlineBulletText(text) {
+  const raw = String(text || "").trim();
+  if (!raw) return null;
+  // Split paragraphs that use mid-dot / bullet separators into list items.
+  const parts = raw.split(/\s*[•·∙]\s+/).map(s => s.trim()).filter(Boolean);
+  if (parts.length < 2) return null;
+  return parts;
+}
+
+function parseCompareTokens(raw) {
+  const text = String(raw || "").replace(/\r\n/g, "\n").trim();
+  if (!text) return [];
+  const tokens = [];
+  const fenceParts = text.split(/(```[\s\S]*?```)/g);
+  fenceParts.forEach(part => {
+    if (!part) return;
+    if (part.startsWith("```") && part.endsWith("```")) {
+      const inner = part.slice(3, -3).replace(/^\w*\n/, "");
+      tokens.push({ type: "code", text: inner.trimEnd() });
+      return;
+    }
+    const lines = part.split("\n");
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      if (!line.trim()) { i += 1; continue; }
+
+      const heading = line.match(/^(#{1,3})\s+(.+)$/);
+      if (heading) {
+        tokens.push({ type: "heading", text: heading[2].trim(), level: heading[1].length });
+        i += 1;
+        continue;
+      }
+
+      const boldTitle = line.match(/^\*\*([^*]+)\*\*\s*$/);
+      if (boldTitle) {
+        tokens.push({ type: "heading", text: boldTitle[1].trim(), level: 1 });
+        i += 1;
+        continue;
+      }
+
+      const numbered = line.match(/^(\d+)[.)]\s+(.+)$/);
+      if (numbered) {
+        tokens.push({ type: "section", text: numbered[2].trim(), n: Number(numbered[1]) });
+        i += 1;
+        continue;
+      }
+
+      if (/^[-*•·∙]\s+/.test(line)) {
+        const items = [];
+        while (i < lines.length && /^[-*•·∙]\s+/.test(lines[i])) {
+          const itemText = lines[i].replace(/^[-*•·∙]\s+/, "").trim();
+          const inline = splitInlineBulletText(itemText);
+          if (inline && inline.length > 1) items.push(...inline);
+          else items.push(itemText);
+          i += 1;
+        }
+        tokens.push({ type: "bullets", items });
+        continue;
+      }
+
+      const paraLines = [];
+      while (i < lines.length && lines[i].trim()
+        && !/^\d+[.)]\s+/.test(lines[i])
+        && !/^[-*•·∙]\s+/.test(lines[i])
+        && !/^#{1,3}\s+/.test(lines[i])
+        && !/^\*\*[^*]+\*\*\s*$/.test(lines[i])
+        && !(lines[i].startsWith("```"))) {
+        paraLines.push(lines[i].trim());
+        i += 1;
+      }
+      if (paraLines.length) {
+        const joined = paraLines.join(" ");
+        const inline = splitInlineBulletText(joined);
+        if (inline) tokens.push({ type: "bullets", items: inline });
+        else tokens.push({ type: "para", text: joined });
+      }
+    }
+  });
+  return tokens;
+}
+
+function renderCompareBodyHtml(tokens) {
+  if (!tokens.length) return "";
+  const out = [];
+  let i = 0;
+  let usedTitle = false;
+
+  // Leading title: first heading before any section.
+  if (tokens[0]?.type === "heading") {
+    out.push(`<h3 class="compare-doc-title">${formatCompareInline(esc(tokens[0].text))}</h3>`);
+    usedTitle = true;
+    i = 1;
+  }
+
+  const flushLoose = (start, end) => {
+    const chunk = [];
+    for (let k = start; k < end; k += 1) {
+      const t = tokens[k];
+      if (t.type === "heading") {
+        chunk.push(`<h4 class="compare-md-h">${formatCompareInline(esc(t.text))}</h4>`);
+      } else if (t.type === "para") {
+        chunk.push(`<p class="compare-md-p">${formatCompareInline(esc(t.text))}</p>`);
+      } else if (t.type === "bullets") {
+        chunk.push(`<ul class="compare-bullets">${t.items.map(it => `<li>${formatCompareInline(esc(it))}</li>`).join("")}</ul>`);
+      } else if (t.type === "code") {
+        chunk.push(`<pre class="compare-code"><code>${esc(t.text)}</code></pre>`);
+      } else if (t.type === "section") {
+        // Nested numbered line outside a card — treat as a mini heading + continue
+        chunk.push(`<p class="compare-md-p"><strong>${formatCompareInline(esc(t.text))}</strong></p>`);
+      }
+    }
+    return chunk.join("");
+  };
+
+  /** Body range for a section token at idx (exclusive end = next section or EOF). */
+  const sectionSpan = (idx) => {
+    let end = idx + 1;
+    while (end < tokens.length && tokens[end].type !== "section") end += 1;
+    return end;
+  };
+
+  while (i < tokens.length) {
+    const t = tokens[i];
+    if (t.type === "section") {
+      const bodyEnd = sectionSpan(i);
+      const bodyHtml = flushLoose(i + 1, bodyEnd);
+
+      // Bare numbered lines (title only, no body) → compact ordered list, not section cards.
+      if (!bodyHtml) {
+        const items = [];
+        while (i < tokens.length && tokens[i].type === "section") {
+          const end = sectionSpan(i);
+          const body = flushLoose(i + 1, end);
+          if (body) break;
+          items.push(tokens[i]);
+          i = end;
+        }
+        const start = Number.isFinite(items[0]?.n) ? items[0].n : 1;
+        out.push(`<ol class="compare-steps" start="${start}">${items.map(it =>
+          `<li>${formatCompareInline(esc(it.text))}</li>`
+        ).join("")}</ol>`);
+        continue;
+      }
+
+      // Numbered step with real body content → section card (no empty-body filler).
+      const num = Number.isFinite(t.n) ? t.n : 1;
+      const title = t.text;
+      i = bodyEnd;
+      out.push(`<section class="compare-section">
+        <div class="compare-section-head">
+          <span class="compare-section-num" aria-hidden="true">${num}</span>
+          <h4 class="compare-section-title">${formatCompareInline(esc(title))}</h4>
+        </div>
+        <div class="compare-section-body">${bodyHtml}</div>
+      </section>`);
+      continue;
+    }
+
+    // Loose content before the first section (or between non-section docs).
+    const looseStart = i;
+    while (i < tokens.length && tokens[i].type !== "section") i += 1;
+    const loose = flushLoose(looseStart, i);
+    if (loose) {
+      out.push(loose);
+    }
+  }
+
+  if (!out.length && usedTitle) return out.join("");
+  return out.join("") || `<p class="compare-md-p">${formatCompareInline(esc(tokens.map(t => t.text || (t.items || []).join(" ")).join(" ")))}</p>`;
+}
+
+function formatCompareBlocks(raw) {
+  return renderCompareBodyHtml(parseCompareTokens(raw));
+}
+
+function renderCompareRichText(raw, { kind = "deliverable" } = {}) {
+  const body = formatCompareBlocks(raw);
+  const label = kind === "scaffold" ? "Assistance text" : "Deliverable";
+  const kindClass = kind === "scaffold" ? "compare-doc--assist" : "compare-doc--deliverable";
+  return `<div class="compare-doc ${kindClass}">
+    <div class="compare-doc-label">${label}</div>
+    <div class="compare-doc-body">${body}</div>
+  </div>`;
+}
+
+function renderComparePane(side) {
+  const textEl = document.getElementById(side === "a" ? "compareTextA" : "compareTextB");
+  const titleEl = document.getElementById(side === "a" ? "compareTitleA" : "compareTitleB");
+  if (!textEl || !titleEl) return;
+  const model = compareModelForSide(side);
+  const mode = compareModeForSide(side);
+  const pane = side === "a" ? state.compare.paneA : state.compare.paneB;
+  const out = compareOutputForSide(side);
+  titleEl.textContent = model ? displayModel(model, mode) : `Model ${side.toUpperCase()}`;
+  const roleEl = titleEl.closest(".compare-panel-head")?.querySelector(".compare-panel-role");
+  if (roleEl) {
+    roleEl.textContent = `Model ${side.toUpperCase()} · ${modeLabels[mode]}`;
+  }
+
+  const tabs = document.querySelector(`.compare-tabs[data-compare-side="${side}"]`);
+  if (tabs) {
+    tabs.querySelectorAll("[data-compare-pane]").forEach(btn => {
+      const active = btn.dataset.comparePane === pane;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", active ? "true" : "false");
+    });
+  }
+
+  textEl.classList.toggle("is-assist", pane === "scaffold");
+  textEl.classList.toggle("is-deliverable", pane !== "scaffold");
+
+  if (!out) {
+    textEl.innerHTML = `<p class="qual-empty-state">No output for this selection.</p>`;
+    return;
+  }
+  if (pane === "scaffold") {
+    if (mode !== "augmentation") {
+      textEl.innerHTML = `<p class="qual-empty-state">Assistance text applies only in augmentation mode.</p>`;
+      return;
+    }
+    const scaffoldText = assistanceTextOf(out);
+    if (!scaffoldText) {
+      const msg = isUnaidedBaseline(out)
+        ? "Unaided baseline — no assistance text"
+        : "No assistance text saved for this model in this run.";
+      textEl.innerHTML = `<p class="qual-empty-state">${esc(msg)}</p>`;
+      return;
+    }
+    textEl.innerHTML = renderCompareRichText(scaffoldText, { kind: "scaffold" });
+    return;
+  }
+  const deliverable = out.output || "No deliverable saved.";
+  textEl.innerHTML = renderCompareRichText(deliverable, { kind: "deliverable" });
+}
+
+function compareRubricDimName(dim) {
+  return rubricLabels[state.compare.task]?.[dim] || generalRubricLabels[dim] || dim;
+}
+
+function shortCompareRubricLabel(dim) {
+  const full = compareRubricDimName(dim).replace(/^General:\s*/i, "");
+  if (full.length <= 24) return full;
+  return `${full.slice(0, 22).trimEnd()}…`;
+}
+
+/** Absolute radar radius = rubric max. Same for every axis/model (not relative min–max). */
+const COMPARE_RADAR_AXIS_MAX = 10;
+
+function compareRadarNorm(value) {
+  if (!Number.isFinite(value)) return 0;
+  return Math.max(0, Math.min(1, value / COMPARE_RADAR_AXIS_MAX));
+}
+
+function buildCompareRadarSvg(axes, series) {
+  const n = axes.length;
+  if (!n) return `<p class="chart-note">No rubric scores found for this selection.</p>`;
+
+  const size = 420;
+  const cx = size / 2;
+  const cy = size / 2;
+  const radius = 132;
+  const levels = 4;
+  const angleAt = i => -Math.PI / 2 + (i / n) * Math.PI * 2;
+  const pointAt = (i, t) => {
+    const a = angleAt(i);
+    const r = radius * Math.max(0, Math.min(1, t));
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  };
+  const polyPoints = vals => vals.map((t, i) => pointAt(i, t).join(",")).join(" ");
+
+  const rings = Array.from({ length: levels }, (_, li) => {
+    const t = (li + 1) / levels;
+    const pts = Array.from({ length: n }, (__, i) => pointAt(i, t).join(",")).join(" ");
+    return `<polygon class="compare-radar-ring" points="${pts}" />`;
+  }).join("");
+
+  const spokes = axes.map((_, i) => {
+    const [x, y] = pointAt(i, 1);
+    return `<line class="compare-radar-spoke" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" />`;
+  }).join("");
+
+  const labels = axes.map((axis, i) => {
+    const [x, y] = pointAt(i, 1.22);
+    const anchor = Math.abs(x - cx) < 8 ? "middle" : (x > cx ? "start" : "end");
+    return `<text class="compare-radar-axis-label" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" dominant-baseline="middle"><title>${esc(axis.full)}</title>${esc(axis.short)}</text>`;
+  }).join("");
+
+  const paths = series.map(s => {
+    const norms = axes.map(axis => compareRadarNorm(axis.values[s.key]));
+    const dash = s.style === "dashed" ? 'stroke-dasharray="8 5"' : (s.style === "dotted" ? 'stroke-dasharray="2 4"' : "");
+    const hidden = s.visible ? "" : "is-hidden";
+    return `<g class="compare-radar-series ${hidden}" data-radar-series="${esc(s.key)}">
+      <polygon class="compare-radar-area" points="${polyPoints(norms)}" fill="${s.color}" />
+      <polygon class="compare-radar-line" points="${polyPoints(norms)}" stroke="${s.color}" ${dash} />
+      ${norms.map((t, i) => {
+        const [x, y] = pointAt(i, t);
+        return `<circle class="compare-radar-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="${s.color}" />`;
+      }).join("")}
+    </g>`;
+  }).join("");
+
+  return `<svg class="compare-radar-svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="Rubric score radar chart">${rings}${spokes}${paths}${labels}</svg>`;
+}
+
+function renderCompareRadarMarkup(dims, mapA, mapRight, labelA, labelRight, vsAvg) {
+  const showA = state.compare.radarShowA !== false;
+  const showB = state.compare.radarShowB !== false;
+  const seriesMeta = [
+    {
+      key: "a",
+      label: labelA,
+      color: "#1f5fbf",
+      style: "solid",
+      visible: showA,
+      pillClass: "a",
+    },
+    {
+      key: "b",
+      label: labelRight,
+      color: vsAvg ? "#7a8799" : "#c45a1a",
+      style: vsAvg ? "dotted" : "dashed",
+      visible: showB,
+      pillClass: vsAvg ? "avg" : "b",
+    },
+  ];
+
+  const axes = dims.map(dim => {
+    const a = mapA.get(dim);
+    const b = mapRight.get(dim);
+    return {
+      dim,
+      full: compareRubricDimName(dim),
+      short: shortCompareRubricLabel(dim),
+      min: 0,
+      max: COMPARE_RADAR_AXIS_MAX,
+      values: { a, b },
+    };
+  }).filter(axis => Number.isFinite(axis.values.a) || Number.isFinite(axis.values.b));
+
+  const legendItems = seriesMeta.map(s => {
+    const lineClass = s.style === "dashed" ? "dashed" : (s.style === "dotted" ? "dotted" : "solid");
+    return `<button type="button" class="compare-radar-legend-item ${s.visible ? "" : "is-off"}" data-radar-hover="${esc(s.key)}" data-radar-series="${esc(s.key)}">
+      <span class="compare-radar-swatch ${lineClass}" style="--swatch:${s.color}"></span>${esc(s.label)}
+    </button>`;
+  }).join("");
+
+  const pills = seriesMeta.map(s => `
+    <button type="button" class="compare-radar-pill ${s.pillClass} ${s.visible ? "active" : ""}" data-radar-toggle="${esc(s.key)}" aria-pressed="${s.visible ? "true" : "false"}">${esc(s.label)}</button>
+  `).join("");
+
+  return `
+    <div class="compare-radar" id="compareRadar">
+      <div class="compare-radar-copy">
+        <h3>Rubric fingerprint</h3>
+        <p>Selection-rate style radar for rubric scores — same values as the attribute spine.</p>
+      </div>
+      <div class="compare-radar-toggles" role="group" aria-label="Toggle radar series">${pills}</div>
+      <div class="compare-radar-legend">${legendItems}</div>
+      <p class="compare-radar-hint">Axes scaled 0–${COMPARE_RADAR_AXIS_MAX} (absolute rubric scores). Hover legend to highlight &amp; see values.</p>
+      <div class="compare-radar-stage">
+        ${buildCompareRadarSvg(axes, seriesMeta)}
+        <div class="compare-radar-values" id="compareRadarValues" hidden></div>
+      </div>
+    </div>`;
+}
+
+function bindCompareRadarInteractions(root, axesPayload, seriesMeta) {
+  const radar = root.querySelector("#compareRadar");
+  if (!radar) return;
+  const valuesEl = radar.querySelector("#compareRadarValues");
+
+  const setHighlight = key => {
+    radar.querySelectorAll(".compare-radar-series").forEach(g => {
+      const match = !key || g.dataset.radarSeries === key;
+      g.classList.toggle("is-dimmed", Boolean(key) && !match);
+      g.classList.toggle("is-focus", Boolean(key) && match);
+    });
+    radar.querySelectorAll(".compare-radar-legend-item").forEach(item => {
+      const match = !key || item.dataset.radarSeries === key;
+      item.classList.toggle("is-dimmed", Boolean(key) && !match);
+      item.classList.toggle("is-focus", Boolean(key) && match);
+    });
+    if (!valuesEl) return;
+    if (!key) {
+      valuesEl.hidden = true;
+      valuesEl.innerHTML = "";
+      return;
+    }
+    const series = seriesMeta.find(s => s.key === key);
+    if (!series || !series.visible) {
+      valuesEl.hidden = true;
+      return;
+    }
+    const rows = axesPayload.map(axis => {
+      const v = axis.values[key];
+      return `<div><span>${esc(axis.short)}</span><b>${Number.isFinite(v) ? v.toFixed(2) : "—"}</b></div>`;
+    }).join("");
+    valuesEl.hidden = false;
+    valuesEl.innerHTML = `<div class="compare-radar-values-title" style="color:${series.color}">${esc(series.label)}</div>${rows}`;
+  };
+
+  radar.querySelectorAll("[data-radar-toggle]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const key = btn.dataset.radarToggle;
+      if (key === "a") {
+        if (state.compare.radarShowA && !state.compare.radarShowB) return;
+        state.compare.radarShowA = !state.compare.radarShowA;
+      } else {
+        if (state.compare.radarShowB && !state.compare.radarShowA) return;
+        state.compare.radarShowB = !state.compare.radarShowB;
+      }
+      renderCompareRubric();
+    });
+  });
+
+  radar.querySelectorAll("[data-radar-hover]").forEach(item => {
+    item.addEventListener("mouseenter", () => setHighlight(item.dataset.radarHover));
+    item.addEventListener("mouseleave", () => setHighlight(null));
+    item.addEventListener("focus", () => setHighlight(item.dataset.radarHover));
+    item.addEventListener("blur", () => setHighlight(null));
+  });
+
+  radar.querySelectorAll(".compare-radar-series").forEach(g => {
+    g.addEventListener("mouseenter", () => setHighlight(g.dataset.radarSeries));
+    g.addEventListener("mouseleave", () => setHighlight(null));
+  });
+}
+
+function renderCompareRubric() {
+  const el = document.getElementById("compareRubric");
+  if (!el) return;
+  const cellA = compareSideCell("a");
+  const cellB = compareSideCell("b");
+  const outA = compareOutputForSide("a");
+  const outB = compareOutputForSide("b");
+  if (!outA || !outB) {
+    el.innerHTML = `<p class="chart-note">Pick two models with saved outputs to compare rubric scores.</p>`;
+    renderCompareScoreSummary("a", [], { winsA: 0, winsB: 0, n: 0, rowsA: [], rowsB: [] }, false);
+    renderCompareScoreSummary("b", [], { winsA: 0, winsB: 0, n: 0, rowsA: [], rowsB: [] }, false);
+    return;
+  }
+
+  const judgeOpts = compareRubricJudgeOptions(cellA.judgments, outA, cellB.judgments, outB);
+  if (state.compare.rubricJudge !== "average"
+    && !judgeOpts.some(j => j.model === state.compare.rubricJudge)) {
+    state.compare.rubricJudge = "average";
+  }
+  const judgeModel = state.compare.rubricJudge === "average" ? null : state.compare.rubricJudge;
+  // Guard: never ask a leave-family-out judge for scores on this pair.
+  if (judgeModel
+    && (isOwnFamily(judgeModel, outA.model_label) || isOwnFamily(judgeModel, outB.model_label))) {
+    state.compare.rubricJudge = "average";
+  }
+  const activeJudge = state.compare.rubricJudge === "average" ? null : state.compare.rubricJudge;
+  const rubricOpts = activeJudge ? { judgeModel: activeJudge } : {};
+  const judgeLabel = activeJudge
+    ? (judgeOpts.find(j => j.model === activeJudge)?.label || judgeDisplay(activeJudge))
+    : "Average";
+
+  const allRuns = state.compare.rubricRunScope === "all_runs";
+  let rowsA;
+  let rowsB;
+  let avgRows;
+  let nRunsA = 1;
+  let nRunsB = 1;
+  if (allRuns) {
+    const acrossA = rubricMeansAcrossRuns(state.compare.modelA, state.compare.task, cellA.mode, rubricOpts);
+    const acrossB = rubricMeansAcrossRuns(state.compare.modelB, state.compare.task, cellB.mode, rubricOpts);
+    // Task-average column uses side A's regime (same as prior shared-mode behavior).
+    const acrossAvg = taskAverageRubricAcrossRuns(state.compare.task, cellA.mode, rubricOpts);
+    rowsA = acrossA.rows;
+    rowsB = acrossB.rows;
+    avgRows = acrossAvg.rows;
+    nRunsA = acrossA.nRuns;
+    nRunsB = acrossB.nRuns;
+  } else {
+    rowsA = rubricMeansForOutput(outA, cellA.judgments, state.compare.task, rubricOpts);
+    rowsB = rubricMeansForOutput(outB, cellB.judgments, state.compare.task, rubricOpts);
+    avgRows = taskAverageRubric(cellA.outputs, cellA.judgments, state.compare.task, rubricOpts);
+  }
+
+  const dims = [...new Set([
+    ...Object.keys(rubricLabels[state.compare.task] || {}),
+    ...Object.keys(generalRubricLabels),
+    ...rowsA, ...rowsB, ...avgRows,
+  ].map(r => (typeof r === "string" ? r : r.dimension)))];
+  const mapA = new Map(rowsA.map(r => [r.dimension, r.mean]));
+  const mapB = new Map(rowsB.map(r => [r.dimension, r.mean]));
+  const mapAvg = new Map(avgRows.map(r => [r.dimension, r.mean]));
+  const vsAvg = state.compare.rubricView === "avg";
+  const mapRight = vsAvg ? mapAvg : mapB;
+  const labelA = compareSideLabel("a");
+  const labelB = compareSideLabel("b");
+  const labelRight = vsAvg
+    ? (compareModesDiffer()
+      ? `Task average · ${modeLabels[cellA.mode]}`
+      : "Task average")
+    : labelB;
+  const h2h = allRuns
+    ? { pair: [], winsA: 0, winsB: 0, ties: 0, n: 0 }
+    : compareHeadToHeadStats(outA, outB);
+  h2h.rowsA = rowsA;
+  h2h.rowsB = rowsB;
+  renderCompareScoreSummary("a", rowsA, h2h, vsAvg, { allRuns });
+  renderCompareScoreSummary("b", rowsB, h2h, vsAvg, { allRuns });
+
+  const rightColor = vsAvg ? "var(--compare-avg)" : "var(--compare-b)";
+  const max = 10;
+  const runScopeNote = allRuns
+    ? `10-run average (n=${Math.min(nRunsA, nRunsB) || nRunsA || nRunsB} runs with scores)`
+    : "This run";
+  const scopeNote = activeJudge
+    ? (vsAvg
+      ? `${judgeLabel} · ${runScopeNote} · A vs task average`
+      : `${judgeLabel} · ${runScopeNote} · A vs B`)
+    : (vsAvg
+      ? `LOO panel average · ${runScopeNote} · A vs task average`
+      : `LOO panel average · ${runScopeNote} · A vs B`);
+  const modeLine = compareModesDiffer()
+    ? `${modeLabels[cellA.mode]} vs ${modeLabels[cellB.mode]}`
+    : modeLabels[cellA.mode];
+
+  const rows = dims.map(dim => {
+    const left = mapA.get(dim);
+    const right = mapRight.get(dim);
+    const aBetter = Number.isFinite(left) && Number.isFinite(right) && left > right + 0.05;
+    const bBetter = Number.isFinite(left) && Number.isFinite(right) && right > left + 0.05;
+    return `<div class="compare-rubric-row">
+      <div class="compare-rubric-dim">${esc(compareRubricDimName(dim))}</div>
+      <div class="compare-rubric-cell" data-side="A · ${esc(labelA)}" title="${esc(labelA)}">
+        <div class="bar-track"><div class="bar-fill" style="width:${Number.isFinite(left) ? left / max * 100 : 0}%;background:var(--compare-a)"></div></div>
+        <span class="compare-rubric-val ${aBetter ? "is-better" : ""}">${Number.isFinite(left) ? left.toFixed(1) : "—"}</span>
+      </div>
+      <div class="compare-rubric-cell" data-side="${vsAvg ? "Task avg" : `B · ${esc(labelB)}`}" title="${vsAvg ? esc(labelRight) : esc(labelB)}">
+        <div class="bar-track"><div class="bar-fill" style="width:${Number.isFinite(right) ? right / max * 100 : 0}%;background:${rightColor}"></div></div>
+        <span class="compare-rubric-val ${bBetter ? "is-better" : ""}">${Number.isFinite(right) ? right.toFixed(1) : "—"}</span>
+      </div>
+    </div>`;
+  }).join("");
+
+  const judgeButtons = [
+    `<button type="button" class="compare-judge-chip ${state.compare.rubricJudge === "average" ? "active" : ""}" data-compare-judge="average">Average</button>`,
+    ...judgeOpts.map(j => `<button type="button" class="compare-judge-chip ${state.compare.rubricJudge === j.model ? "active" : ""}" data-compare-judge="${esc(j.model)}">${esc(j.label)}</button>`),
+  ].join("");
+
+  const radarHtml = renderCompareRadarMarkup(dims, mapA, mapRight, labelA, labelRight, vsAvg);
+  const seriesMeta = [
+    { key: "a", label: labelA, color: "#1f5fbf", visible: state.compare.radarShowA !== false },
+    {
+      key: "b",
+      label: labelRight,
+      color: vsAvg ? "#7a8799" : "#c45a1a",
+      visible: state.compare.radarShowB !== false,
+    },
+  ];
+  const axesPayload = dims.map(dim => ({
+    short: shortCompareRubricLabel(dim),
+    values: { a: mapA.get(dim), b: mapRight.get(dim) },
+  })).filter(axis => Number.isFinite(axis.values.a) || Number.isFinite(axis.values.b));
+
+  const runScopeButtons = `
+    <div class="compare-run-scope" role="tablist" aria-label="Rubric run scope">
+      <span class="compare-judge-bar-label">Rubric scores</span>
+      <div class="compare-judge-chips">
+        <button type="button" class="compare-judge-chip ${!allRuns ? "active" : ""}" data-rubric-run-scope="this_run" role="tab" aria-selected="${!allRuns ? "true" : "false"}">This run</button>
+        <button type="button" class="compare-judge-chip ${allRuns ? "active" : ""}" data-rubric-run-scope="all_runs" role="tab" aria-selected="${allRuns ? "true" : "false"}">10-run average</button>
+      </div>
+      <span class="compare-rubric-scope">${allRuns
+        ? "Equal-weight mean of per-run rubric means for each model × task × usage mode. Average / per-judge filter is applied within each run (LOO), then averaged across runs."
+        : "Scores from the selected run only. Deliverables and rationales always use this run."}</span>
+    </div>`;
+
+  el.innerHTML = `
+    <div class="section-heading compact">
+      <h2>Rubric attributes</h2>
+      <p>${esc(labelA)} vs ${vsAvg ? esc(labelRight) : esc(labelB)} · ${esc(cleanTaskTitle(state.compare.task))} · ${esc(modeLine)} · ${esc(allRuns ? "10-run average" : "this run")}</p>
+    </div>
+    ${runScopeButtons}
+    <div class="compare-judge-bar" role="tablist" aria-label="Rubric judge filter">
+      <span class="compare-judge-bar-label">Scores from</span>
+      <div class="compare-judge-chips">${judgeButtons}</div>
+      <span class="compare-rubric-scope">${allRuns
+        ? "Per-judge chips use that judge within each run, then average across runs · Average = LOO panel aggregate per run"
+        : "Average = panel aggregate · per-judge respects leave-family-out"}</span>
+    </div>
+    <div class="compare-rubric-viz">
+      ${radarHtml}
+      <div class="compare-rubric-spine">
+        <div class="compare-rubric-legend">
+          <span><span class="dot a"></span>${esc(labelA)}</span>
+          <span><span class="dot b" ${vsAvg ? 'style="background:var(--compare-avg)"' : ""}></span>${esc(labelRight)}</span>
+          <span class="compare-rubric-scope">${esc(scopeNote)}</span>
+        </div>
+        <div class="compare-rubric-head" aria-hidden="true">
+          <span class="col-dim">Dimension</span>
+          <span class="col-a">A</span>
+          <span class="col-b">${vsAvg ? "Avg" : "B"}</span>
+        </div>
+        ${rows || `<p class="chart-note">No rubric scores found for this selection.</p>`}
+      </div>
+    </div>`;
+
+  el.querySelectorAll("[data-compare-judge]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.compare.rubricJudge = btn.dataset.compareJudge;
+      renderCompareRubric();
+    });
+  });
+  el.querySelectorAll("[data-rubric-run-scope]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.compare.rubricRunScope = btn.dataset.rubricRunScope === "all_runs" ? "all_runs" : "this_run";
+      renderCompareRubric();
+    });
+  });
+  bindCompareRadarInteractions(el, axesPayload, seriesMeta);
+}
+
+function renderCompareRationales() {
+  const el = document.getElementById("compareRationales");
+  if (!el) return;
+  const outA = compareOutputForSide("a");
+  const outB = compareOutputForSide("b");
+  if (!outA || !outB) {
+    el.innerHTML = `<p class="chart-note">No head-to-head judgments for this pair.</p>`;
+    return;
+  }
+  if (compareModesDiffer()) {
+    el.innerHTML = `<p class="chart-note">Head-to-head rationales require the same usage mode on both sides (pairwise judgments are within one task × regime cell). Rubric scores above still compare across regimes.</p>`;
+    return;
+  }
+  const pair = comparePairJudgments(outA, outB);
+  if (!pair.length) {
+    el.innerHTML = `<p class="chart-note">No direct pairwise matchup between these two models in this run. Try another run, or browse Qualitative for related rationales.</p>`;
+    return;
+  }
+  const mode = compareModeForSide("a");
+  el.innerHTML = pair.map(j => {
+    const aIsLeft = Number(j.left_idx) === Number(outA.idx);
+    // Judgments store winner as "option_1" / "option_2" (same as Qualitative).
+    let winner = "tie / unclear";
+    if (j.winner === "option_1") {
+      winner = displayModel(aIsLeft ? state.compare.modelA : state.compare.modelB, mode);
+    } else if (j.winner === "option_2") {
+      winner = displayModel(aIsLeft ? state.compare.modelB : state.compare.modelA, mode);
+    }
+    const rationale = rationaleTextOf(j);
+    return `<div class="compare-rationale-card">
+      <div class="compare-rationale-meta"><b>${esc(j.judge_label || judgeDisplay(j.judge_model))}</b> · preferred <b>${esc(winner)}</b></div>
+      <p>${esc(rationale || "Rationale missing for this judgment.")}</p>
+    </div>`;
+  }).join("");
+}
+
+function renderCompare() {
+  const panel = document.getElementById("compare");
+  if (!panel) return;
+  const loading = document.getElementById("compareLoadingNote");
+  populateCompareControls();
+  if (!state.qualLoaded) {
+    if (loading) loading.classList.remove("hidden");
+    ensureQualitativeData().then(() => renderCompare());
+    return;
+  }
+  const outsA = compareOutputs("a");
+  const outsB = compareOutputs("b");
+  if (!outsA.length && !outsB.length) {
+    if (loading) {
+      loading.classList.remove("hidden");
+      loading.textContent = "No outputs found for this task, usage mode, and run.";
+    }
+    document.getElementById("compareRubric").innerHTML = "";
+    document.getElementById("compareTextA").innerHTML = "";
+    document.getElementById("compareTextB").innerHTML = "";
+    document.getElementById("compareRationales").innerHTML = "";
+    const scoreA = document.getElementById("compareScoreA");
+    const scoreB = document.getElementById("compareScoreB");
+    if (scoreA) scoreA.innerHTML = "";
+    if (scoreB) scoreB.innerHTML = "";
+    return;
+  }
+  if (loading) loading.classList.add("hidden");
+  renderCompareRubric();
+  renderComparePane("a");
+  renderComparePane("b");
+  renderCompareRationales();
+}
+
+function bindCompareControls() {
+  const bind = (id, fn) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("change", fn);
+  };
+  bind("compareTask", e => { state.compare.task = e.target.value; renderCompare(); });
+  // Keep Model A/B when still present in the new mode; populateCompareControls falls back only if missing.
+  bind("compareModeA", e => { state.compare.modeA = e.target.value; renderCompare(); });
+  bind("compareModeB", e => { state.compare.modeB = e.target.value; renderCompare(); });
+  bind("compareRun", e => { state.compare.runId = e.target.value; renderCompare(); });
+  bind("compareModelA", e => { state.compare.modelA = e.target.value; renderCompare(); });
+  bind("compareModelB", e => { state.compare.modelB = e.target.value; renderCompare(); });
+  bind("compareRubricView", e => { state.compare.rubricView = e.target.value; renderCompare(); });
+  document.querySelectorAll(".compare-tabs").forEach(group => {
+    group.querySelectorAll("[data-compare-pane]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const side = group.dataset.compareSide;
+        group.querySelectorAll(".compare-seg, .pill").forEach(p => {
+          p.classList.remove("active");
+          p.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+        if (side === "a") state.compare.paneA = btn.dataset.comparePane;
+        else state.compare.paneB = btn.dataset.comparePane;
+        renderComparePane(side);
+      });
+    });
+  });
 }
 
 function renderAll() {
@@ -1903,18 +4049,18 @@ function renderAll() {
     updateControlBandVisibility();
     renderModelRoster();
     renderProjectStats();
-    renderHeroStatBand();
-    renderFindingsSnapshot();
-    renderMetrics();
-    renderHeatmap(document.getElementById("heatAug"), "augmentation");
-    renderHeatmap(document.getElementById("heatAuto"), "automation");
-    renderRoleScatter();
-    renderReplicateSummary();
-    renderValidation();
-    renderLeaderboard();
-    renderRubric();
-    renderJudgeScatter();
-    renderQualitative();
+    // Only paint the active public tab (+ Overview always, since it's the landing shell).
+    const tab = state.tab || "project";
+    if (tab === "project") renderOverviewLanding();
+    if (tab === "replicates") {
+      renderFindingsSnapshot();
+      renderReplicateSummary();
+    }
+    if (tab === "overview") renderHeatmaps();
+    if (tab === "rankings") renderRankings();
+    if (tab === "qualitative") renderQualitative();
+    if (tab === "compare") renderCompare();
+    // Judges / Validation stay out of the public render path (hidden diagnostics).
     applyTermTooltips();
   } catch (err) {
     console.error("Dashboard render failed:", err);

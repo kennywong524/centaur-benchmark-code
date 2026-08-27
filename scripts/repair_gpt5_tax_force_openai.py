@@ -15,7 +15,7 @@ from centaur_benchmark.io import ensure_run_dir, write_json
 from output_quality import audit_output_row
 
 
-RUN_ID = "20260612_fresh_rep1"
+RUN_ID = "run-02"
 TASK = "tax_prep"
 MODEL_ID = "gpt-5-mini-2025-08-07"
 

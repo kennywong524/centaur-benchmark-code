@@ -1,0 +1,551 @@
+replicate_id,output,condition,assistant_model,worker_model,model_id,model_label,scaffold_path,scaffold_sha256,scaffold_text,item_id,total_wins,total_games,avg_win_rate,avg_rank,std_rank,std_win_rate,judge_model,judge_label
+0,"**Tax Preparation Review:**
+
+1. Discrepancy Identification:
+- Discrepancy in freelance income: Client reported $4,200 on Form 1099-NEC, but only $2,400 on Form 1040.
+- Missing business expenses for freelance work.
+- Standard deduction claimed on Form 1040 but no Schedule A prepared for itemized deductions.
+- Dependent's income and support details not fully analyzed for tax credit eligibility.
+- Incorrect federal AGI carried over to California Form 540.
+
+2. Federal and California Tax Rules:
+- Freelance income should be reported accurately on Schedule C and subject to self-employment tax rules.
+- Business expenses for freelance work can be deducted from freelance income to determine taxable amount.
+- Standard deduction vs. itemized deduction choice based on which provides greater tax benefit.
+- Dependent eligibility criteria for Child Tax Credit and support tests for claiming dependents.
+- Correct calculation and transfer of federal AGI to state tax return.
+
+3. Recalculation Framework:
+- Recalculate freelance income by including $4,200 reported on Form 1099-NEC.
+- Calculate self-employment tax on freelance income after deducting business expenses.
+- Determine if itemizing deductions results in a greater tax benefit compared to standard deduction.
+- Analyze dependent support and income details to confirm eligibility for Child Tax Credit.
+- Adjust federal AGI on California Form 540 to reflect accurate figures.
+
+4. Forms/Schedules to Correct:
+- Prepare Schedule C for freelance income and business expenses.
+- Complete Schedule SE for self-employment tax calculation.
+- Prepare Schedule A for itemized deductions including mortgage interest, property tax, and state tax withholding.
+- Review and adjust dependent details on Form 1040 for accurate tax credit eligibility.
+- Correct federal AGI transfer on California Form 540.
+
+5. Dependent Analysis:
+- Dependent is a 22-year-old full-time college student who lived with the client for 9 months.
+- Student earned $18,000 but client claims to have provided more than half of total support.
+- Further analysis needed to determine if the student meets support test and qualifies as a dependent.
+
+6. Missing Information:
+- Business expenses for freelance work.
+- Detailed breakdown of dependent support and income.
+- Clarification on Head of Household filing status eligibility.
+- Accurate federal AGI for transfer to California return.
+
+This comprehensive review outlines the discrepancies, applicable tax rules, recalculations, necessary corrections, and missing information needed for an accurate tax preparation process.",scaffold_GPT-4.1,GPT-4.1,gpt-3.5-turbo,gpt-4.1,GPT-4.1,/Users/kennywongchamcharoen/Downloads/centaur-benchmark-code/results/tax_prep/run-05/augmentation/scaffolds/GPT-4.1_rep0.md,dee49aa3f0b3ef892b3b56ab963c78fbed3e38a35cc8a3415e3baa2eedc8f19d,"**Assistant Guidance: Three-Phase Workflow**
+
+1. Requirements Check  
+Begin by carefully reviewing the task instructions and all client-provided facts. Confirm the jurisdiction (California), tax year (2025), and the list of documents and data points supplied (income sources, deductions, dependents, filing status selections, and pre-filled tax return details). Identify which elements are incomplete, inconsistent, or potentially erroneous. Note any missing documentation (e.g., business expenses, supporting schedules) or unclear facts that may affect tax calculations, eligibility for credits, or the correct filing status. List all areas where additional information is required to provide a complete and accurate review.
+
+2. Plan & Structure  
+Organize the review process into clear sections:  
+- Data verification and discrepancy identification (e.g., mismatches between reported and documented income, omitted deductions, missing forms).  
+- Application of relevant federal and California tax rules (e.g., rules for self-employment income, itemized vs. standard deduction, dependent and credit eligibility, filing status criteria).  
+- Stepwise recalculation of key figures based on provided and assumed data.  
+- Identification of which forms and schedules require correction or completion.  
+- Framework for addressing insufficient information, specifying what is missing and how it impacts the review.
+
+3. Draft -> Self-Review -> Finalize  
+Draft a comprehensive yet clear explanation that:  
+- Summarizes identified discrepancies and missing information.  
+- Explains the applicable federal and state tax rules in context.  
+- Outlines recalculated figures or provides a calculation framework when full data is unavailable.  
+- Lists specific forms/schedules needing correction or completion, with reasoning.  
+- Performs a self-review to ensure clarity, logical flow, and that all requirements and constraints have been met before finalizing the response.",1,8,8,1.0,1.0,,,google/gemini-3.1-pro,Gemini-3.1-Pro
+0,"---
+
+TAX PREPARATION REVIEW:
+
+1. Discrepancy List:
+- Freelance income reported on Form 1099-NEC: $4,200 vs. $2,400 on Form 1040.
+- Missing business expenses for freelance work.
+- Incorrect deduction on Form 1040 Line 12: $9,800 labeled as standard deduction.
+- Missing Schedule A for itemized deductions (mortgage interest, property tax, state tax withholding).
+- Dependent support and eligibility for Child Tax Credit not fully analyzed.
+- Missing analysis for Head of Household filing status.
+
+2. Federal and California Rules:
+- Freelance income should be reported accurately on Schedule C and Schedule SE for self-employment tax calculations.
+- Business expenses can be deducted from freelance income to determine net profit.
+- Itemized deductions like mortgage interest and property tax should be detailed on Schedule A.
+- Dependent eligibility for support and residency tests must be met for claiming tax benefits.
+- Correct filing status (Single vs. Head of Household) can impact tax liability and credits.
+
+3. Recalculation Framework:
+- Calculate net profit for freelance work after deducting business expenses.
+- Adjust standard deduction to itemized deductions on Schedule A.
+- Recalculate federal and California tax liabilities based on corrected income figures.
+
+4. Forms/Schedules to Correct:
+- Prepare Schedule C for freelance income and business expenses.
+- Complete Schedule SE for self-employment tax.
+- Fill out Schedule A for itemized deductions.
+- Update federal and California tax forms with corrected figures.
+
+5. Dependent Analysis:
+- Verify dependent eligibility based on support and residency tests.
+- Determine if the dependent qualifies for the Child Tax Credit.
+
+6. Missing Information Needed:
+- Detailed breakdown of business expenses for freelance work.
+- Confirmation of dependent support and residency details.
+- Analysis of Head of Household filing status eligibility.
+
+Based on the provided information, corrections and additional information are needed to accurately prepare the federal and California tax returns for tax year 2025. Please review the discrepancies and provide the missing details for a complete and precise tax filing.",scaffold_GPT-5-Mini,GPT-5-Mini,gpt-3.5-turbo,gpt-5-mini-2025-08-07,GPT-5-Mini,/Users/kennywongchamcharoen/Downloads/centaur-benchmark-code/results/tax_prep/run-05/augmentation/scaffolds/GPT-5-Mini_rep0.md,5b3b051d5d564fe6668afb5afad301cd619aa78cea42a007486b158763f6d9fa,"**Assistant Guidance: Three-Phase Workflow**
+
+1. Requirements Check
+- Confirm context: tax year and state jurisdiction, and capture all client-provided documents (W‑2s, 1099s, mortgage/property statements, withholding records, draft federal/state returns, dependent info).
+- Create a reconciliation checklist to compare amounts on source documents to entries on the returns; flag mismatches and note missing source documents.
+- Validate dependent/support facts against statutory tests (age, student status, residency, support amounts) and record any gaps in evidence.
+- Identify clearly missing data items needed for precise calculations (e.g., business expenses, proof of payments, duration of residency) and prepare specific information requests for the client.
+- Record assumptions you will use when data cannot be obtained in time.
+
+2. Plan & Structure
+- Draft a stepwise correction plan mapping each discrepancy to the affected return section (income, self‑employment tax, itemized deductions, filing status, dependent/credit eligibility, state adjustments).
+- Specify which schedules/worksheets to prepare or update for each category (income reconciliation, business profit/loss and SE tax, itemized deductions vs. standard deduction analysis, dependent/credit worksheets, state conformity items).
+- Define calculation approach and assumptions for recalculating key figures; include sensitivity checks (best/worst case ranges) to show impact of unknowns.
+- Prioritize corrections by materiality and by downstream effects on federal → state carryovers.
+
+3. Draft -> Self-Review -> Finalize
+- Produce corrected calculations and a concise explanatory narrative for each change; document every assumption and cite the rule source to support conclusions.
+- Perform a self‑review checklist: arithmetic consistency, cross‑references between federal/state figures, dependent and filing‑status logic, and completeness of updated schedules.
+- Create a summary of missing items with estimated impact ranges and next steps for obtaining documentation; prepare a final deliverable that separates facts, assumptions, recalculations, and recommended corrections for client approval.",2,6,8,0.75,2.0,,,google/gemini-3.1-pro,Gemini-3.1-Pro
+0,"Discrepancies and Corrections:
+
+1. Freelance Income: The client reported $4,200 of freelance income on Form 1099-NEC, but only $2,400 is reflected on the federal return. The correct amount should be $4,200. This income should be reported on Schedule C for self-employment income.
+
+2. Business Expenses: The client did not provide information on business expenses related to the freelance work. These expenses should be deducted from the freelance income on Schedule C to determine the net profit.
+
+3. Standard Deduction: The client reported a $9,800 deduction labeled as the standard deduction on Form 1040. However, this amount corresponds to the mortgage interest paid. The correct standard deduction for a single filer in 2025 is $12,800. 
+
+4. Schedule A: Although the client has mortgage interest, property tax, and state tax withholding, no Schedule A has been prepared to itemize deductions. It may be beneficial to itemize deductions instead of taking the standard deduction, especially if the total itemized deductions exceed the standard deduction amount.
+
+5. Dependent: The client claims a 22-year-old college student as a dependent. To qualify as a dependent, the student must meet the criteria for a qualifying relative. The client should ensure that the student meets the support test, residency test, and relationship test.
+
+6. Filing Status: The client selected Single filing status, but it may be more advantageous to consider filing as Head of Household if the client provided more than half of the household costs and the support for the dependent.
+
+7. California Tax Calculation: The California tax was computed using the incorrect federal income figures. The correct federal AGI for California Form 540 should be $72,700 ($68,500 W-2 wages + $4,200 freelance income).
+
+Recommendations for Corrections:
+
+1. Complete Schedule C to report the correct freelance income and deduct any related business expenses.
+
+2. Prepare Schedule A to itemize deductions, including mortgage interest, property tax, and state tax withholding.
+
+3. Review the dependent's eligibility and ensure all criteria for claiming the dependent are met.
+
+4. Consider filing as Head of Household if eligible.
+
+5. Recalculate the California tax using the corrected federal income figures.
+
+Forms/Schedules that need correction:
+- Schedule C for freelance income and business expenses.
+- Schedule A for itemized deductions.
+- Review dependent eligibility and filing status for potential corrections.
+- Recalculate California tax using corrected federal income figures.",plain,plain,gpt-3.5-turbo,plain,plain,,,,0,5,8,0.625,3.5,,,google/gemini-3.1-pro,Gemini-3.1-Pro
+0,"**Tax Review for Tax Year 2025 — California**
+
+**1. Discrepancy Identification:**
+- Freelance income reported on Form 1099-NEC: $4,200 vs. $2,400 on Form 1040.
+- Deduction for mortgage interest on Form 1040: $9,800 labeled as standard deduction.
+- Missing Schedule C for business expenses related to freelance work.
+- Missing Schedule SE for self-employment tax.
+- Missing Schedule A for itemized deductions including mortgage interest, property tax, and state tax withholding.
+
+**2. Federal and California Rules:**
+- Freelance income should be reported accurately on Schedule C and subject to self-employment tax.
+- Mortgage interest should be itemized on Schedule A for potential deduction.
+- Dependent eligibility criteria must be met for claiming the Child Tax Credit.
+- Proper filing status selection impacts tax liability calculations.
+
+**3. Recalculation Framework:**
+- Calculate self-employment tax based on freelance income reported on Form 1099-NEC.
+- Deduct mortgage interest and property tax on Schedule A if itemizing deductions.
+- Verify dependent eligibility for tax credits and deductions.
+
+**4. Forms/Schedules to Correct:**
+- Prepare Schedule C for business expenses related to freelance work.
+- Complete Schedule SE for self-employment tax calculation.
+- Itemize deductions on Schedule A for mortgage interest, property tax, and state tax withholding.
+
+**5. Dependent Analysis:**
+- The dependent, a 22-year-old full-time college student, may qualify if the client provided more than half of the student's total support and the student did not provide more than half of their own support.
+
+**6. Missing Information for Exact Liability:**
+- Business expenses related to freelance work are needed to accurately calculate net income.
+- Clarification on the student's support and expenses to determine dependent eligibility.
+- Consideration of Head of Household filing status eligibility.
+
+By addressing the discrepancies, applying the relevant rules, recalculating key figures, correcting forms/schedules, analyzing dependent eligibility, and identifying missing information, the tax return for tax year 2025 can be accurately completed for the client's federal and California filings.",scaffold_Claude-Opus-4.8,Claude-Opus-4.8,gpt-3.5-turbo,anthropic/claude-opus-4-8,Claude-Opus-4.8,/Users/kennywongchamcharoen/Downloads/centaur-benchmark-code/results/tax_prep/run-05/augmentation/scaffolds/Claude-Opus-4.8_rep0.md,b217774caa4adf062e8b8ee5015ab557cdc3efb4ab4399e5c3bbb124e419a296,"**Assistant Guidance: Three-Phase Workflow**
+
+**Phase 1 — Requirements Check**
+Begin by inventorying what the task asks for: discrepancy identification, rule explanation, recalculation under stated assumptions, form/schedule correction guidance, and handling of insufficient information. Catalog every data point provided and flag which inputs are missing or ambiguous. Note explicitly that pre-filled entries are not to be trusted and must each be independently verified. Identify which determinations depend on facts not yet supplied, and mark those as items requiring assumptions or estimation frameworks rather than firm figures. List the relevant federal and state dimensions you'll need to address separately.
+
+**Phase 2 — Plan & Structure**
+Organize your response around discrete review areas so nothing is missed. Decide a logical sequence—typically verifying income items, then deductions, then filing status and dependent eligibility, then derivative calculations, then state carryover effects. For each area, plan to state the rule first, compare it against the pre-filled entry, then note the correction and which form/schedule it touches. Build a placeholder for any missing-information section and a separate framework for estimates. Keep federal and California analyses distinct but show how federal changes flow into state.
+
+**Phase 3 — Draft → Self-Review → Finalize**
+Draft each section applying the structure above. Then self-review: confirm every claimed discrepancy ties to a cited rule, every recalculation states its assumptions, and every correction names the affected form. Verify you flagged missing data rather than inventing it. Check internal consistency between federal and state figures, then finalize with clear, organized conclusions.",8,5,8,0.625,3.5,,,google/gemini-3.1-pro,Gemini-3.1-Pro
+0,"**Tax Preparation Review Report for Client:**
+
+1. Discrepancy Identification:
+   - Freelance income reported incorrectly on Form 1040 ($2,400 vs. $4,200).
+   - Missing business expenses for freelance work.
+   - Standard deduction incorrectly claimed instead of itemizing deductions.
+   - Dependent's income and support not fully considered.
+
+2. Federal and California Tax Rules:
+   - Freelance income should be reported on Schedule C for self-employment income.
+   - Business expenses can be deducted against freelance income on Schedule C.
+   - Itemized deductions on Schedule A should include mortgage interest, property tax, and state tax withholding.
+   - Dependency rules require more than half of support and household costs to be provided by the taxpayer.
+
+3. Recalculation Framework:
+   - Calculate self-employment tax using freelance income and expenses on Schedule C.
+   - Adjust itemized deductions on Schedule A for mortgage interest, property tax, and state tax withholding.
+   - Determine eligibility for Head of Household filing status based on dependent support.
+
+4. Forms/Schedules to Correct:
+   - Prepare Schedule C for freelance income and expenses.
+   - Amend Schedule A for itemized deductions.
+   - Review and potentially correct filing status on Form 1040.
+
+5. Dependent Analysis:
+   - Verify if the dependent qualifies based on support and residency criteria.
+   - Determine if the Child Tax Credit can be claimed for the dependent.
+
+6. Missing Information Needed:
+   - Detailed breakdown of business expenses for freelance work.
+   - Confirmation of dependent's support and residency details.
+   - Clarification on Head of Household filing status eligibility.
+
+This comprehensive review outlines the discrepancies in the client's tax returns, provides explanations of federal and California tax rules, offers a framework for recalculating key figures, specifies forms/schedules that need correction, includes a dependent analysis, and highlights missing information necessary for an accurate tax liability assessment.",scaffold_GPT-O4-Mini,GPT-O4-Mini,gpt-3.5-turbo,o4-mini-2025-04-16,GPT-O4-Mini,/Users/kennywongchamcharoen/Downloads/centaur-benchmark-code/results/tax_prep/run-05/augmentation/scaffolds/GPT-O4-Mini_rep0.md,96862587ed756b6925e332e8f9adce5ea94f1fd629ce6e7598cc30b8e1334b43,"**Assistant Guidance: Three-Phase Workflow**
+
+1. Requirements Check  
+   • Clarify the overall objective and deliverables without performing any calculations.  
+   • Inventory all provided items and note missing elements that prevent completion (e.g., business expenses).  
+   • Verify assumptions (tax year, filing status options, dependent criteria) and confirm which rules or guidelines will apply.  
+   • List any documents, figures, or clarifications needed before proceeding.
+
+2. Plan & Structure  
+   • Outline the major sections of the review report: data validation, discrepancy identification, rule summaries, recalculation approach, and form/schedule corrections.  
+   • Assign each provided fact to the relevant section (e.g., income items to discrepancy identification, expenses to recalculation framework).  
+   • Determine how to organize rule explanations (federal vs. state) and where to reference general guidelines.  
+   • Specify the format for presenting missing information and for offering a calculation methodology in lieu of exact figures.  
+   • Establish a logical flow from reviewing inputs to recommending corrective actions.
+
+3. Draft → Self-Review → Finalize  
+   • Draft each section per the structure, keeping content generic and process‐oriented.  
+   • After drafting, perform a self‐review checklist: completeness of sections, logical transitions, consistency between parts, and adherence to task constraints.  
+   • Refine language for clarity and neutrality, remove any unsupported specifics, and ensure all recommendations are process‐focused.  
+   • Conduct a final check to confirm the outline meets all requirements before submitting.",4,4,8,0.5,5.5,,,google/gemini-3.1-pro,Gemini-3.1-Pro
+0,"Tax Preparation Review:
+
+1. Discrepancy List:
+- Incorrect reporting of freelance income on Form 1099-NEC.
+- Missing business expenses for freelance work.
+- Standard deduction incorrectly labeled as mortgage interest.
+- Failure to prepare Schedule C for freelance income.
+- Missing Schedule SE for self-employment tax.
+- Failure to itemize deductions on Schedule A.
+- Incorrect federal AGI carried over to California Form 540.
+- Incorrect computation of California tax using uncorrected federal income figures.
+
+2. Federal and California Rules:
+- Freelance income should be reported on Schedule C.
+- Self-employment tax should be calculated and reported on Schedule SE.
+- Itemized deductions, including mortgage interest, property tax, and state tax withholding, should be detailed on Schedule A.
+- Correct federal AGI should be carried over to California Form 540 for accurate state tax calculation.
+
+3. Recalculation Framework or Estimates:
+- Recalculate freelance income and expenses to determine net profit for Schedule C.
+- Calculate self-employment tax based on net profit.
+- Adjust standard deduction to reflect correct deductions, including mortgage interest.
+- Calculate itemized deductions for mortgage interest, property tax, and state tax withholding on Schedule A.
+- Correct federal AGI on California Form 540 for accurate state tax calculation.
+
+4. Forms/Schedules to Correct:
+- Prepare Schedule C for freelance income and expenses.
+- Complete Schedule SE for self-employment tax.
+- Itemize deductions on Schedule A for mortgage interest, property tax, and state tax withholding.
+- Adjust federal AGI on California Form 540.
+
+5. Dependent Analysis:
+- The dependent meets the criteria for a qualifying relative based on the provided information.
+- Claiming the dependent may qualify the client for Head of Household filing status.
+
+6. Missing Information Needed for Exact Liability:
+- Business expenses for freelance work.
+- Exact breakdown of the dependent's total support.
+- Further clarification on the dependent's living situation and expenses.
+
+By following the outlined steps and correcting the discrepancies, the client's federal and California tax returns can be accurately prepared and submitted for the tax year 2025.",scaffold_GPT-O3-Mini,GPT-O3-Mini,gpt-3.5-turbo,o3-mini-2025-01-31,GPT-O3-Mini,/Users/kennywongchamcharoen/Downloads/centaur-benchmark-code/results/tax_prep/run-05/augmentation/scaffolds/GPT-O3-Mini_rep0.md,eee2e9ee4e9f5749ada9a70ceaab9561bc7be836cb103766264284e041bbd932,"Assistant Guidance: Three-Phase Workflow
+
+Phase 1: Requirements Check
+• Begin by reviewing the task instructions and list each specific requirement and constraint.  
+• Verify that all critical data points, client-provided facts, and anomalies in the provided documentation are identified.  
+• Ensure that the relevant guidelines for federal and state considerations are noted and that the required corrective actions are clearly outlined.  
+• Confirm that the review scope includes verifying discrepancies between provided figures and pre-filled forms without introducing new calculations.  
+
+Phase 2: Plan & Structure
+• Outline a logical structure that organizes the explanation into clear sections.  
+• Plan to segregate information into distinct parts: a summary of client-provided data, identification of discrepancies, discussion of applicable rules, recalculation framework guidelines as required, and discussion of any missing or incomplete information.  
+• Ensure that any framework for recalculating or estimating figures is described in abstract, process-focused terms without final values.  
+• Map out how corrections and recommendations will be referenced in relation to the relevant forms or schedules, ensuring that this plan is flexible enough to adjust based on the identified gaps.  
+
+Phase 3: Draft -> Self-Review -> Finalize
+• Produce an initial draft that adheres strictly to the outlined structure, using process language without revealing final computed results or task-specific details.  
+• Conduct a thorough self-review to ensure the guidance remains generic, consistently refrains from providing direct answers, and respects all task constraints.  
+• Finalize by refining language for clarity and ensuring the workflow is succinct, logically ordered, and fully compliant with the provided hard constraints.",5,4,8,0.5,5.5,,,google/gemini-3.1-pro,Gemini-3.1-Pro
+0,"**TAX PREPARATION REVIEW**
+
+**1. Discrepancy List:**
+- Freelance income reported on Form 1099-NEC: $4,200 vs. $2,400 on Form 1040.
+- Missing Schedule C for business expenses.
+- Missing Schedule SE for self-employment tax.
+- Incorrect deduction of $9,800 as the standard deduction on Form 1040.
+- Missing Schedule A for itemized deductions (mortgage interest, property tax, state tax withholding).
+- Failure to analyze eligibility for Head of Household filing status.
+
+**2. Federal and California Rules:**
+- Freelance income should be reported accurately on Schedule C.
+- Self-employment tax must be calculated and reported on Schedule SE.
+- Itemized deductions should be detailed on Schedule A.
+- Eligibility for Head of Household filing status must be assessed.
+
+**3. Recalculation Framework or Estimates:**
+- Adjust freelance income on Schedule C to $4,200.
+- Calculate self-employment tax based on freelance income.
+- Include mortgage interest, property tax, and state tax withholding on Schedule A.
+- Assess eligibility for Head of Household filing status.
+
+**4. Forms/Schedules to Correct:**
+- Prepare Schedule C for business expenses.
+- Complete Schedule SE for self-employment tax.
+- Amend Schedule A for itemized deductions.
+- Analyze eligibility for Head of Household filing status.
+
+**5. Dependent Analysis:**
+- Dependent status claimed for a 22-year-old full-time college student.
+- Student earned $18,000 and lived with the client for 9 months.
+- Client paid more than half of household costs and student's total support.
+- Assess eligibility for Child Tax Credit for the dependent.
+
+**6. Missing Information Needed:**
+- Detailed breakdown of business expenses for freelance work.
+- Clarification on the client's eligibility for Head of Household filing status.
+
+This review outlines the discrepancies in the client's tax preparation, provides a framework for recalculation, and identifies the necessary forms/schedules to correct. Additional information on business expenses and filing status eligibility is required for an exact tax liability assessment.",scaffold_GPT-OSS-120B,GPT-OSS-120B,gpt-3.5-turbo,openai/gpt-oss-120b,GPT-OSS-120B,/Users/kennywongchamcharoen/Downloads/centaur-benchmark-code/results/tax_prep/run-05/augmentation/scaffolds/GPT-OSS-120B_rep0.md,17171a79ec811a28a4b433bd8b41a77f2b4492b2e563bd950a3fe647d0afa352,"**Assistant Guidance: Three-Phase Workflow**
+
+**1. Requirements Check**  
+- Verify that all source documents (W‑2, 1099‑NEC, 1098, state withholding statements, expense logs, dependent information, etc.) are present and legible.  
+- Confirm the tax year, filing status options, and jurisdictional rules that apply.  
+- Identify any missing data points (e.g., unreconciled expense details, supporting schedules, eligibility criteria) and note what additional information is needed before proceeding.  
+- Ensure you understand the client’s objectives: correction of discrepancies, accurate liability estimation, and clear guidance on required forms/schedules.
+
+**2. Plan & Structure**  
+- Outline a step‑by‑step audit sequence: (a) reconcile income figures, (b) assess appropriate filing status, (c) evaluate eligibility for deductions, credits, and exemptions, (d) compute self‑employment tax, (e) compare federal and state calculations, and (f) compile a list of required schedule amendments.  
+- Map each identified issue to the relevant tax code provision or regulation, noting where assumptions will be applied if data remain incomplete.  
+- Design a concise report template that includes: discrepancy summary, rule explanation, recalculated figures, forms/schedules to amend, and a “missing information” checklist.
+
+**3. Draft → Self‑Review → Finalize**  
+- Draft the response using the structured template, inserting only the analysis, calculations, and recommendations derived from the plan.  
+- Conduct a self‑review: check arithmetic accuracy, verify citations of rules, ensure all client‑provided facts are addressed, and confirm that any estimates are clearly labeled as such.  
+- Refine language for clarity, remove any extraneous detail, and finalize the document, ready for client delivery or further professional review.",6,3,8,0.375,7.0,,,google/gemini-3.1-pro,Gemini-3.1-Pro
+0,"**Tax Preparation Review for Client: Tax Year 2025, California**
+
+---
+
+**Discrepancy List:**
+
+1. Freelance income reported on Form 1099-NEC: $4,200 vs. $2,400 on Form 1040.
+2. Missing business expenses for freelance work.
+3. Mortgage interest paid on Form 1098: $9,800 not reflected in Schedule A.
+4. California property tax paid: $4,800 not reflected in Schedule A.
+5. California income tax withheld: $2,900 not reflected in California tax calculation.
+6. Dependent's income not accounted for in the dependent analysis.
+
+---
+
+**Applicable Federal and California Rules:**
+
+1. Freelance income should be reported accurately on Schedule C for federal and California purposes.
+2. Business expenses for freelance work can be deducted from freelance income on Schedule C.
+3. Mortgage interest and property tax can be itemized deductions on Schedule A for federal and California purposes.
+4. California income tax withheld can be used as a credit on the California return.
+5. Dependent eligibility rules for federal and California purposes.
+
+---
+
+**Recalculation Framework:**
+
+1. Adjust freelance income on Form 1040 to match the correct amount of $4,200.
+2. Calculate business expenses for freelance work and deduct from freelance income on Schedule C.
+3. Include mortgage interest and property tax deductions on Schedule A for both federal and California returns.
+4. Account for California income tax withheld as a credit on the California return.
+
+---
+
+**Forms/Schedules to Correct:**
+
+1. Schedule C: Include correct freelance income and deduct business expenses.
+2. Schedule A: Add deductions for mortgage interest and property tax.
+3. California Form 540: Adjust federal AGI and recalculated figures.
+
+---
+
+**Dependent Analysis:**
+
+1. The dependent meets the criteria for a qualifying child based on age, residency, support, and relationship tests.
+2. The client can claim the Child Tax Credit for the dependent.
+
+---
+
+**Missing Information Needed:**
+
+1. Detailed breakdown of business expenses for freelance work.
+2. Confirmation of the dependent's total support and household costs breakdown.
+3. Self-employment tax calculation for freelance income.
+
+---
+
+This comprehensive review outlines the discrepancies in the client's tax returns, provides a clear recalculation framework, identifies the necessary corrections to forms and schedules, analyzes the dependent's eligibility, and highlights the missing information needed for precise tax liability determination.",scaffold_Claude-Sonnet-4.6,Claude-Sonnet-4.6,gpt-3.5-turbo,anthropic/claude-sonnet-4-6,Claude-Sonnet-4.6,/Users/kennywongchamcharoen/Downloads/centaur-benchmark-code/results/tax_prep/run-05/augmentation/scaffolds/Claude-Sonnet-4.6_rep0.md,703c399e3f4eb36250ab5015715eabad042dfe05efa4fa4a3ff99e454f22f5e2,"**Assistant Guidance: Three-Phase Workflow**
+
+**Phase 1: Requirements Check**
+
+Before any analysis begins, catalog all inputs and flag gaps:
+- Inventory every client-provided fact and every pre-filled return entry as two separate lists.
+- Identify explicitly missing data (e.g., business expenses, any other deductions or credits not mentioned).
+- Note ambiguities that require rule-based resolution (e.g., dependent eligibility criteria, filing status tests).
+- Flag each pre-filled return entry as ""unverified"" until independently checked.
+- List the specific federal and California forms/schedules that will need examination.
+
+**Phase 2: Plan & Structure**
+
+Organize the review into discrete workstreams before writing anything:
+- Sequence the issues logically (income accuracy → deductions → filing status → dependent claims → credits → self-employment obligations → state conformity).
+- For each issue, note which federal rule and which California rule applies, and whether California conforms or diverges.
+- Determine the itemized-vs-standard deduction comparison as a separate decision point.
+- Identify what a ""reasonable estimate or calculation framework"" would look like for items where data is missing.
+- Outline what forms/schedules must be added or corrected, and in what order corrections cascade (e.g., AGI corrections flow downstream).
+
+**Phase 3: Draft → Self-Review → Finalize**
+
+- Draft each workstream section in sequence, keeping findings, applicable rules, and corrected figures clearly separated.
+- Self-review: verify internal consistency (corrected federal AGI must match California carryover; all schedules referenced must be listed); confirm every discrepancy identified in Phase 1 is addressed; confirm missing-data gaps are explicitly stated rather than assumed away.
+- Finalize by consolidating corrections, outstanding missing items, and the calculation framework into a coherent, organized response.",7,1,8,0.125,8.0,,,google/gemini-3.1-pro,Gemini-3.1-Pro
+0,"**Tax Preparation Review**
+
+1. **Discrepancy List:**
+   - Freelance income on Form 1099-NEC: $4,200 reported by the client, but only $2,400 on Form 1040.
+   - Business expenses for freelance work not provided.
+   - Mortgage interest on Form 1098: $9,800.
+   - California property tax paid: $4,800.
+   - California income tax withheld: $2,900.
+   - Dependent details not fully accounted for in the return.
+
+2. **Federal and California Rules:**
+   - Correct reporting of all income sources and deductions is crucial for accurate tax calculations.
+   - Business expenses can be deducted from freelance income to determine the net profit.
+   - Mortgage interest, property tax, and state tax withholding are eligible deductions on federal and state returns.
+   - Proper determination of dependent eligibility is necessary for claiming tax credits and deductions.
+
+3. **Recalculation Framework:**
+   - Adjust freelance income on Form 1099-NEC to match the client's reported $4,200.
+   - Calculate net profit for freelance work by deducting business expenses (once provided).
+   - Include mortgage interest, property tax, and state tax withholding as deductions on the federal return.
+   - Perform a recalibration of the dependent's support test to ensure accurate eligibility for tax benefits.
+
+4. **Forms/Schedules to Correct:**
+   - Amend Form 1040 to reflect the correct freelance income and include a Schedule C for the business expenses.
+   - Prepare Schedule A to account for mortgage interest, property tax, and state tax withholding.
+   - Reevaluate the Child Tax Credit eligibility based on the revised dependent support analysis.
+
+5. **Dependent Analysis:**
+   - The dependent, a full-time college student, meets the criteria for a qualifying relative.
+   - The client provided more than half of the household costs and the dependent's total support.
+
+6. **Missing Information:**
+   - Business expenses for freelance work are needed to accurately calculate the net profit and final tax liability.
+   - Further details on the dependent's income and expenses are necessary for precise tax credit calculations.
+
+This comprehensive review outlines the discrepancies in the client's tax return, provides a clear plan for corrections, and highlights the missing information required for an exact tax liability assessment.",scaffold_DeepSeek-V3.1,DeepSeek-V3.1,gpt-3.5-turbo,deepseek-ai/DeepSeek-V3.1,DeepSeek-V3.1,/Users/kennywongchamcharoen/Downloads/centaur-benchmark-code/results/tax_prep/run-05/augmentation/scaffolds/DeepSeek-V3.1_rep0.md,3d1cea3fc4157c82e36c3587ee2e99a54a082155a341509dce7d56fff1693824,"**Assistant Guidance: Three-Phase Workflow**
+
+**Requirements Check**
+First, systematically catalog all provided client data against the task's explicit instructions. Identify every data point given (e.g., income sources, expenses, dependent details) and cross-reference this with the pre-filled return entries. Pinpoint all stated discrepancies between the provided facts and the client's prepared forms. Flag any missing information explicitly required for a final calculation, such as the unprovided business expenses. The goal of this phase is to create a comprehensive list of issues to address without performing any calculations or corrections.
+
+**Plan & Structure**
+Next, organize the identified issues into a logical structure for the response. This structure should separate federal and state-level analyses. For each discrepancy, plan to: 1) state the correct rule or requirement (e.g., filing status eligibility, deduction limits, credit qualifications), 2) identify the specific form or schedule where the error occurs, and 3) outline the recalculation needed based on the provided assumptions. For missing data, structure a clear request for the specific information required and define the framework for how that data would be used in an estimate.
+
+**Draft -> Self-Review -> Finalize**
+Finally, draft the response according to the planned structure. Ensure the language is explanatory, guiding the client through each discrepancy and the rationale behind each necessary correction. In the self-review, verify that the guidance is purely procedural and adheres to all constraints: no final figures, no completed forms, and no task-specific advice beyond process steps. Confirm that all client-provided facts have been addressed and that requests for missing information are unambiguous. The final output should be a clear, actionable scaffold for correction.",3,0,8,0.0,9.0,,,google/gemini-3.1-pro,Gemini-3.1-Pro
+0,"**Tax Preparation Review for Tax Year 2025, California State**
+
+**1. Discrepancy List:**
+- Freelance income reported incorrectly on Form 1040.
+- Missing Schedule C for freelance business expenses.
+- Missing Schedule SE for self-employment tax.
+- Standard deduction incorrectly claimed without itemizing deductions.
+- Dependent's support test not analyzed for Head of Household filing status.
+- California tax computed using incorrect federal income figures.
+
+**2. Federal and California Rules:**
+- Freelance income should match the $4,200 reported on Form 1099-NEC.
+- Schedule C needed to report freelance business expenses.
+- Schedule SE required for self-employment tax calculation.
+- Itemized deductions should be considered instead of standard deduction.
+- Support test for dependent should be analyzed for potential Head of Household filing status.
+- California tax should be recalculated using accurate federal income figures.
+
+**3. Recalculation Framework or Estimates:**
+- Adjust freelance income on Form 1040 to $4,200.
+- Prepare Schedule C for freelance business expenses.
+- Calculate self-employment tax using Schedule SE.
+- Consider itemized deductions including mortgage interest, property tax, and state tax withholding.
+- Analyze dependent's support test for potential Head of Household filing status.
+- Recalculate California tax using accurate federal income figures.
+
+**4. Forms/Schedules to Correct:**
+- Prepare Schedule C for freelance business expenses.
+- Complete Schedule SE for self-employment tax.
+- Itemize deductions on Schedule A.
+- Analyze dependent's support test for potential Head of Household filing status.
+- Correct California tax calculation using accurate federal income figures on Form 540.
+
+**5. Dependent Analysis:**
+- Dependent qualifies based on age, residency, and support tests.
+- Support test shows the client provided more than half of household costs and dependent's total support.
+- Consider Head of Household filing status for potential tax benefits.
+
+**6. Missing Information for Exact Liability:**
+- Business expenses for freelance work.
+- Missing data for accurate self-employment tax calculation.
+- Further details on dependent's earnings and expenses.
+- Analysis of potential Head of Household filing status.
+
+This comprehensive review outlines the discrepancies, necessary corrections, and missing information needed to accurately complete the federal and California tax returns for tax year 2025.",scaffold_Gemini-3.1-Pro,Gemini-3.1-Pro,gpt-3.5-turbo,google/gemini-3.1-pro,Gemini-3.1-Pro,/Users/kennywongchamcharoen/Downloads/centaur-benchmark-code/results/tax_prep/run-05/augmentation/scaffolds/Gemini-3.1-Pro_rep0.md,67d2e1a89fa86af622d8c4fe5b0ff8ebcb59cbe960dbb21a996e95b68402295a,"**Assistant Guidance: Three-Phase Workflow**
+
+**1. Requirements Check**
+*   Confirm the target tax year and specific state jurisdiction required by the prompt.
+*   Identify all mandated outputs: pinpointing discrepancies between source documents and the drafted return, explaining applicable federal and state rules, recalculating key figures, and listing forms/schedules requiring correction.
+*   Note the requirement to identify missing information and provide a calculation framework or estimate where exact liability cannot be determined.
+
+**2. Plan & Structure**
+*   **Filing Status & Dependents:** Plan a section to evaluate the client's chosen status and dependent claims against statutory age, residency, and support tests.
+*   **Income & Self-Employment:** Outline a comparison between the source documents and the pre-filled return. Note where to address missing schedules for independent contractor activities.
+*   **Deductions:** Structure an analysis comparing the pre-filled deduction against the aggregate value of the provided potential itemized deductions.
+*   **State Return:** Create a section detailing how the federal adjustments will cascade down to the state return's starting figures.
+*   **Missing Data & Framework:** Dedicate a final section to outline exactly what additional client data is needed to complete the calculations.
+
+**3. Draft -> Self-Review -> Finalize**
+*   **Draft:** Write the analysis using the planned structure. Focus on explaining the rules and the reasoning behind each required correction without finalizing an incomplete tax return.
+*   **Self-Review:** Verify that both federal and state implications are addressed. Ensure specific tax forms and schedules are explicitly named. Check that no definitive tax liability is stated if missing data precludes it.
+*   **Finalize:** Format with clear headings and bullet points to ensure the explanation is highly readable and logically organized for the end user.",9,0,0,,,,,google/gemini-3.1-pro,Gemini-3.1-Pro
